@@ -1112,6 +1112,18 @@ body { background-image: none; font-size: 16px; }
 .dlg-confid::backdrop { background: rgba(10, 14, 30, .55); }
 .dlg-confid-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 
+/* Idées : sélecteur d'émojis */
+.idea-reaction.idea-add { gap: 4px; }
+.idea-reaction.idea-add[aria-expanded="true"] { background: var(--primary-light); border-color: var(--primary); }
+.idea-picker { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); max-height: 300px; overflow-y: auto; overscroll-behavior: contain; }
+.idea-picker-titre { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.idea-picker-groupe { margin-top: 10px; }
+.idea-picker-groupe small { display: block; margin-bottom: 4px; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: var(--ink-soft); }
+.idea-picker-grille { display: flex; flex-wrap: wrap; gap: 4px; }
+.idea-picker-grille button { width: 44px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: 10px; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; }
+.idea-picker-grille button:hover { background: var(--paper); border-color: var(--line); }
+.idea-picker-grille button.selected { background: var(--highlight); border-color: var(--highlight); }
+
 /* Idées : tri en cases pour les délégués */
 .onglets-tri { margin: 8px 0 10px; }
 .onglet .nb { display: inline-block; min-width: 22px; padding: 1px 7px; margin-left: 6px; border-radius: 999px; background: var(--paper-2); color: var(--ink-soft); font-size: 12px; font-weight: 800; text-align: center; }
@@ -1134,6 +1146,46 @@ body { background-image: none; font-size: 16px; }
     * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
+
+/* Conseil de classe */
+.cc-fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px 12px; margin: 14px 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.cc-fieldset legend { font-weight: 700; font-size: 14px; padding: 0 6px; }
+.cc-check { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; margin: 0; min-height: 36px; }
+.cc-check input { width: 18px; height: 18px; margin: 0; }
+.cc-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 12px 0; }
+.cc-chiffres div { background: var(--paper-2); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; }
+.cc-chiffres strong { font-size: 24px; }
+.cc-chiffres span { font-size: 13px; color: var(--ink-soft); }
+.cc-points { padding-left: 20px; display: grid; gap: 6px; }
+.cc-liste-idees { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.cc-idee { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.cc-idee-texte { min-width: 0; flex: 1; }
+.cc-idee-texte p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.cc-idee .btn-primary, .cc-idee .btn-secondary { min-height: 38px; padding: 6px 12px; font-size: 14px; flex: none; }
+.cc-raison { font-size: 13px; color: var(--ink-soft); margin: 4px 0 0 !important; }
+.cc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--paper-2); color: var(--ink-soft); }
+.cc-tag.ok { background: var(--success-light); color: var(--success); }
+.cc-tag.ko { background: var(--danger-light); color: var(--danger); }
+.cc-tag.warn { background: var(--warning-light); color: var(--warning); }
+.cc-tag.info { background: var(--primary-light); color: var(--primary); }
+.cc-details { margin: 12px 0; }
+.cc-details summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.cc-resultat { display: flex; gap: 14px; align-items: flex-start; border: 2px solid var(--success); background: var(--success-light); border-radius: var(--radius); padding: 16px; margin: 0 0 18px; }
+.cc-resultat-ico { width: 40px; height: 40px; flex: none; color: var(--success); }
+.cc-resultat h3 { margin: 0 0 2px; }
+.cc-resultat ul { margin: 8px 0 0; padding-left: 18px; }
+.cc-resultat .btn-primary, .cc-resultat .btn-secondary { text-decoration: none; }
+.cc-fichier { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.cc-historique { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 14px; }
+.cc-piste { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 10px 0; }
+.cc-piste.inactive { opacity: .6; }
+.cc-piste-corps { flex: 1 1 260px; min-width: 0; }
+.cc-meta { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+.cc-piste .item-actions { margin-top: 0; }
+.cc-piste .btn-secondary, .cc-piste .btn-danger { min-height: 36px; padding: 5px 12px; font-size: 14px; }
+@media (max-width: 640px) { .cc-idee { flex-direction: column; } .cc-idee .btn-primary, .cc-idee .btn-secondary { width: 100%; } .cc-resultat { flex-direction: column; } }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 </style>
 </head>
 
@@ -1195,12 +1247,13 @@ body { background-image: none; font-size: 16px; }
 
 <div class="panel"><h3>Qui peut voir quoi</h3>
 <ul>
-<li><strong>Idées</strong> : les élèves et les délégués voient l’idée et le nom de son auteur. Les élèves ne voient que leur propre réaction (👍 ❤️ 😂 👎). <strong>Les délégués voient les totaux et qui a réagi avec quel émoji.</strong></li>
+<li><strong>Idées</strong> : les élèves et les délégués voient l’idée et le nom de son auteur. Les élèves ne voient que leur propre réaction. <strong>Les délégués voient les totaux et qui a réagi avec quel émoji.</strong></li>
 <li><strong>Sondages</strong> : les votes sont <strong>anonymes</strong>. Personne ne voit qui a voté quoi, seulement les résultats.</li>
 <li><strong>AP</strong> : ta participation à une AP de classe reste anonyme pour les autres élèves. Le professeur qui a créé l’AP voit qui participe.</li>
 <li><strong>Forum de la classe</strong> : visible par les élèves et les délégués des deux classes, pas par les professeurs. Chacun peut supprimer ses messages. Les délégués peuvent supprimer un message inapproprié, et seuls eux voient les signalements.</li>
 <li><strong>Messages aux délégués</strong> : seulement toi et les délégués. Ni les autres élèves ni les professeurs.</li>
 <li><strong>Comptes-rendus</strong> : l’élève concerné et les délégués.</li>
+<li><strong>Conseil de classe</strong> : seuls les délégués y accèdent. Le site y rassemble des chiffres et des idées (jamais les idées à la benne, ni le contenu des messages privés, seulement leur nombre) pour créer un PDF qui n’est pas conservé sur le site.</li>
 <li><strong>Documents</strong> : les élèves et délégués de la classe concernée (ou des deux classes selon le dossier) et les professeurs. Le nom de la personne qui a ajouté un fichier est visible.</li>
 <li><strong>Annonces et agenda</strong> : selon la classe ou le destinataire choisi par l’auteur.</li>
 <li><strong>« En ligne » du forum</strong> : ton prénom apparaît aux autres seulement pendant que tu as le forum ouvert.</li>
@@ -1266,6 +1319,7 @@ body { background-image: none; font-size: 16px; }
                     <button class="nav-button" onclick="ouvrirGestionEleves()"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Élèves</span></button>
                     <button class="nav-button" onclick="ouvrirIdeesAdmin()"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><span>Gérer les idées</span></button>
                     <button class="nav-button" onclick="ouvrirComptesRendusAdmin()"><svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Comptes-rendus</span></button>
+                    <button id="navConseil" class="nav-button" onclick="ouvrirConseilClasse()"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>Conseil de classe</span></button>
                     <button class="nav-button" onclick="ouvrirGestionProfesseurs()"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Professeurs</span></button>
                 </div>
             </nav>
@@ -1318,6 +1372,7 @@ body { background-image: none; font-size: 16px; }
 <button type="button" class="tuile t-jaune" data-pour="eleve" data-nav="navDefi" onclick="ouvrirDefi()"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><span>Défi des classes</span></button>
 <button type="button" class="tuile t-bleu" data-pour="eleve" data-nav="navRapportsEleve" onclick="ouvrirMesComptesRendus()"><span class="pastille hidden" data-rub="comptes_rendus">1</span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>Mes comptes-rendus</span></button>
 <button type="button" class="tuile t-violet" data-pour="deleg" onclick="ouvrirGestionEleves()"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Élèves</span></button>
+<button type="button" class="tuile t-bleu" data-pour="deleg" onclick="ouvrirConseilClasse()"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>Conseil de classe</span></button>
                     </div>
 
                     <div class="home-cols">
@@ -1610,6 +1665,97 @@ body { background-image: none; font-size: 16px; }
                         <div class="panel-heading"><h2>La récompense</h2></div>
                         <p>Les délégués choisissent la récompense du mois. Elle s’affiche sur la page du défi. À la fin du mois, un mail annonce la classe gagnante à tout le monde.</p>
                         <p><button type="button" class="btn-primary" onclick="ouvrirDefi()">Voir le défi du mois</button></p>
+                    </div>
+                </section>
+
+                <section id="conseilClasse" class="section hidden" aria-labelledby="ccTitre">
+                    <div class="section-header">
+                        <div>
+                            <h2 id="ccTitre">Conseil de classe</h2>
+                            <p>Le site rassemble tout ce qui s’est passé et crée un compte rendu PDF prêt à présenter.</p>
+                        </div>
+                    </div>
+                    <div class="onglets" role="tablist" aria-label="Conseil de classe">
+                        <button type="button" id="ccTabPreparer" class="onglet actif" role="tab" aria-selected="true" aria-controls="ccPanelPreparer" onclick="ccChoisirOnglet('preparer')">Préparer le compte rendu</button>
+                        <button type="button" id="ccTabSorties" class="onglet" role="tab" aria-selected="false" aria-controls="ccPanelSorties" onclick="ccChoisirOnglet('sorties')">Pistes de sortie</button>
+                    </div>
+
+                    <div id="ccStatut" aria-live="polite"></div>
+
+                    <div id="ccPanelPreparer" role="tabpanel">
+                        <div class="form-card">
+                            <h3>1. Réglages</h3>
+                            <div class="form-grid">
+                                <div>
+                                    <label for="ccClasse">Classe</label>
+                                    <select id="ccClasse" onchange="ccInvalider()"><option value="">Les deux classes</option><option value="1STI2D">1STI2D</option><option value="1STL">1STL</option></select>
+                                </div>
+                                <div>
+                                    <label for="ccPeriode">Période</label>
+                                    <select id="ccPeriode" onchange="ccPeriodeChange()"><option value="trimestre">Depuis la rentrée</option><option value="30j">Les 30 derniers jours</option><option value="dernier" disabled>Depuis le dernier compte rendu</option><option value="perso">Dates personnalisées…</option></select>
+                                </div>
+                            </div>
+                            <div id="ccDatesPerso" class="form-grid hidden">
+                                <div><label for="ccDebut">Du</label><input type="date" id="ccDebut" onchange="ccInvalider()"></div>
+                                <div><label for="ccFin">Au</label><input type="date" id="ccFin" onchange="ccInvalider()"></div>
+                            </div>
+                            <fieldset class="cc-fieldset">
+                                <legend>Contenu du PDF</legend>
+                                <label class="cc-check"><input type="checkbox" id="ccSecIdees" checked onchange="ccInvalider()"> Idées triées</label>
+                                <label class="cc-check"><input type="checkbox" id="ccSecSorties" checked onchange="ccInvalider()"> Sorties chiffrées</label>
+                                <label class="cc-check"><input type="checkbox" id="ccSecSondages" checked onchange="ccInvalider()"> Sondages</label>
+                                <label class="cc-check"><input type="checkbox" id="ccSecAgenda" checked onchange="ccInvalider()"> Agenda</label>
+                                <label class="cc-check"><input type="checkbox" id="ccSecAp" checked onchange="ccInvalider()"> AP</label>
+                                <label class="cc-check"><input type="checkbox" id="ccSecDefi" checked onchange="ccInvalider()"> Défi des classes</label>
+                                <label class="cc-check"><input type="checkbox" id="ccSecVie" checked onchange="ccInvalider()"> Vie de la classe</label>
+                            </fieldset>
+                            <fieldset class="cc-fieldset">
+                                <legend>Options</legend>
+                                <label class="cc-check"><input type="checkbox" id="ccOptDecisions" checked onchange="ccInvalider()"> Ajouter un tableau « Décisions du conseil » à remplir</label>
+                                <label class="cc-check"><input type="checkbox" id="ccOptDeCote" onchange="ccInvalider()"> Reprendre aussi les idées mises de côté</label>
+                                <label class="cc-check"><input type="checkbox" id="ccOptNoms" onchange="ccInvalider()"> Afficher le prénom des auteurs d’idées</label>
+                            </fieldset>
+                            <label for="ccNotes">Note des délégués (facultatif)</label>
+                            <textarea id="ccNotes" rows="3" maxlength="1500" placeholder="Ex. : sujets à ne pas oublier, contexte…" oninput="ccInvalider()"></textarea>
+                            <p class="muted">Les idées à la benne ne sont jamais reprises. Les idées non triées le sont seulement si la classe les soutient clairement. Les messages privés sont seulement comptés, jamais lus.</p>
+                            <div class="form-actions">
+                                <button type="button" id="ccBtnCreer" class="btn-primary" onclick="ccCreerPdf()">Créer le compte rendu PDF</button>
+                                <button type="button" class="btn-secondary" onclick="ccApercu()">Vérifier d’abord (aperçu)</button>
+                            </div>
+                        </div>
+                        <div id="ccResultat" class="hidden" aria-live="polite"></div>
+                        <div id="ccApercu" class="hidden"></div>
+                        <div id="ccHistorique"></div>
+                    </div>
+
+                    <div id="ccPanelSorties" role="tabpanel" class="hidden">
+                        <div class="form-card">
+                            <h3>Idées de sortie et tarifs</h3>
+                            <p class="muted">Quand une idée ou un sondage parle d’une sortie, le compte rendu propose ces pistes avec le coût par élève et pour toute la classe. Les tarifs « indicatifs » sont des ordres de grandeur : remplace-les par les vrais prix des lieux près de chez vous.</p>
+                            <div id="ccListeSorties"></div>
+                        </div>
+                        <div id="ccFormSortie" class="form-card">
+                            <h3 id="ccFormSortieTitre">Ajouter une piste</h3>
+                            <div class="form-grid">
+                                <div><label for="ccSNom">Nom</label><input id="ccSNom" maxlength="80" placeholder="Ex. : Bowling de la ville"></div>
+                                <div><label for="ccSCategorie">Catégorie</label><select id="ccSCategorie"><option value="loisir">Loisirs</option><option value="sport">Sport</option><option value="culture">Culture</option><option value="sciences">Sciences</option><option value="nature">Nature</option><option value="metier">Métiers et orientation</option><option value="autre">Autre</option></select></div>
+                                <div><label for="ccSTarifMin">Tarif min. par élève (€)</label><input id="ccSTarifMin" inputmode="decimal" placeholder="8"></div>
+                                <div><label for="ccSTarifMax">Tarif max. par élève (€)</label><input id="ccSTarifMax" inputmode="decimal" placeholder="12"></div>
+                                <div><label for="ccSPrecision">Fiabilité du tarif</label><select id="ccSPrecision"><option value="indicatif">Indicatif</option><option value="confirme">Confirmé auprès du lieu</option></select></div>
+                                <div><label for="ccSDuree">Durée</label><input id="ccSDuree" maxlength="40" placeholder="1 h 30"></div>
+                                <div><label for="ccSVille">Ville / lieu</label><input id="ccSVille" maxlength="80"></div>
+                                <div><label for="ccSLien">Lien (facultatif)</label><input id="ccSLien" maxlength="300" placeholder="https://…"></div>
+                            </div>
+                            <label for="ccSMotsCles">Mots-clés repérés dans les idées (séparés par des virgules)</label>
+                            <input id="ccSMotsCles" maxlength="300" placeholder="bowling, quilles">
+                            <label for="ccSDetails">Détails</label>
+                            <textarea id="ccSDetails" rows="2" maxlength="400"></textarea>
+                            <div id="ccSortieMessage"></div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-primary" onclick="ccEnregistrerSortie()">Enregistrer</button>
+                                <button type="button" id="ccBtnAnnulerSortie" class="btn-secondary hidden" onclick="ccAnnulerSortie()">Annuler</button>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -3849,6 +3995,8 @@ function mettreNavigationActive(page) {
         document.getElementById("mobileForum")?.classList.add("active");
     } else if (page === "calculatrice") {
         document.getElementById("navCalculatrice")?.classList.add("active");
+    } else if (page === "conseil") {
+        document.getElementById("navConseil")?.classList.add("active");
     } else if (page === "defi") {
         document.getElementById("navDefi")?.classList.add("active");
     } else if (page === "forumPrive") {
@@ -4974,35 +5122,90 @@ async function envoyerIdee() {
     }
 }
 
-// Réactions possibles (écrites en séquences d'échappement pour garder exactement les mêmes caractères que la base).
-const EMOJIS_REACTIONS_IDEE = ["\u{1F44D}", "❤️", "\u{1F602}", "\u{1F44E}", "❓", "\u{1F3F3}️"];
+// Réactions : les caractères sont écrits par leurs codes Unicode pour être identiques à ceux de la base.
+// La même liste (REACTIONS_RAPIDES + GROUPES) est autorisée côté serveur dans la fonction manage-idee.
+const cpEmoji = (code) => String.fromCodePoint(...code.split("-").map(h => parseInt(h, 16)));
+const codesEmojis = (liste) => liste.split(" ").map(cpEmoji);
+
+const REACTIONS_RAPIDES_IDEE = codesEmojis("1F44D 2764-FE0F 1F602 1F44E 2753 1F3F3-FE0F");
 const LIBELLES_REACTIONS_IDEE = {
-    "\u{1F44D}": "Pour",
-    "❤️": "J’adore",
-    "\u{1F602}": "Drôle",
-    "\u{1F44E}": "Contre",
-    "❓": "Pas clair",
-    "\u{1F3F3}️": "Sans avis"
+    [cpEmoji("1F44D")]: "Pour",
+    [cpEmoji("2764-FE0F")]: "J’adore",
+    [cpEmoji("1F602")]: "Drôle",
+    [cpEmoji("1F44E")]: "Contre",
+    [cpEmoji("2753")]: "Pas clair",
+    [cpEmoji("1F3F3-FE0F")]: "Sans avis"
 };
+const GROUPES_EMOJIS_IDEE = [
+    { titre: "Visages", emojis: codesEmojis("1F600 1F601 1F605 1F923 1F60A 1F607 1F609 1F60D 1F970 1F618 1F60E 1F929 1F973 1F914 1F928 1F610 1F644 1F60F 1F634 1F62E 1F632 1F633 1F97A 1F622 1F62D 1F624 1F621 1F92F 1F631 1F922 1F92E 1F975 1F976 1F917 1F92B 1F62C 1F635 1F92A 1F61C 1F643") },
+    { titre: "Mains et gestes", emojis: codesEmojis("1F44F 1F64C 1F64F 1F44C 1F91E 1F4AA 1F440 1F91D 1F44B 1F44A") },
+    { titre: "Cœurs", emojis: codesEmojis("1F494 1F499 1F49A 1F49B 1F49C 1F9E1 1F5A4 1F90D 1F495 1F496") },
+    { titre: "Idées et symboles", emojis: codesEmojis("1F4A1 1F525 2728 1F389 1F4AF 2B50 1F680 1F3C6 1F3AF 1F4DA 1F9E0 2705 274C 2757 26A1 1F4A5 1F3AE 1F355 26BD 1F3B5 1F308 1F4B0 1F4A4") }
+];
 
 function construireReactionsIdee(idee) {
     const reactions = idee.reactions && typeof idee.reactions === "object" ? idee.reactions : {};
-    const plusDelegue = estDelegue() ? `<button type="button" class="idea-more" onclick="voirQuiAReagi('${escapeHtml(idee.id)}', this)" aria-label="Voir qui a réagi" title="Voir qui a réagi">⋯</button>` : "";
-    return `<div class="idea-reactions" aria-label="Réactions à cette idée">${EMOJIS_REACTIONS_IDEE.map(emoji => {
+    const mes = Array.isArray(idee.mes_reactions) ? idee.mes_reactions : [];
+    // Les compteurs ne sont visibles que par les délégués
+    const compteursVisibles = idee.reactions_visibles !== false;
+    const id = escapeHtml(idee.id);
+    const plusDelegue = estDelegue() ? `<button type="button" class="idea-more" onclick="voirQuiAReagi('${id}', this)" aria-label="Voir qui a réagi" title="Voir qui a réagi">⋯</button>` : "";
+
+    // Les émojis hors réactions rapides apparaissent dès que quelqu'un les a utilisés (compteur > 0) ou si c'est le mien.
+    const vus = new Set(REACTIONS_RAPIDES_IDEE);
+    const supplementaires = [];
+    Object.keys(reactions).forEach(e => { if (!vus.has(e) && Number(reactions[e]) > 0) { vus.add(e); supplementaires.push(e); } });
+    mes.forEach(e => { if (!vus.has(e)) { vus.add(e); supplementaires.push(e); } });
+
+    const bouton = (emoji) => {
         const count = Number(reactions[emoji] ?? idee.reaction_counts?.[emoji] ?? 0) || 0;
-        const selected = Array.isArray(idee.mes_reactions) && idee.mes_reactions.includes(emoji);
-        // Les compteurs ne sont visibles que par les délégués
-        const compteur = idee.reactions_visibles === false ? "" : `<span>${count}</span>`;
-        const libelle = LIBELLES_REACTIONS_IDEE[emoji] || "";
-        return `<button type="button" class="idea-reaction ${selected ? "selected" : ""}" onclick="reagirIdee('${escapeHtml(idee.id)}','${emoji}')" aria-label="Réagir : ${libelle}" aria-pressed="${selected}" title="${libelle}">${emoji}${compteur}</button>`;
-    }).join("")}${plusDelegue}</div>`;
+        const selected = mes.includes(emoji);
+        const compteur = compteursVisibles ? `<span>${count}</span>` : "";
+        const libelle = LIBELLES_REACTIONS_IDEE[emoji] || "Réagir avec " + emoji;
+        return `<button type="button" class="idea-reaction ${selected ? "selected" : ""}" onclick="reagirIdee('${id}','${escapeHtml(emoji)}')" aria-label="Réagir : ${escapeHtml(libelle)}" aria-pressed="${selected}" title="${escapeHtml(libelle)}">${escapeHtml(emoji)}${compteur}</button>`;
+    };
+    const plus = `<button type="button" class="idea-reaction idea-add" onclick="ouvrirSelecteurEmoji('${id}', this)" aria-label="Choisir un autre émoji" aria-expanded="false" title="Plus d’émojis"><span aria-hidden="true">😊</span>＋</button>`;
+
+    return `<div class="idea-reactions" aria-label="Réactions à cette idée">${REACTIONS_RAPIDES_IDEE.map(bouton).join("")}${supplementaires.map(bouton).join("")}${plus}${plusDelegue}</div>`;
+}
+
+// Retrouve le panneau (sélecteur ou « qui a réagi ») collé juste sous la zone des réactions.
+function panneauSousReactions(zone, classe) {
+    let s = zone.nextElementSibling;
+    while (s && (s.classList.contains("idea-picker") || s.classList.contains("idea-qui"))) {
+        if (s.classList.contains(classe)) return s;
+        s = s.nextElementSibling;
+    }
+    return null;
+}
+
+function ouvrirSelecteurEmoji(id, bouton) {
+    const zone = bouton.closest(".idea-reactions");
+    if (!zone) return;
+    const ouvert = panneauSousReactions(zone, "idea-picker");
+    if (ouvert) { ouvert.remove(); bouton.setAttribute("aria-expanded", "false"); return; }
+    const idee = ideesEnMemoire.find(i => String(i.id) === String(id));
+    const mes = Array.isArray(idee?.mes_reactions) ? idee.mes_reactions : [];
+    const panneau = document.createElement("div");
+    panneau.className = "idea-picker";
+    panneau.setAttribute("role", "group");
+    panneau.setAttribute("aria-label", "Choisir un émoji");
+    panneau.innerHTML =
+        "<p class='idea-picker-titre'>Choisis ta réaction (une seule par idée, touche-la encore pour la retirer)</p>" +
+        GROUPES_EMOJIS_IDEE.map(g =>
+            `<div class="idea-picker-groupe"><small>${escapeHtml(g.titre)}</small><div class="idea-picker-grille">` +
+            g.emojis.map(e => `<button type="button" class="${mes.includes(e) ? "selected" : ""}" onclick="reagirIdee('${escapeHtml(String(id))}','${escapeHtml(e)}')" aria-label="Réagir avec ${escapeHtml(e)}" aria-pressed="${mes.includes(e)}">${escapeHtml(e)}</button>`).join("") +
+            "</div></div>"
+        ).join("");
+    zone.after(panneau);
+    bouton.setAttribute("aria-expanded", "true");
 }
 
 async function voirQuiAReagi(id, bouton) {
     if (!estDelegue()) return;
     const zone = bouton.closest(".idea-reactions");
-    let panneau = zone.nextElementSibling;
-    if (panneau && panneau.classList.contains("idea-qui")) { panneau.remove(); return; }
+    let panneau = panneauSousReactions(zone, "idea-qui");
+    if (panneau) { panneau.remove(); return; }
     panneau = document.createElement("div");
     panneau.className = "idea-qui";
     panneau.textContent = "Chargement…";
@@ -5012,9 +5215,10 @@ async function voirQuiAReagi(id, bouton) {
         if (error || data?.error) throw new Error(error?.message || data?.error);
         const liste = data.reactions || [];
         if (!liste.length) { panneau.textContent = "Personne n’a encore réagi."; return; }
-        panneau.innerHTML = EMOJIS_REACTIONS_IDEE.map(emoji => {
+        const emojis = [...new Set(liste.map(r => r.emoji))];
+        panneau.innerHTML = emojis.map(emoji => {
             const gens = liste.filter(r => r.emoji === emoji);
-            return gens.length ? `<div class="idea-qui-ligne"><span class="idea-qui-emoji">${emoji}</span><span>${gens.map(g => escapeHtml(g.nom) + (g.classe ? ` <small>(${escapeHtml(g.classe)})</small>` : "")).join(", ")}</span></div>` : "";
+            return `<div class="idea-qui-ligne"><span class="idea-qui-emoji">${escapeHtml(emoji)}</span><span>${gens.map(g => escapeHtml(g.nom) + (g.classe ? ` <small>(${escapeHtml(g.classe)})</small>` : "")).join(", ")}</span></div>`;
         }).join("");
     } catch (e) {
         panneau.textContent = "Impossible de charger les réactions.";
@@ -5058,6 +5262,7 @@ async function reagirIdee(id, emoji) {
         });
         if (error) throw error;
         if (data?.error) throw new Error(data.error);
+        if (!idee) await chargerIdees();
         if (!document.getElementById("gestionIdees")?.classList.contains("hidden")) await chargerIdeesAdmin();
     } catch (error) {
         if (idee && sauvegarde) {
@@ -7781,6 +7986,1447 @@ async function docEnvoyerFichiers(input) {
     else { afficherMessage("docMessage", ""); afficherToast?.(ok + " fichier" + (ok > 1 ? "s" : "") + " ajouté" + (ok > 1 ? "s" : "")); }
     chargerDocuments();
 }
+</script>
+
+<script>
+/* =====================================================
+   CONSEIL DE CLASSE : moteur PDF autonome (sans bibliothèque externe)
+   Polices standard Helvetica (accents français inclus), mise en page en flux.
+===================================================== */
+
+const PDF_A4 = { w: 595.28, h: 841.89 };
+
+const PDF_WIN1252 = {
+    0x20AC: 0x80, 0x201A: 0x82, 0x0192: 0x83, 0x201E: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87,
+    0x02C6: 0x88, 0x2030: 0x89, 0x0160: 0x8A, 0x2039: 0x8B, 0x0152: 0x8C, 0x017D: 0x8E, 0x2018: 0x91,
+    0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x02DC: 0x98,
+    0x2122: 0x99, 0x0161: 0x9A, 0x203A: 0x9B, 0x0153: 0x9C, 0x017E: 0x9E, 0x0178: 0x9F
+};
+const PDF_SUBST = {
+    "→": "->", "←": "<-", "≥": ">=", "≤": "<=", " ": " ", " ": " ", " ": " ",
+    " ": " ", "−": "-", "‑": "-", "‐": "-", "′": "'", "­": "", "​": "",
+    "‍": "", "️": "", "✓": "", "✔": "", "\t": "  ", "\r": ""
+};
+
+// Largeurs AFM Helvetica (1/1000 em) pour les codes WinAnsi 32 à 255.
+const PDF_LARGEURS = {
+    reg: [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,0,556,0,222,556,333,1000,556,556,333,1000,667,333,1000,0,611,0,0,222,222,333,333,350,556,1000,333,1000,500,333,944,0,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,552,400,549,333,333,333,576,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,549,611,556,556,556,556,500,556,500],
+    bold: [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,0,556,0,278,556,500,1000,556,556,333,1000,667,333,1000,0,611,0,0,278,278,500,500,350,556,1000,333,1000,556,333,944,0,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,552,400,549,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,549,611,611,611,611,611,556,611,556]
+};
+
+// Texte « imprimable » : on ne garde que les caractères que la police WinAnsi sait afficher.
+function pdfNettoyer(valeur) {
+    let sortie = "";
+    for (const ch of String(valeur ?? "")) {
+        if (Object.prototype.hasOwnProperty.call(PDF_SUBST, ch)) { sortie += PDF_SUBST[ch]; continue; }
+        const cp = ch.codePointAt(0);
+        if (cp === 10) { sortie += "\n"; continue; }
+        if (cp < 32 || cp === 127) continue;
+        if (cp <= 126 || (cp >= 0xA0 && cp <= 0xFF) || PDF_WIN1252[cp] !== undefined) sortie += ch;
+    }
+    return sortie;
+}
+function pdfOctet(ch) {
+    const cp = ch.codePointAt(0);
+    return cp <= 0xFF ? cp : (PDF_WIN1252[cp] ?? 63);
+}
+function pdfLargeur(texte, gras, taille) {
+    const table = gras ? PDF_LARGEURS.bold : PDF_LARGEURS.reg;
+    let total = 0;
+    for (const ch of texte) {
+        const octet = pdfOctet(ch);
+        total += table[octet - 32] ?? 556;
+    }
+    return total * taille / 1000;
+}
+function pdfHex(texte) {
+    let hex = "";
+    for (const ch of texte) hex += pdfOctet(ch).toString(16).padStart(2, "0");
+    return "<" + hex + ">";
+}
+function pdfHexUtf16(texte) {
+    let hex = "FEFF";
+    for (let i = 0; i < texte.length; i++) hex += texte.charCodeAt(i).toString(16).padStart(4, "0");
+    return "<" + hex.toUpperCase() + ">";
+}
+function pdfCouleur(hex) {
+    const h = String(hex || "#000000").replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255].map(v => v.toFixed(3)).join(" ");
+}
+const pdfNb = (v) => (Math.round(v * 100) / 100).toString();
+
+class PdfDoc {
+    constructor(meta = {}) {
+        this.meta = meta;
+        this.pages = [];
+        this.marge = { gauche: 42, droite: 42, haut: 56, bas: 54 };
+        this.largeurUtile = PDF_A4.w - this.marge.gauche - this.marge.droite;
+        this.couleurs = {
+            primaire: "#2457d6", fonce: "#1a44ad", encre: "#1b2333", doux: "#5b6578", ligne: "#dde2ec",
+            fond: "#f3f5f9", clair: "#e7eeff", vert: "#25774f", vertClair: "#e4f3ea", ambre: "#9a6200",
+            ambreClair: "#fff2d6", rouge: "#b8322c", rougeClair: "#fbe9e7", blanc: "#ffffff"
+        };
+        this.enTeteRepete = null;
+        this.sansEnTetePages = new Set([0]);
+        this.nouvellePage();
+    }
+
+    get bas() { return PDF_A4.h - this.marge.bas; }
+
+    nouvellePage() {
+        this.page = { ops: [], liens: [] };
+        this.pages.push(this.page);
+        this.y = this.marge.haut;
+        if (this.enTeteRepete) this.enTeteRepete();
+    }
+    assurer(hauteur) {
+        if (this.y + hauteur > this.bas) { this.nouvellePage(); return true; }
+        return false;
+    }
+    espace(h) { this.y += h; }
+    _Y(y) { return PDF_A4.h - y; }
+    _op(s) { this.page.ops.push(s); }
+
+    /* ---------- primitives ---------- */
+    rect(x, y, w, h, { fond, bord, epaisseur = 0.8, rayon = 0 } = {}) {
+        const yb = this._Y(y + h);
+        let chemin;
+        if (rayon > 0) {
+            const r = Math.min(rayon, w / 2, h / 2), k = 0.5523 * r;
+            chemin = `${pdfNb(x + r)} ${pdfNb(yb)} m ${pdfNb(x + w - r)} ${pdfNb(yb)} l `
+                + `${pdfNb(x + w - r + k)} ${pdfNb(yb)} ${pdfNb(x + w)} ${pdfNb(yb + r - k)} ${pdfNb(x + w)} ${pdfNb(yb + r)} c `
+                + `${pdfNb(x + w)} ${pdfNb(yb + h - r)} l `
+                + `${pdfNb(x + w)} ${pdfNb(yb + h - r + k)} ${pdfNb(x + w - r + k)} ${pdfNb(yb + h)} ${pdfNb(x + w - r)} ${pdfNb(yb + h)} c `
+                + `${pdfNb(x + r)} ${pdfNb(yb + h)} l `
+                + `${pdfNb(x + r - k)} ${pdfNb(yb + h)} ${pdfNb(x)} ${pdfNb(yb + h - r + k)} ${pdfNb(x)} ${pdfNb(yb + h - r)} c `
+                + `${pdfNb(x)} ${pdfNb(yb + r)} l `
+                + `${pdfNb(x)} ${pdfNb(yb + r - k)} ${pdfNb(x + r - k)} ${pdfNb(yb)} ${pdfNb(x + r)} ${pdfNb(yb)} c h`;
+        } else {
+            chemin = `${pdfNb(x)} ${pdfNb(yb)} ${pdfNb(w)} ${pdfNb(h)} re`;
+        }
+        let ops = "q ";
+        if (fond) ops += `${pdfCouleur(fond)} rg `;
+        if (bord) ops += `${pdfCouleur(bord)} RG ${pdfNb(epaisseur)} w `;
+        ops += chemin + " " + (fond && bord ? "B" : fond ? "f" : bord ? "S" : "n") + " Q";
+        this._op(ops);
+    }
+    ligne(x1, y1, x2, y2, { couleur = "#dde2ec", epaisseur = 0.8, tirets = null } = {}) {
+        this._op(`q ${pdfCouleur(couleur)} RG ${pdfNb(epaisseur)} w ${tirets ? `[${tirets}] 0 d ` : ""}${pdfNb(x1)} ${pdfNb(this._Y(y1))} m ${pdfNb(x2)} ${pdfNb(this._Y(y2))} l S Q`);
+    }
+    // y = bord haut de la ligne de texte ; la base est calculée à partir de la taille
+    texte(x, y, valeur, { taille = 10, gras = false, italique = false, couleur = "#1b2333", interligne = 1.35, align = "left", largeur = 0 } = {}) {
+        const t = pdfNettoyer(valeur);
+        if (!t) return;
+        const police = gras ? "F2" : italique ? "F3" : "F1";
+        const base = y + (taille * interligne - taille) / 2 + taille * 0.78;
+        let px = x;
+        if (align === "right") px = x + largeur - pdfLargeur(t, gras, taille);
+        else if (align === "center") px = x + (largeur - pdfLargeur(t, gras, taille)) / 2;
+        this._op(`q BT ${pdfCouleur(couleur)} rg /${police} ${pdfNb(taille)} Tf 1 0 0 1 ${pdfNb(px)} ${pdfNb(this._Y(base))} Tm ${pdfHex(t)} Tj ET Q`);
+    }
+    lien(x, y, w, h, url) {
+        if (!/^https?:\/\/[\x21-\x7E]+$/.test(url || "")) return;
+        this.page.liens.push({ x, y: this._Y(y + h), w, h, url: url.replace(/[()\\]/g, c => "\\" + c) });
+    }
+
+    /* ---------- texte ---------- */
+    couper(valeur, largeurMax, { gras = false, taille = 10 } = {}) {
+        const lignes = [];
+        for (const para of pdfNettoyer(valeur).split("\n")) {
+            let courante = "";
+            for (let mot of para.split(/ +/)) {
+                if (!mot) continue;
+                while (pdfLargeur(mot, gras, taille) > largeurMax) {
+                    let coupe = mot.length;
+                    while (coupe > 1 && pdfLargeur(mot.slice(0, coupe), gras, taille) > largeurMax) coupe--;
+                    if (courante) { lignes.push(courante); courante = ""; }
+                    lignes.push(mot.slice(0, coupe));
+                    mot = mot.slice(coupe);
+                }
+                const essai = courante ? courante + " " + mot : mot;
+                if (pdfLargeur(essai, gras, taille) <= largeurMax) courante = essai;
+                else { lignes.push(courante); courante = mot; }
+            }
+            lignes.push(courante);
+        }
+        return lignes;
+    }
+    hauteurTexte(valeur, largeurMax, opts = {}) {
+        const taille = opts.taille || 10, inter = opts.interligne || 1.35;
+        return this.couper(valeur, largeurMax, opts).length * taille * inter;
+    }
+    paragraphe(valeur, { taille = 10, gras = false, italique = false, couleur = this.couleurs.encre, x = this.marge.gauche, largeur = this.largeurUtile, interligne = 1.35, apres = 6 } = {}) {
+        const lh = taille * interligne;
+        for (const l of this.couper(valeur, largeur, { gras, taille })) {
+            this.assurer(lh);
+            this.texte(x, this.y, l, { taille, gras, italique, couleur, interligne });
+            this.y += lh;
+        }
+        this.y += apres;
+    }
+    puces(elements, { taille = 10, couleur = this.couleurs.encre, puce = "•", retrait = 14, apres = 3, x = this.marge.gauche, largeur = this.largeurUtile } = {}) {
+        const lh = taille * 1.35;
+        for (const el of elements) {
+            const lignes = this.couper(el, largeur - retrait, { taille });
+            this.assurer(lh * Math.min(lignes.length, 2));
+            this.texte(x + 2, this.y, puce, { taille, couleur: this.couleurs.primaire, gras: true });
+            lignes.forEach((l, i) => {
+                this.assurer(lh);
+                this.texte(x + retrait, this.y, l, { taille, couleur });
+                this.y += lh;
+            });
+            this.y += apres;
+        }
+    }
+
+    /* ---------- blocs ---------- */
+    titreSection(numero, titre, couleur = this.couleurs.primaire) {
+        this.assurer(96);
+        this.y += 8;
+        const h = 28;
+        this.rect(this.marge.gauche, this.y, this.largeurUtile, h, { fond: couleur, rayon: 6 });
+        if (numero) {
+            this.texte(this.marge.gauche + 12, this.y + 4, String(numero), { taille: 12, gras: true, couleur: "#ffffff", interligne: 1.6 });
+        }
+        this.texte(this.marge.gauche + (numero ? 32 : 12), this.y + 3, titre, { taille: 13, gras: true, couleur: "#ffffff", interligne: 1.6 });
+        this.y += h + 10;
+    }
+    sousTitre(titre, couleur = this.couleurs.encre) {
+        this.assurer(54);
+        this.y += 4;
+        this.rect(this.marge.gauche, this.y + 2, 3, 13, { fond: this.couleurs.primaire });
+        this.texte(this.marge.gauche + 10, this.y, titre, { taille: 11.5, gras: true, couleur, interligne: 1.3 });
+        this.y += 20;
+    }
+    mention(valeur, { taille = 8.5, couleur = this.couleurs.doux, apres = 8 } = {}) {
+        this.paragraphe(valeur, { taille, couleur, italique: true, apres });
+    }
+    encart(valeur, { ton = "info", taille = 9.5, titre = "" } = {}) {
+        const palette = {
+            info: [this.couleurs.clair, this.couleurs.primaire],
+            ok: [this.couleurs.vertClair, this.couleurs.vert],
+            alerte: [this.couleurs.ambreClair, this.couleurs.ambre],
+            danger: [this.couleurs.rougeClair, this.couleurs.rouge]
+        }[ton] || [this.couleurs.clair, this.couleurs.primaire];
+        const pad = 10, w = this.largeurUtile, lh = taille * 1.38;
+        const lignes = this.couper(valeur, w - pad * 2 - 6, { taille });
+        const hTitre = titre ? taille * 1.5 + 2 : 0;
+        const h = pad * 2 + hTitre + lignes.length * lh;
+        this.assurer(Math.min(h, 140));
+        this.rect(this.marge.gauche, this.y, w, h, { fond: palette[0], rayon: 7 });
+        this.rect(this.marge.gauche, this.y, 4, h, { fond: palette[1], rayon: 2 });
+        let yy = this.y + pad;
+        if (titre) { this.texte(this.marge.gauche + pad + 4, yy, titre, { taille, gras: true, couleur: palette[1], interligne: 1.5 }); yy += hTitre; }
+        for (const l of lignes) { this.texte(this.marge.gauche + pad + 4, yy, l, { taille, couleur: this.couleurs.encre, interligne: 1.38 }); yy += lh; }
+        this.y += h + 8;
+    }
+    pastille(x, y, valeur, { fond, texte = this.couleurs.encre, taille = 8 } = {}) {
+        const t = pdfNettoyer(valeur);
+        const w = pdfLargeur(t, true, taille) + 12, h = taille + 7;
+        this.rect(x, y, w, h, { fond, rayon: h / 2 });
+        this.texte(x + 6, y + 0.5, t, { taille, gras: true, couleur: texte, interligne: (h) / taille });
+        return w;
+    }
+    // Carte avec liseré de couleur : texte principal, pastilles, note.
+    carte({ couleur = this.couleurs.primaire, titre = "", texte = "", pastilles = [], note = "", fond = this.couleurs.blanc } = {}) {
+        const pad = 10, w = this.largeurUtile, interieur = w - pad * 2 - 6;
+        const tT = 10.5, tN = 8.5, tp = 8;
+        const lignesTitre = titre ? this.couper(titre, interieur, { gras: true, taille: 10 }) : [];
+        const lignesTexte = texte ? this.couper(texte, interieur, { taille: tT }) : [];
+        const lignesNote = note ? this.couper(note, interieur, { taille: tN }) : [];
+        // pastilles : on mesure le nombre de lignes de pastilles
+        let nbLignesP = 0, cx = 0;
+        const largeurs = pastilles.map(p => pdfLargeur(pdfNettoyer(p.t), true, tp) + 12);
+        if (pastilles.length) {
+            nbLignesP = 1;
+            largeurs.forEach(lw => { if (cx + lw > interieur) { nbLignesP++; cx = 0; } cx += lw + 5; });
+        }
+        const hP = nbLignesP * (tp + 7 + 4);
+        const h = pad * 2 + lignesTitre.length * 10 * 1.35 + lignesTexte.length * tT * 1.4 + (lignesTexte.length || lignesTitre.length ? 3 : 0) + hP + lignesNote.length * tN * 1.4;
+        this.assurer(Math.min(h + 6, 200));
+        this.rect(this.marge.gauche, this.y, w, h, { fond, bord: this.couleurs.ligne, rayon: 8, epaisseur: 0.7 });
+        this.rect(this.marge.gauche + 0.4, this.y + 6, 4, h - 12, { fond: couleur, rayon: 2 });
+        let yy = this.y + pad, x0 = this.marge.gauche + pad + 6;
+        lignesTitre.forEach(l => { this.texte(x0, yy, l, { taille: 10, gras: true, couleur: this.couleurs.encre }); yy += 10 * 1.35; });
+        lignesTexte.forEach(l => { this.texte(x0, yy, l, { taille: tT, couleur: this.couleurs.encre, interligne: 1.4 }); yy += tT * 1.4; });
+        if (lignesTexte.length || lignesTitre.length) yy += 3;
+        if (pastilles.length) {
+            let px = x0; yy += 1;
+            pastilles.forEach((p, i) => {
+                if (px + largeurs[i] > x0 + interieur) { px = x0; yy += tp + 7 + 4; }
+                this.pastille(px, yy, p.t, { fond: p.fond || this.couleurs.fond, texte: p.fg || this.couleurs.encre, taille: tp });
+                px += largeurs[i] + 5;
+            });
+            yy += tp + 7 + 4 - 1;
+        }
+        lignesNote.forEach(l => { this.texte(x0, yy, l, { taille: tN, couleur: this.couleurs.doux, italique: true, interligne: 1.4 }); yy += tN * 1.4; });
+        this.y += h + 7;
+    }
+    tuiles(tuiles, colonnes = 3) {
+        const ecart = 10, w = (this.largeurUtile - ecart * (colonnes - 1)) / colonnes, h = 64;
+        for (let i = 0; i < tuiles.length; i += colonnes) {
+            this.assurer(h + 8);
+            tuiles.slice(i, i + colonnes).forEach((t, j) => {
+                const x = this.marge.gauche + j * (w + ecart);
+                this.rect(x, this.y, w, h, { fond: t.fond || this.couleurs.fond, rayon: 9 });
+                this.texte(x + 12, this.y + 8, t.valeur, { taille: 22, gras: true, couleur: t.couleur || this.couleurs.primaire, interligne: 1.2 });
+                const lignes = this.couper(t.libelle, w - 24, { taille: 8.5 });
+                lignes.slice(0, 2).forEach((l, k) => this.texte(x + 12, this.y + 36 + k * 11.5, l, { taille: 8.5, couleur: this.couleurs.doux, interligne: 1.3 }));
+            });
+            this.y += h + 10;
+        }
+    }
+    // Barre horizontale : libellé sur une ligne, barre dessous, valeur à droite.
+    barre(libelle, ratio, droite, { couleur = this.couleurs.primaire, gras = false } = {}) {
+        const taille = 9.5, w = this.largeurUtile;
+        const lignes = this.couper(libelle, w, { taille, gras });
+        const h = lignes.length * taille * 1.35 + 14;
+        this.assurer(h + 4);
+        lignes.forEach(l => { this.texte(this.marge.gauche, this.y, l, { taille, gras, couleur: this.couleurs.encre }); this.y += taille * 1.35; });
+        const largeurDroite = 96;
+        this.rect(this.marge.gauche, this.y + 2, w - largeurDroite, 8, { fond: this.couleurs.fond, rayon: 4 });
+        const r = Math.max(0, Math.min(1, ratio || 0));
+        if (r > 0) this.rect(this.marge.gauche, this.y + 2, Math.max(8, (w - largeurDroite) * r), 8, { fond: couleur, rayon: 4 });
+        this.texte(this.marge.gauche + w - largeurDroite + 8, this.y - 1, droite, { taille: 9, gras, couleur: this.couleurs.encre, interligne: 1.5 });
+        this.y += 16;
+    }
+    tableau({ colonnes, lignes, taille = 9, pad = 5, zebra = true, hauteurMin = 0, grille = false }) {
+        const total = colonnes.reduce((s, c) => s + c.ratio, 0);
+        const largeurs = colonnes.map(c => c.ratio / total * this.largeurUtile);
+        const lh = taille * 1.35;
+        const entete = () => {
+            const h = lh + pad * 2;
+            this.rect(this.marge.gauche, this.y, this.largeurUtile, h, { fond: this.couleurs.primaire, rayon: 4 });
+            let x = this.marge.gauche;
+            colonnes.forEach((c, i) => {
+                this.texte(x + pad, this.y + pad, c.titre, { taille, gras: true, couleur: "#ffffff", align: c.align || "left", largeur: largeurs[i] - pad * 2 });
+                x += largeurs[i];
+            });
+            this.y += h;
+        };
+        this.assurer(lh * 4 + pad * 4);
+        entete();
+        const ancien = this.enTeteRepete;
+        lignes.forEach((ligne, n) => {
+            const cellules = ligne.map((c, i) => {
+                const obj = (c && typeof c === "object") ? c : { t: c };
+                return { ...obj, lignes: this.couper(obj.t ?? "", largeurs[i] - pad * 2, { gras: !!obj.gras, taille }) };
+            });
+            const h = Math.max(hauteurMin, Math.max(...cellules.map(c => c.lignes.length)) * lh + pad * 2);
+            if (this.y + h > this.bas) {
+                this.nouvellePage();
+                entete();
+            }
+            if (zebra && n % 2 === 1) this.rect(this.marge.gauche, this.y, this.largeurUtile, h, { fond: this.couleurs.fond });
+            let x = this.marge.gauche;
+            cellules.forEach((c, i) => {
+                c.lignes.forEach((l, k) => this.texte(x + pad, this.y + pad + k * lh, l, {
+                    taille, gras: !!c.gras, couleur: c.couleur || this.couleurs.encre,
+                    align: colonnes[i].align || "left", largeur: largeurs[i] - pad * 2
+                }));
+                x += largeurs[i];
+            });
+            if (grille) {
+                let gx = this.marge.gauche;
+                largeurs.forEach((lw, i) => {
+                    this.ligne(gx, this.y, gx, this.y + h, { couleur: this.couleurs.ligne, epaisseur: 0.5 });
+                    gx += lw;
+                });
+                this.ligne(gx, this.y, gx, this.y + h, { couleur: this.couleurs.ligne, epaisseur: 0.5 });
+            }
+            this.ligne(this.marge.gauche, this.y + h, this.marge.gauche + this.largeurUtile, this.y + h, { couleur: this.couleurs.ligne, epaisseur: 0.5 });
+            this.y += h;
+        });
+        this.enTeteRepete = ancien;
+        this.y += 8;
+    }
+    lignesAremplir(n, hauteur = 22) {
+        for (let i = 0; i < n; i++) {
+            this.assurer(hauteur);
+            this.y += hauteur;
+            this.ligne(this.marge.gauche, this.y, this.marge.gauche + this.largeurUtile, this.y, { couleur: "#b8c0d2", epaisseur: 0.6, tirets: "2 2" });
+        }
+        this.y += 6;
+    }
+
+    /* ---------- assemblage ---------- */
+    construire(piedGauche, enTeteTexte, date = new Date()) {
+        const n = this.pages.length;
+        this.pages.forEach((p, i) => {
+            this.page = p;
+            if (i > 0 && enTeteTexte) {
+                this.texte(this.marge.gauche, 24, enTeteTexte, { taille: 8, couleur: this.couleurs.doux });
+                this.ligne(this.marge.gauche, 40, PDF_A4.w - this.marge.droite, 40, { couleur: this.couleurs.ligne });
+            }
+            this.ligne(this.marge.gauche, PDF_A4.h - 38, PDF_A4.w - this.marge.droite, PDF_A4.h - 38, { couleur: this.couleurs.ligne });
+            if (piedGauche) this.texte(this.marge.gauche, PDF_A4.h - 33, piedGauche, { taille: 7.5, couleur: this.couleurs.doux });
+            this.texte(this.marge.gauche, PDF_A4.h - 33, `Page ${i + 1} / ${n}`, { taille: 7.5, couleur: this.couleurs.doux, align: "right", largeur: this.largeurUtile });
+        });
+
+        const objets = [];            // objets[i] = contenu de l'objet i+1
+        const ajouter = (c) => { objets.push(c); return objets.length; };
+        const racine = ajouter("");   // 1 : catalogue (rempli plus bas)
+        const arbre = ajouter("");    // 2 : pages
+        const f1 = ajouter("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+        const f2 = ajouter("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+        const f3 = ajouter("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>");
+        const pad2 = (v) => String(v).padStart(2, "0");
+        const d = date;
+        const dateTxt = `D:${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}${pad2(d.getHours())}${pad2(d.getMinutes())}${pad2(d.getSeconds())}`;
+        const info = ajouter(`<< /Title ${pdfHexUtf16(this.meta.titre || "Document")} /Author ${pdfHexUtf16(this.meta.auteur || "Espace Classe")} /Subject ${pdfHexUtf16(this.meta.sujet || "")} /Creator (Espace Classe) /Producer (Espace Classe) /CreationDate (${dateTxt}) >>`);
+        const kids = [];
+        this.pages.forEach((p) => {
+            const contenu = p.ops.join("\n");
+            const idContenu = ajouter(`<< /Length ${contenu.length} >>\nstream\n${contenu}\nendstream`);
+            const annots = p.liens.map(l => ajouter(`<< /Type /Annot /Subtype /Link /Rect [${pdfNb(l.x)} ${pdfNb(l.y)} ${pdfNb(l.x + l.w)} ${pdfNb(l.y + l.h)}] /Border [0 0 0] /A << /S /URI /URI (${l.url}) >> >>`));
+            const idPage = ajouter(`<< /Type /Page /Parent ${arbre} 0 R /MediaBox [0 0 ${PDF_A4.w} ${PDF_A4.h}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R /F3 ${f3} 0 R >> >> /Contents ${idContenu} 0 R${annots.length ? ` /Annots [${annots.map(a => a + " 0 R").join(" ")}]` : ""} >>`);
+            kids.push(idPage);
+        });
+        objets[racine - 1] = `<< /Type /Catalog /Pages ${arbre} 0 R /Lang (fr-FR) /ViewerPreferences << /DisplayDocTitle true >> >>`;
+        objets[arbre - 1] = `<< /Type /Pages /Kids [${kids.map(k => k + " 0 R").join(" ")}] /Count ${kids.length} >>`;
+
+        let sortie = "%PDF-1.4\n%âãÏÓ\n";
+        const positions = [];
+        objets.forEach((c, i) => { positions.push(sortie.length); sortie += `${i + 1} 0 obj\n${c}\nendobj\n`; });
+        const debutXref = sortie.length;
+        sortie += `xref\n0 ${objets.length + 1}\n0000000000 65535 f \n`;
+        positions.forEach(p => { sortie += String(p).padStart(10, "0") + " 00000 n \n"; });
+        sortie += `trailer\n<< /Size ${objets.length + 1} /Root ${racine} 0 R /Info ${info} 0 R >>\nstartxref\n${debutXref}\n%%EOF\n`;
+
+        const octets = new Uint8Array(sortie.length);
+        for (let i = 0; i < sortie.length; i++) octets[i] = sortie.charCodeAt(i) & 255;
+        return { octets, pages: n };
+    }
+}
+
+/* =====================================================
+   CONSEIL DE CLASSE : analyse « intelligente » des données
+   (fonctions pures, sans accès à la page ni à Supabase)
+===================================================== */
+
+function ccNorm(valeur) {
+    return String(valeur ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’‘`]/g, "'");
+}
+function ccMotRegex(mot) {
+    const m = ccNorm(mot).trim();
+    if (!m) return null;
+    const e = m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // mot court : mot entier ; mot long : début de mot (gère les pluriels et conjugaisons)
+    return m.length <= 3 ? new RegExp("(^|[^a-z0-9])" + e + "([^a-z0-9]|$)") : new RegExp("(^|[^a-z0-9])" + e);
+}
+function ccRegexListe(mots) { return mots.map(ccMotRegex).filter(Boolean); }
+function ccCompte(texteNorm, regexes) { let n = 0; for (const r of regexes) if (r.test(texteNorm)) n++; return n; }
+
+const CC_THEMES = [
+    { cle: "sorties", label: "Sorties et voyages", mots: ["sortie", "voyage", "excursion", "visite", "escape", "laser", "bowling", "patinoire", "cinema", "parc d", "piscine", "karting", "accrobranche", "randonnee", "pique-nique", "pique nique", "musee", "concert", "trampoline", "ski", "sejour", "week-end", "weekend"] },
+    { cle: "restauration", label: "Restauration (self, cantine)", mots: ["cantine", "self", "repas", "manger", "dejeuner", "restauration", "nourriture", "menu", "cafeteria", "distributeur", "boisson", "gouter", "micro-onde", "microonde", "frigo"] },
+    { cle: "horaires", label: "Horaires et emploi du temps", mots: ["emploi du temps", "horaire", "pause", "recre", "heure", "midi", "permanence", "retard", "fin des cours", "planning", "calendrier"] },
+    { cle: "enseignements", label: "Enseignements et travail", mots: ["cours", "maths", "math", "physique", "chimie", "bio", "biologie", "francais", "anglais", "histoire", "svt", "nsi", "sti2d", "prof", "professeur", "enseignant", "devoir", "controle", "dst", "bac blanc", "examen", "note", "evaluation", "interro", "travail", "livre", "exercice", "corrige", "revision", "methode", "soutien", "aide aux devoirs", "ap", "orientation", "stage", "programme", "matiere"] },
+    { cle: "locaux", label: "Locaux et confort", mots: ["salle", "chaise", "table", "chauffage", "tableau", "vestiaire", "casier", "toilette", "wc", "ventilation", "fenetre", "lumiere", "banc", "cour", "locaux", "mobilier", "radiateur", "climatisation", "clim", "temperature", "froid"] },
+    { cle: "numerique", label: "Site, numérique et matériel", mots: ["wifi", "ordinateur", "pc", "tablette", "internet", "ent", "pronote", "imprimante", "projecteur", "numerique", "logiciel", "calculatrice", "ecran", "site", "application", "appli", "emoji", "reaction", "bug"] },
+    { cle: "reglement", label: "Règlement et vie scolaire", mots: ["chewing", "reglement", "regle", "interdit", "interdiction", "autoriser", "autorise", "autorisation", "tenue", "sanction", "punition", "casquette", "capuche", "telephone", "portable", "bonbon", "musique", "retenue", "vie scolaire", "cpe", "surveillant", "absence"] },
+    { cle: "ambiance", label: "Ambiance et vie de classe", mots: ["ambiance", "entraide", "cohesion", "harcelement", "respect", "solidarite", "jeu", "jeux", "tournoi", "soiree", "fete", "bde", "association", "club", "photo", "sweat", "tshirt", "t-shirt", "cadeau", "anniversaire", "secret santa", "sport", "foot", "basket", "amis"] }
+];
+const CC_THEME_AUTRE = { cle: "autre", label: "Autres idées" };
+CC_THEMES.forEach(t => { t.regex = ccRegexListe(t.mots); });
+
+function ccTheme(texte) {
+    const n = ccNorm(texte);
+    let meilleur = null, max = 0;
+    for (const t of CC_THEMES) {
+        const hits = ccCompte(n, t.regex);
+        if (hits > max) { max = hits; meilleur = t; }
+    }
+    return meilleur || CC_THEME_AUTRE;
+}
+function ccLabelTheme(cle) { return (CC_THEMES.find(t => t.cle === cle) || CC_THEME_AUTRE).label; }
+
+/* ---------- Détecteur « à relire avant de présenter » ---------- */
+const CC_FLAGS = [
+    { type: "personnel", libelle: "parle de la vie privée de camarades", regex: ccRegexListe(["couple", "tourtereau", "amoureu", "copain", "copine", "petit ami", "petite amie", "crush", "embrass", "sortir avec", "sexe", "sexuel", "nude"]) },
+    { type: "irrespect", libelle: "contient un langage irrespectueux", regex: ccRegexListe(["connard", "connasse", "debile", "idiot", "imbecile", "nul a chier", "merde", "putain", "pute", "salope", "ta gueule", "ferme ta", "fdp", "ntm", "enculer", "batard", "con", "tg"]) }
+];
+const CC_RE_NOMINATIF = /\b(M\.|Mme|Mr|Mlle|Monsieur|Madame)\s+[A-ZÀ-Ý][a-zà-ÿ]{2,}/;
+function ccFlags(texte) {
+    const n = ccNorm(texte), flags = [];
+    for (const f of CC_FLAGS) if (ccCompte(n, f.regex) > 0) flags.push({ type: f.type, libelle: f.libelle });
+    if (CC_RE_NOMINATIF.test(String(texte))) flags.push({ type: "nominatif", libelle: "cite nommément un adulte" });
+    return flags;
+}
+
+/* ---------- Réactions : soutien / contre / à clarifier ---------- */
+const ccCp = (codes) => codes.split(" ").map(c => String.fromCodePoint(...c.split("-").map(h => parseInt(h, 16))));
+const CC_EMOJI_POUR = new Set(ccCp("1F44D 2764-FE0F 1F499 1F49A 1F49B 1F49C 1F9E1 1F90D 1F5A4 1F495 1F496 1F60D 1F970 1F929 1F525 1F4AF 1F44F 1F64C 1F44C 1F4AA 1F91D 1F389 1F973 2728 1F680 1F4A1 1F3C6 2B50 2705 1F600 1F601 1F60A 1F607 1F60E 1F3AF 1F618 1F64F 1F91E 1F308 1F3AE 1F355 26BD 1F3B5 1F9E0 1F4DA 1F917 1F609"));
+const CC_EMOJI_CONTRE = new Set(ccCp("1F44E 1F621 1F92E 1F922 1F644 1F634 274C 1F624 1F494 1F62C"));
+const CC_EMOJI_FLOU = new Set(ccCp("2753 1F914 1F928 1F635"));
+
+function ccCompteurs(reactions) {
+    let pour = 0, contre = 0, flou = 0, autres = 0;
+    for (const [emoji, nb] of Object.entries(reactions || {})) {
+        const n = Number(nb) || 0;
+        if (CC_EMOJI_POUR.has(emoji)) pour += n;
+        else if (CC_EMOJI_CONTRE.has(emoji)) contre += n;
+        else if (CC_EMOJI_FLOU.has(emoji)) flou += n;
+        else autres += n;
+    }
+    const total = pour + contre + flou + autres;
+    const exprimes = pour + contre;
+    return { pour, contre, flou, autres, total, net: pour - contre, approbation: exprimes ? pour / exprimes : 0 };
+}
+
+/* ---------- Idées : sélection automatique ---------- */
+const CC_RUBRIQUES_IDEES = {
+    retenue: { label: "Idées retenues par les délégués", couleur: "vert" },
+    a_examiner: { label: "Idées non triées, très soutenues par la classe", couleur: "ambre" },
+    realisee: { label: "Idées déjà réalisées", couleur: "primaire" },
+    de_cote: { label: "Idées mises de côté (pour mémoire)", couleur: "doux" }
+};
+
+function ccSeuilSoutien(effectif) { return Math.max(3, Math.ceil((effectif || 0) * 0.2)); }
+
+function ccClasserIdees(idees, { effectif = 0, inclureDeCote = false, overrides = {} } = {}) {
+    const seuil = ccSeuilSoutien(effectif);
+    return (idees || []).map(idee => {
+        const cpt = ccCompteurs(idee.reactions);
+        const flags = ccFlags(idee.contenu);
+        const theme = ccTheme(idee.contenu);
+        const statut = idee.statut || "nouveau";
+        let rubrique = null, auto = false, raison = "";
+
+        if (statut === "cool") { rubrique = "retenue"; auto = true; raison = "Retenue par les délégués"; }
+        else if (statut === "realisee") { rubrique = "realisee"; auto = true; raison = "Marquée comme réalisée"; }
+        else if (statut === "de_cote") {
+            rubrique = "de_cote"; auto = !!inclureDeCote;
+            raison = auto ? "Mise de côté, reprise pour mémoire" : "Mise de côté par les délégués";
+        } else {
+            rubrique = "a_examiner";
+            const plebiscitee = cpt.pour >= seuil && cpt.approbation >= 0.65 && cpt.net >= 2;
+            if (plebiscitee) { auto = true; raison = `Non triée mais plébiscitée (${cpt.pour} soutiens, ${cpt.contre} contre)`; }
+            else if (cpt.total === 0) raison = "Non triée, aucune réaction pour l’instant";
+            else if (cpt.contre >= cpt.pour && cpt.contre > 0) raison = "Non triée et mal accueillie par la classe";
+            else raison = `Non triée, soutien insuffisant (il faut au moins ${seuil} soutiens)`;
+        }
+        // Sujets sensibles : jamais repris automatiquement dans un document présenté aux adultes
+        const sensible = flags.length > 0;
+        if (sensible && auto) { auto = false; raison = "À relire : " + flags.map(f => f.libelle).join(", "); }
+        else if (sensible) raison += " · à relire : " + flags.map(f => f.libelle).join(", ");
+
+        const force = Object.prototype.hasOwnProperty.call(overrides, String(idee.id)) ? !!overrides[String(idee.id)] : null;
+        const inclus = force === null ? auto : force;
+        const aClarifier = cpt.flou >= 2 && cpt.flou >= 0.15 * Math.max(cpt.total, 1);
+        return { ...idee, statut, cpt, flags, theme: theme.cle, themeLabel: theme.label, rubrique, auto, inclus, force, raison, aClarifier, sensible };
+    });
+}
+
+function ccTrierIdees(liste) {
+    return liste.slice().sort((a, b) => (b.cpt.net - a.cpt.net) || (b.cpt.pour - a.cpt.pour) || (String(b.created_at).localeCompare(String(a.created_at))));
+}
+
+/* ---------- Sondages ---------- */
+function ccSondageEstSortie(sondage, catalogue) {
+    const re = ccRegexListe(CC_THEMES[0].mots);
+    const texte = ccNorm([sondage.question, ...(sondage.options || [])].join(" "));
+    if (ccCompte(texte, re) > 0) return true;
+    return (sondage.options || []).some(o => ccTrouverPiste(o, catalogue).length > 0);
+}
+function ccAnalyserSondages(sondages, catalogue) {
+    return (sondages || []).map(s => {
+        const options = Array.isArray(s.options) ? s.options : [];
+        const votes = (s.votes || []).map(v => Number(v) || 0);
+        const total = votes.reduce((a, b) => a + b, 0);
+        const lignes = options.map((label, i) => ({ label, votes: votes[i] || 0, pct: total ? (votes[i] || 0) / total : 0 }));
+        const classees = lignes.slice().sort((a, b) => b.votes - a.votes);
+        const premier = classees[0], second = classees[1];
+        const marge = premier && second && total ? premier.pct - second.pct : (premier && total ? premier.pct : 0);
+        let verdict = "aucun";
+        if (total > 0) verdict = marge >= 0.15 ? "net" : (premier.votes === second?.votes ? "egalite" : "serre");
+        const effectif = Number(s.effectif) || 0;
+        const participation = effectif ? total / effectif : 0;
+        return {
+            ...s, lignes, total, gagnante: total ? premier : null, marge, verdict, effectif, participation,
+            sortie: ccSondageEstSortie(s, catalogue)
+        };
+    });
+}
+
+/* ---------- Sorties : pistes chiffrées ---------- */
+function ccPreparerCatalogue(catalogue) {
+    return (catalogue || []).filter(c => c.actif !== false).map(c => ({
+        ...c,
+        _regex: ccRegexListe(String(c.mots_cles || "").split(",").concat([c.nom]))
+    }));
+}
+function ccTrouverPiste(texte, catalogue) {
+    const n = ccNorm(texte);
+    return (catalogue || []).map(c => ({ c, hits: ccCompte(n, c._regex || ccRegexListe(String(c.mots_cles || "").split(",").concat([c.nom]))) }))
+        .filter(x => x.hits > 0).sort((a, b) => b.hits - a.hits).map(x => x.c);
+}
+function ccBudget(piste, effectif) {
+    const min = piste.tarif_min != null ? Number(piste.tarif_min) : null;
+    const max = piste.tarif_max != null ? Number(piste.tarif_max) : (min);
+    return {
+        min, max,
+        totalMin: min != null && effectif ? min * effectif : null,
+        totalMax: max != null && effectif ? max * effectif : null
+    };
+}
+function ccProposerSorties({ ideesSortie, sondagesSortie, catalogue, effectif }) {
+    const cat = ccPreparerCatalogue(catalogue);
+    const dejaVues = new Set();
+    const pistesSondage = [];
+    sondagesSortie.forEach(s => {
+        s.lignes.slice().sort((a, b) => b.votes - a.votes).forEach(l => {
+            const piste = ccTrouverPiste(l.label, cat)[0] || null;
+            if (piste) dejaVues.add(piste.id);
+            pistesSondage.push({ origine: `Sondage : ${l.label}`, vote: l, piste, budget: piste ? ccBudget(piste, effectif) : null, sondage: s });
+        });
+    });
+    const pistesIdees = [];
+    ideesSortie.forEach(i => {
+        ccTrouverPiste(i.contenu, cat).slice(0, 3).forEach(p => {
+            if (dejaVues.has(p.id)) return;
+            dejaVues.add(p.id);
+            pistesIdees.push({ origine: `Idée : « ${ccCourt(i.contenu, 60)} »`, piste: p, budget: ccBudget(p, effectif) });
+        });
+    });
+    // Autres pistes : on complète avec des options économiques et variées (une par catégorie)
+    const autres = [];
+    const categories = new Set();
+    cat.filter(c => !dejaVues.has(c.id)).slice().sort((a, b) => (Number(a.tarif_max ?? 999) - Number(b.tarif_max ?? 999)))
+        .forEach(c => { if (autres.length < 4 && !categories.has(c.categorie)) { categories.add(c.categorie); autres.push({ origine: "Piste économique ou éducative", piste: c, budget: ccBudget(c, effectif) }); } });
+    return { pistesSondage, pistesIdees, autres };
+}
+function ccCourt(texte, max) {
+    const t = String(texte || "").replace(/\s+/g, " ").trim();
+    return t.length > max ? t.slice(0, max - 1).trimEnd() + "…" : t;
+}
+
+/* ---------- Agenda ---------- */
+function ccLundi(dateIso) {
+    const [a, m, j] = dateIso.split("-").map(Number);
+    const d = new Date(Date.UTC(a, m - 1, j));
+    const jour = (d.getUTCDay() + 6) % 7;
+    d.setUTCDate(d.getUTCDate() - jour);
+    return d.toISOString().slice(0, 10);
+}
+function ccAjouterJours(dateIso, n) {
+    const [a, m, j] = dateIso.split("-").map(Number);
+    const d = new Date(Date.UTC(a, m - 1, j)); d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+}
+function ccIso(date) {
+    const p = (v) => String(v).padStart(2, "0");
+    return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+}
+function ccAnalyserAgenda(evenements, maintenant) {
+    const aujourdhui = ccIso(maintenant);
+    const evts = (evenements || []).map(e => ({ ...e, date: String(e.date).slice(0, 10) }));
+    const conseil = evts.find(e => e.date >= aujourdhui && (/conseil de classe/.test(ccNorm(e.titre)))) || null;
+    const aVenir = evts.filter(e => e.date >= aujourdhui);
+    const passes = evts.filter(e => e.date < aujourdhui);
+    const semaines = new Map();
+    evts.forEach(e => {
+        const lundi = ccLundi(e.date);
+        if (!semaines.has(lundi)) semaines.set(lundi, { lundi, evaluations: 0, total: 0 });
+        const s = semaines.get(lundi);
+        s.total++;
+        if (e.type === "controle" || e.type === "devoir") s.evaluations++;
+    });
+    const chargees = [...semaines.values()].filter(s => s.evaluations >= 3).sort((a, b) => a.lundi.localeCompare(b.lundi));
+    // Semaines « légères » dans les 8 prochaines semaines (idéales pour une sortie)
+    const legeres = [];
+    let lundi = ccAjouterJours(ccLundi(aujourdhui), 7);   // on propose à partir de la semaine prochaine
+    for (let k = 0; k < 8 && legeres.length < 3; k++, lundi = ccAjouterJours(lundi, 7)) {
+        const s = semaines.get(lundi);
+        const occupee = s && (s.evaluations > 0 || evts.some(e => e.date >= lundi && e.date <= ccAjouterJours(lundi, 4) && (e.type === "reunion" || e.type === "sortie")));
+        if (!occupee) legeres.push(lundi);
+    }
+    const parType = {};
+    evts.forEach(e => { parType[e.type] = (parType[e.type] || 0) + 1; });
+    return { evenements: evts, conseil, aVenir, passes, chargees, legeres, parType, aujourdhui };
+}
+
+/* ---------- Défi des classes ---------- */
+function ccAnalyserDefi(defi, debutIso, finIso) {
+    if (!defi) return null;
+    const historique = (defi.historique || []).filter(h => {
+        const m = String(h.mois).slice(0, 10);
+        return m >= debutIso.slice(0, 7) + "-01" && m <= finIso;
+    }).sort((a, b) => String(a.mois).localeCompare(String(b.mois)));
+    const enCours = defi.demarre && (defi.classes || []).some(c => Number(c.pts) > 0) ? defi : null;
+    if (!historique.length && !enCours) return null;
+    return { historique, enCours };
+}
+
+/* ---------- Analyse complète ---------- */
+function ccAnalyserTout(donnees, extras = {}, options = {}) {
+    const maintenant = extras.maintenant || new Date();
+    const sections = Object.assign({ idees: true, sondages: true, agenda: true, ap: true, defi: true, vie: true, sorties: true }, options.sections || {});
+    const effectif = (donnees.effectifs || []).reduce((s, e) => s + (Number(e.nb) || 0), 0);
+    const catalogue = ccPreparerCatalogue(extras.catalogue);
+
+    const idees = ccClasserIdees(donnees.idees, { effectif, inclureDeCote: !!options.inclureDeCote, overrides: options.overrides || {} });
+    const inclues = idees.filter(i => i.inclus);
+    const parRubrique = {};
+    Object.keys(CC_RUBRIQUES_IDEES).forEach(r => { parRubrique[r] = ccTrierIdees(inclues.filter(i => i.rubrique === r)); });
+    const ecartees = idees.filter(i => !i.inclus);
+    const ideesSortie = inclues.filter(i => i.theme === "sorties" && (i.rubrique === "retenue" || i.rubrique === "a_examiner"));
+
+    const sondages = ccAnalyserSondages(donnees.sondages, catalogue);
+    const sondagesSortie = sondages.filter(s => s.sortie);
+    const sorties = sections.sorties && (ideesSortie.length || sondagesSortie.length)
+        ? Object.assign(ccProposerSorties({ ideesSortie, sondagesSortie, catalogue, effectif }), { effectif })
+        : null;
+
+    const agenda = ccAnalyserAgenda(donnees.evenements, maintenant);
+    const defi = ccAnalyserDefi(extras.defi, donnees.periode.debut, donnees.periode.fin);
+
+    const participation = donnees.participation || {};
+    const tauxParticipation = participation.effectif ? participation.actifs / participation.effectif : 0;
+
+    const analyse = {
+        donnees, options: { ...options, sections }, maintenant, effectif, sections,
+        idees, parRubrique, ecartees, ideesSortie, nbEcarteesBenne: donnees.idees_ecartees || 0,
+        seuilSoutien: ccSeuilSoutien(effectif), sondages, sondagesSortie, sorties, agenda, defi,
+        ap: donnees.ap || {}, vie: donnees.vie || {}, participation, tauxParticipation
+    };
+    analyse.points = ccPointsAPorter(analyse);
+    return analyse;
+}
+
+/* ---------- « Points à porter au conseil » (ordre du jour automatique) ---------- */
+function ccEuro(v) {
+    if (v == null) return "";
+    const n = Number(v);
+    return (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ",")) + " €";
+}
+function ccFourchette(min, max, suffixe = "") {
+    if (min == null && max == null) return "tarif à demander";
+    if (min === max || max == null) return ccEuro(min) + suffixe;
+    if (min == null) return ccEuro(max) + suffixe;
+    if (Number(min) === 0 && Number(max) === 0) return "gratuit";
+    return `${Number(min).toLocaleString("fr-FR")} à ${ccEuro(max)}${suffixe}`.replace(/ à /, " à ");
+}
+function ccPlur(n, sing, plur) { return n > 1 ? plur : sing; }
+function ccPct(v) { return Math.round((v || 0) * 100) + " %"; }
+function ccDateCourte(iso) {
+    const [a, m, j] = String(iso).slice(0, 10).split("-");
+    return `${j}/${m}`;
+}
+function ccDateLongue(iso) {
+    const [a, m, j] = String(iso).slice(0, 10).split("-").map(Number);
+    return new Date(Date.UTC(a, m - 1, j, 12)).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+function ccPointsAPorter(a) {
+    const pts = [];
+    const sec = a.sections;
+    if (sec.sorties && a.sorties) {
+        const top = a.sondagesSortie.map(s => s.gagnante).filter(Boolean)[0];
+        const piste = a.sorties.pistesSondage.find(p => top && p.vote === top && p.budget && p.budget.totalMin != null);
+        let detail = "Une sortie de classe est demandée par les élèves.";
+        if (top) detail = `Le sondage place « ${top.label} » en tête (${ccPct(top.pct)}, ${top.votes} ${ccPlur(top.votes, "vote", "votes")}).`;
+        if (piste) detail += ` Budget estimé pour ${a.effectif} élèves : ${ccFourchette(piste.budget.totalMin, piste.budget.totalMax)} (tarifs indicatifs, hors transport).`;
+        pts.push({ titre: "Sortie de classe", detail });
+    }
+    if (sec.idees) {
+        const retenues = (a.parRubrique.retenue || []).filter(i => !(sec.sorties && a.sorties && i.theme === "sorties"));
+        const parTheme = new Map();
+        retenues.forEach(i => { if (!parTheme.has(i.theme)) parTheme.set(i.theme, []); parTheme.get(i.theme).push(i); });
+        [...parTheme.entries()].sort((x, y) => y[1].length - x[1].length).slice(0, 5).forEach(([theme, liste]) => {
+            const n = liste.length;
+            const citations = liste.slice(0, 2).map(i => `« ${ccCourt(i.contenu, 90)} »`).join(" ; ");
+            pts.push({ titre: ccLabelTheme(theme), detail: `${n} ${ccPlur(n, "idée retenue", "idées retenues")} : ${citations}${n > 2 ? ` (+ ${n - 2})` : ""}` });
+        });
+        const aEx = (a.parRubrique.a_examiner || []).filter(i => !(sec.sorties && a.sorties && i.theme === "sorties"));
+        if (aEx.length) pts.push({ titre: "Idées non triées à examiner", detail: `${aEx.length} ${ccPlur(aEx.length, "idée non classée", "idées non classées")} par les délégués mais très ${ccPlur(aEx.length, "soutenue", "soutenues")} par la classe.` });
+        const floues = [...(a.parRubrique.retenue || []), ...(a.parRubrique.a_examiner || [])].filter(i => i.aClarifier);
+        if (floues.length) pts.push({ titre: "Idées à reformuler", detail: `${floues.length} ${ccPlur(floues.length, "idée n’est pas bien comprise", "idées ne sont pas bien comprises")} (réaction « pas clair ») : prévoir une explication au conseil.` });
+    }
+    if (sec.sondages) {
+        a.sondages.filter(s => !s.sortie && s.total > 0).slice(0, 3).forEach(s => {
+            pts.push({ titre: "Sondage", detail: `« ${ccCourt(s.question, 80)} » : ${s.verdict === "net" ? "résultat net" : "résultat partagé"}, « ${s.gagnante.label} » en tête (${ccPct(s.gagnante.pct)} des ${s.total} votes).` });
+        });
+    }
+    if (sec.agenda && a.agenda.chargees.length) {
+        const s = a.agenda.chargees[0], reste = a.agenda.chargees.length - 1;
+        pts.push({ titre: "Charge de travail", detail: `Semaine du ${ccDateCourte(s.lundi)} chargée : ${s.evaluations} contrôles ou devoirs.${reste ? ` ${reste} autre${ccPlur(reste, "", "s")} semaine${ccPlur(reste, "", "s")} dans le même cas.` : ""}` });
+    }
+    if (sec.ap && a.ap.par_matiere && a.ap.par_matiere.length) {
+        const m = a.ap.par_matiere[0];
+        pts.push({ titre: "Accompagnement personnalisé", detail: `Matière la plus sollicitée : ${m.matiere} (${m.nb} AP).` });
+    }
+    if (a.participation.effectif && a.tauxParticipation < 0.5) {
+        pts.push({ titre: "Participation", detail: `Seulement ${ccPct(a.tauxParticipation)} des élèves ont été actifs sur le site : réfléchir à comment mieux les associer.` });
+    }
+    return pts;
+}
+
+/* =====================================================
+   CONSEIL DE CLASSE : mise en page du compte rendu PDF
+===================================================== */
+
+const CC_TYPES_EVT = { controle: "Contrôle", devoir: "Devoir", sortie: "Sortie", reunion: "Réunion", autre: "Autre", ap: "AP" };
+const CC_STATUTS_AP = { en_attente: "en attente", acceptee: "acceptées", refusee: "refusées", annulee: "annulées", terminee: "terminées" };
+
+function ccDateFr(iso) {
+    const [a, m, j] = String(iso).slice(0, 10).split("-").map(Number);
+    return new Date(Date.UTC(a, m - 1, j, 12)).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+function ccHeure(h) { return h ? String(h).slice(0, 5).replace(":", " h ").replace(/ h 00$/, " h").replace(/ h $/, " h") : ""; }
+function ccNomClasses(donnees) {
+    if (donnees.periode.classe) return donnees.periode.classe;
+    const noms = (donnees.effectifs || []).map(e => e.classe);
+    return noms.length ? noms.join(" + ") : "Toutes les classes";
+}
+function ccNomFichier(donnees, maintenant) {
+    const classe = ccNomClasses(donnees).replace(/\s*\+\s*/g, "-").replace(/[^A-Za-z0-9-]+/g, "");
+    return `Conseil-de-classe_${classe || "classes"}_${ccIso(maintenant)}.pdf`;
+}
+
+function ccConstruirePdf(A) {
+    const D = A.donnees, S = A.sections, O = A.options || {};
+    const classeTxt = ccNomClasses(D);
+    const debut = String(D.periode.debut).slice(0, 10), fin = String(D.periode.fin).slice(0, 10);
+    const maintenant = A.maintenant;
+    const doc = new PdfDoc({
+        titre: `Compte rendu des délégués — Conseil de classe ${classeTxt}`,
+        auteur: D.genere_par || "Délégués de classe",
+        sujet: `Période du ${ccDateFr(debut)} au ${ccDateFr(fin)}`
+    });
+    const C = doc.couleurs, L = doc.marge.gauche, W = doc.largeurUtile;
+    const heureTxt = maintenant.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    let num = 0;
+    const section = (titre, couleur) => doc.titreSection(++num, titre, couleur);
+
+    /* ---------- Couverture ---------- */
+    doc.rect(0, 0, PDF_A4.w, 176, { fond: C.primaire });
+    doc.rect(0, 176, PDF_A4.w, 5, { fond: C.fonce });
+    doc.texte(L, 44, `CONSEIL DE CLASSE  ·  ${classeTxt.toUpperCase()}`, { taille: 10, gras: true, couleur: "#cfdcff" });
+    doc.texte(L, 64, "Compte rendu des délégués", { taille: 30, gras: true, couleur: "#ffffff", interligne: 1.3 });
+    doc.texte(L, 108, "Ce que la classe pense, propose et attend : idées, sondages, agenda et vie de la classe.", { taille: 11, couleur: "#e7eeff" });
+    if (A.agenda.conseil) {
+        const c = A.agenda.conseil;
+        const t = `Conseil prévu le ${ccDateLongue(c.date)}${c.heure ? " à " + ccHeure(c.heure) : ""}`;
+        doc.pastille(L, 134, t, { fond: "#ffffff", texte: C.fonce, taille: 9.5 });
+    }
+    doc.y = 202;
+    const effTxt = (D.effectifs || []).map(e => `${e.classe} : ${e.nb} élèves`).join("   ·   ");
+    const lignesInfo = [
+        ["Classes", effTxt || "—"],
+        ["Période analysée", `du ${ccDateFr(debut)} au ${ccDateFr(fin)}`],
+        ["Délégués", (D.delegues || []).map(d => `${d.nom} (${d.classe})`).join(", ") || "—"],
+        ["Document", `généré le ${ccDateFr(ccIso(maintenant))} à ${heureTxt}${D.genere_par ? " par " + D.genere_par : ""}`]
+    ];
+    lignesInfo.forEach(([k, v]) => {
+        const lignes = doc.couper(v, W - 118, { taille: 10 });
+        doc.assurer(lignes.length * 14);
+        doc.texte(L, doc.y, k, { taille: 9, gras: true, couleur: C.doux, interligne: 1.5 });
+        lignes.forEach((l, i) => doc.texte(L + 118, doc.y + i * 14, l, { taille: 10, interligne: 1.4 }));
+        doc.y += lignes.length * 14 + 3;
+    });
+    doc.y += 8;
+
+    /* ---------- 1. L'essentiel ---------- */
+    section("L’essentiel");
+    const nbIdees = Object.values(A.parRubrique).reduce((s, l) => s + l.length, 0);
+    const nbSondagesVotes = A.sondages.filter(s => s.total > 0).length;
+    const nbAVenir = A.agenda.aVenir.length;
+    const tuiles = [];
+    if (S.idees) tuiles.push({ valeur: String(nbIdees), libelle: `idée${nbIdees > 1 ? "s" : ""} à présenter au conseil`, couleur: C.vert });
+    if (S.sondages) tuiles.push({ valeur: String(A.sondages.length), libelle: `sondage${A.sondages.length > 1 ? "s" : ""} réalisé${A.sondages.length > 1 ? "s" : ""} (${nbSondagesVotes} avec des votes)` });
+    tuiles.push({ valeur: A.participation.effectif ? ccPct(A.tauxParticipation) : "—", libelle: "des élèves actifs sur le site", couleur: A.tauxParticipation >= 0.5 ? C.vert : C.ambre });
+    if (S.agenda) tuiles.push({ valeur: String(nbAVenir), libelle: `événement${nbAVenir > 1 ? "s" : ""} à venir dans l’agenda` });
+    if (S.ap) tuiles.push({ valeur: String(A.ap.total || 0), libelle: "demandes ou propositions d’AP" });
+    if (S.vie) tuiles.push({ valeur: String(A.participation.reactions || 0), libelle: "réactions aux idées de la classe" });
+    doc.tuiles(tuiles, 3);
+
+    doc.sousTitre("Points à porter au conseil");
+    const extras = String(O.notes || "").split("\n").map(l => l.trim()).filter(Boolean);
+    if (!A.points.length && !extras.length) {
+        doc.paragraphe("Rien de particulier à signaler sur la période : peu d’activité ou pas encore d’idées retenues.", { color: C.doux });
+    }
+    A.points.forEach((p, i) => {
+        const largeurTxt = W - 30;
+        const detail = doc.couper(p.detail, largeurTxt, { taille: 9.5 });
+        const h = 15 + detail.length * 9.5 * 1.38 + 7;
+        doc.assurer(h);
+        doc.rect(L, doc.y + 1, 18, 18, { fond: C.clair, rayon: 9 });
+        doc.texte(L, doc.y + 3.5, String(i + 1), { taille: 9, gras: true, couleur: C.primaire, align: "center", largeur: 18, interligne: 1.3 });
+        doc.texte(L + 28, doc.y + 1, p.titre, { taille: 10.5, gras: true, interligne: 1.5 });
+        let yy = doc.y + 17;
+        detail.forEach(l => { doc.texte(L + 28, yy, l, { taille: 9.5, couleur: C.encre, interligne: 1.38 }); yy += 9.5 * 1.38; });
+        doc.y = yy + 6;
+    });
+    if (extras.length) {
+        doc.y += 2;
+        doc.encart(extras.map(l => "• " + l).join("\n"), { ton: "info", titre: "Ajouts des délégués" });
+    }
+
+    /* ---------- 2. Idées ---------- */
+    if (S.idees) {
+        section("Les idées de la classe", C.primaire);
+        const nbProposees = (D.idees || []).length + (D.idees_ecartees || 0);
+        const nbNonReprises = nbProposees - nbIdees;
+        doc.paragraphe(`${nbProposees} idée${nbProposees > 1 ? "s ont été proposées" : " a été proposée"} sur la période. ${nbIdees} ${nbIdees > 1 ? "sont reprises" : "est reprise"} ci-dessous ; ${nbNonReprises} ${nbNonReprises > 1 ? "ne le sont pas" : "ne l’est pas"} (à la benne, mises de côté ou trop peu soutenues).`, { taille: 10 });
+        const ordre = ["retenue", "a_examiner", "realisee", "de_cote"];
+        const couleursRub = { retenue: C.vert, a_examiner: C.ambre, realisee: C.primaire, de_cote: C.doux };
+        ordre.forEach(rub => {
+            const liste = A.parRubrique[rub] || [];
+            if (!liste.length) return;
+            doc.sousTitre(`${CC_RUBRIQUES_IDEES[rub].label} (${liste.length})`);
+            if (rub === "a_examiner") doc.mention("Pas encore classées par les délégués : reprises parce que la classe les soutient largement. À valider ensemble.");
+            if (rub === "de_cote") doc.mention("Mises de côté pour l’instant par les délégués ; rappelées uniquement pour mémoire.");
+            let groupes;
+            if (rub === "retenue") {
+                const m = new Map();
+                liste.forEach(i => { if (!m.has(i.theme)) m.set(i.theme, []); m.get(i.theme).push(i); });
+                groupes = [...m.entries()].sort((x, y) => y[1].length - x[1].length).map(([t, l]) => ({ titre: ccLabelTheme(t), liste: l }));
+            } else groupes = [{ titre: "", liste }];
+            groupes.forEach(g => {
+                if (g.titre && groupes.length > 1) {
+                    doc.assurer(60);
+                    doc.texte(L, doc.y, g.titre.toUpperCase(), { taille: 8, gras: true, couleur: C.doux, interligne: 1.5 });
+                    doc.y += 14;
+                }
+                g.liste.forEach(i => {
+                    const p = [];
+                    if (i.cpt.pour) p.push({ t: `${i.cpt.pour} soutien${i.cpt.pour > 1 ? "s" : ""}`, fond: C.vertClair, fg: C.vert });
+                    if (i.cpt.contre) p.push({ t: `${i.cpt.contre} contre`, fond: C.rougeClair, fg: C.rouge });
+                    if (i.aClarifier) p.push({ t: `${i.cpt.flou} ne comprennent pas : à reformuler`, fond: C.ambreClair, fg: C.ambre });
+                    if (rub !== "retenue" || groupes.length === 1) p.push({ t: i.themeLabel });
+                    const auteur = O.nomsAuteurs && i.auteur ? ` par ${i.auteur}${i.classe ? " (" + i.classe + ")" : ""}` : "";
+                    doc.carte({ couleur: couleursRub[rub], texte: i.contenu.trim(), pastilles: p, note: `Proposée le ${ccDateCourte(i.created_at)}${auteur}` });
+                });
+            });
+        });
+        if (!nbIdees) doc.paragraphe("Aucune idée à présenter pour le moment.", { italique: true, couleur: C.doux });
+        const aRelire = A.ecartees.filter(i => i.sensible && i.statut !== "benne").length;
+        if (aRelire) {
+            doc.encart(`${aRelire} idée${aRelire > 1 ? "s" : ""} retenue${aRelire > 1 ? "s" : ""} ou soutenue${aRelire > 1 ? "s" : ""} ${aRelire > 1 ? "n’ont" : "n’a"} volontairement pas été reprise${aRelire > 1 ? "s" : ""} : sujet personnel, langage inapproprié ou adulte cité nommément. Les délégués peuvent les relire et les ajouter à la main.`, { ton: "alerte", titre: "À relire avant de présenter" });
+        }
+    }
+
+    /* ---------- 3. Sorties ---------- */
+    if (S.sorties && A.sorties) {
+        const so = A.sorties;
+        section("Sorties et projets : pistes chiffrées", C.primaire);
+        const parts = [];
+        A.ideesSortie.forEach(i => parts.push(`« ${ccCourt(i.contenu, 70)} » (${i.cpt.pour} soutien${i.cpt.pour > 1 ? "s" : ""})`));
+        if (parts.length) doc.paragraphe("Idées de la classe sur ce thème : " + parts.join(" ; ") + ".", { taille: 10 });
+        if (A.sondagesSortie.length) doc.paragraphe("Les élèves se sont aussi exprimés par sondage (résultats détaillés plus loin).", { taille: 10 });
+
+        const lignesTab = (liste, avecVotes) => liste.map(r => {
+            const p = r.piste, b = r.budget;
+            const origine = avecVotes && r.vote ? `${ccPct(r.vote.pct)} des votes (${r.vote.votes})` : r.origine;
+            if (!p) return [{ t: r.vote ? r.vote.label : r.origine, gras: true }, origine, "à demander", "à demander", "—"];
+            const tarif = ccFourchette(b.min, b.max, " / élève");
+            const budget = b.totalMin != null ? ccFourchette(b.totalMin, b.totalMax) : "—";
+            const prec = p.precision_tarif === "confirme" ? { t: "confirmé", couleur: C.vert, gras: true } : { t: "indicatif", couleur: C.ambre };
+            return [{ t: p.nom + (p.duree ? `\n${p.duree}` : ""), gras: true }, origine, { t: tarif, align: "right" }, { t: budget, gras: true }, prec];
+        });
+        const cols = [
+            { titre: "Piste", ratio: 3.2 }, { titre: "Intérêt", ratio: 2.4 }, { titre: "Tarif", ratio: 2, align: "right" },
+            { titre: `Budget (${so.effectif} él.)`, ratio: 2.2, align: "right" }, { titre: "Tarif", ratio: 1.3 }
+        ];
+        const dedupl = [...so.pistesSondage, ...so.pistesIdees];
+        if (dedupl.length) {
+            doc.sousTitre("Pistes issues des sondages et des idées");
+            doc.tableau({ colonnes: cols, lignes: lignesTab(dedupl, true) });
+        }
+        if (so.autres.length) {
+            doc.sousTitre("Pour élargir le choix (économiques ou éducatives)");
+            doc.tableau({ colonnes: cols.map(c => ({ ...c })), lignes: lignesTab(so.autres, false) });
+        }
+        const detailsPistes = [...dedupl, ...so.autres].filter(r => r.piste && (r.piste.details || r.piste.lien));
+        if (detailsPistes.length) {
+            doc.sousTitre("À savoir sur ces lieux");
+            detailsPistes.forEach(r => {
+                const t = `${r.piste.nom} : ${r.piste.details || ""}${r.piste.ville ? " Lieu : " + r.piste.ville + "." : ""}${r.piste.lien ? " " + r.piste.lien : ""}`;
+                doc.puces([t], { taille: 9 });
+                if (r.piste.lien) { /* lien cliquable sur la dernière ligne du paragraphe */ doc.lien(L + 14, doc.y - 14, W - 14, 12, r.piste.lien); }
+            });
+        }
+        doc.encart(`Les tarifs marqués « indicatif » sont des ordres de grandeur par élève, hors transport : à confirmer auprès du lieu (tarif de groupe scolaire) avant toute décision. Le budget est calculé pour ${so.effectif} élèves.`, { ton: "alerte", titre: "Tarifs à confirmer" });
+        if (A.agenda.legeres.length) {
+            doc.paragraphe(`Semaines sans contrôle ni réunion connus dans l’agenda : ${A.agenda.legeres.map(l => "du " + ccDateCourte(l) + " au " + ccDateCourte(ccAjouterJours(l, 4))).join(" ; ")}. Les vacances scolaires sont à vérifier.`, { taille: 9.5, couleur: C.doux });
+        }
+        doc.sousTitre("Avant de se lancer");
+        doc.puces(["Obtenir l’accord de la direction et choisir une date compatible avec les contrôles.", "Prévoir autorisations parentales, transport et nombre d’accompagnateurs.", "Définir qui finance : participation des familles, foyer, vente ou action de la classe.", "Faire valider le choix final par un nouveau vote de la classe."], { taille: 9.5 });
+    }
+
+    /* ---------- 4. Sondages ---------- */
+    if (S.sondages) {
+        section("Les sondages", C.primaire);
+        if (!A.sondages.length) doc.paragraphe("Aucun sondage sur la période.", { italique: true, couleur: C.doux });
+        A.sondages.forEach(s => {
+            doc.assurer(100);
+            doc.paragraphe(s.question, { taille: 11, gras: true, apres: 1 });
+            const meta = [`Classe : ${s.classe === "Toutes" ? "toutes" : s.classe}`, s.ferme ? "clôturé" : "ouvert", ccDateFr(s.created_at), `${s.total} vote${s.total > 1 ? "s" : ""}${s.effectif ? ` sur ${s.effectif} élèves (${ccPct(s.participation)})` : ""}`];
+            doc.paragraphe(meta.join("  ·  "), { taille: 8.5, couleur: C.doux, apres: 5 });
+            if (!s.total) { doc.paragraphe("Aucun vote pour l’instant.", { italique: true, couleur: C.doux, taille: 9.5 }); return; }
+            const triees = s.lignes.slice().sort((x, y) => y.votes - x.votes);
+            triees.forEach(l => {
+                const gagnant = s.gagnante && l === triees[0];
+                doc.barre(l.label, l.pct, `${ccPct(l.pct)}  ·  ${l.votes}`, { couleur: gagnant ? C.primaire : "#9db3e8", gras: gagnant });
+            });
+            let conclusion = "";
+            if (s.verdict === "net") conclusion = `Résultat net : « ${s.gagnante.label} » l’emporte avec ${ccPct(s.gagnante.pct)} des votes.`;
+            else if (s.verdict === "egalite") conclusion = "Égalité en tête : un second tour ou une discussion est nécessaire.";
+            else conclusion = `Résultat serré : « ${s.gagnante.label} » est en tête mais l’écart est faible.`;
+            if (s.participation < 0.5 && s.effectif) conclusion += " Participation inférieure à la moitié de la classe.";
+            doc.paragraphe(conclusion, { taille: 9.5, italique: true, couleur: C.doux, apres: 12 });
+        });
+    }
+
+    /* ---------- 5. Agenda ---------- */
+    if (S.agenda) {
+        section("Agenda et charge de travail", C.primaire);
+        const ag = A.agenda;
+        if (ag.conseil) doc.encart(`${ccDateLongue(ag.conseil.date)}${ag.conseil.heure ? " à " + ccHeure(ag.conseil.heure) : ""} : ${ag.conseil.titre}`, { ton: "info", titre: "Prochain conseil de classe" });
+        if (ag.aVenir.length) {
+            doc.sousTitre("À venir");
+            doc.tableau({
+                colonnes: [{ titre: "Date", ratio: 2 }, { titre: "Événement", ratio: 5 }, { titre: "Type", ratio: 1.6 }, { titre: "Classe", ratio: 1.4 }],
+                lignes: ag.aVenir.slice(0, 14).map(e => [{ t: ccDateCourte(e.date) + (e.heure ? " " + ccHeure(e.heure) : ""), gras: true }, e.titre, CC_TYPES_EVT[e.type] || e.type, e.classe === "Toutes" ? "toutes" : e.classe])
+            });
+        } else doc.paragraphe("Aucun événement à venir dans l’agenda.", { italique: true, couleur: C.doux });
+        if (ag.chargees.length) doc.encart(ag.chargees.map(s => `Semaine du ${ccDateCourte(s.lundi)} : ${s.evaluations} contrôles ou devoirs`).join("\n"), { ton: "alerte", titre: "Semaines chargées à signaler" });
+        if (ag.passes.length) doc.paragraphe(`${ag.passes.length} événement${ag.passes.length > 1 ? "s" : ""} déjà passé${ag.passes.length > 1 ? "s" : ""} sur la période : ${ag.passes.slice(0, 6).map(e => e.titre).join(" ; ")}.`, { taille: 9.5, color: C.doux, couleur: C.doux });
+    }
+
+    /* ---------- 6. AP ---------- */
+    if (S.ap) {
+        section("Accompagnement personnalisé (AP)", C.primaire);
+        const ap = A.ap;
+        if (!ap.total) doc.paragraphe("Aucune AP enregistrée sur la période.", { italique: true, couleur: C.doux });
+        else {
+            const stat = Object.entries(ap.par_statut || {}).map(([k, v]) => `${v} ${CC_STATUTS_AP[k] || k}`).join(", ");
+            doc.puces([`${ap.total} AP au total : ${ap.demandes_eleves || 0} demande${(ap.demandes_eleves || 0) > 1 ? "s" : ""} d’élèves et ${ap.ap_classe || 0} proposée${(ap.ap_classe || 0) > 1 ? "s" : ""} pour la classe.`, `Répartition : ${stat}.`, ap.obligatoires ? `${ap.obligatoires} AP obligatoire${ap.obligatoires > 1 ? "s" : ""}.` : "Aucune AP obligatoire."], { taille: 10 });
+            if ((ap.par_matiere || []).length) {
+                doc.sousTitre("Matières les plus sollicitées");
+                const max = Math.max(...ap.par_matiere.map(m => m.nb));
+                ap.par_matiere.forEach(m => doc.barre(m.matiere, m.nb / max, `${m.nb} AP`));
+            }
+            doc.mention("Les demandes individuelles ne sont pas détaillées : seuls des totaux anonymes figurent ici. Les AP passées sont supprimées automatiquement par le site.");
+        }
+    }
+
+    /* ---------- 7. Défi ---------- */
+    if (A.defi && S.defi) {
+        section("Défi des classes", C.primaire);
+        if (A.defi.historique.length) {
+            doc.tableau({
+                colonnes: [{ titre: "Mois", ratio: 2 }, { titre: "Scores (points par élève)", ratio: 5 }, { titre: "Gagnante", ratio: 1.8 }, { titre: "Récompense", ratio: 3 }],
+                lignes: A.defi.historique.map(h => [ccDateFr(h.mois).replace(/^1 /, "").replace(/^1er /, ""), (h.scores || []).map(x => `${x.classe} : ${Number(x.score).toLocaleString("fr-FR")}`).join("  ·  "), { t: h.gagnante || "—", gras: true }, h.recompense || "—"])
+            });
+        }
+        if (A.defi.enCours) {
+            doc.sousTitre("Classement en cours");
+            const cl = A.defi.enCours.classes || [], max = Math.max(1, ...cl.map(c => Number(c.score) || 0));
+            cl.forEach(c => doc.barre(c.classe, (Number(c.score) || 0) / max, `${Number(c.score).toLocaleString("fr-FR")} pts/élève`));
+            if (A.defi.enCours.recompense) doc.paragraphe(`Récompense en jeu : ${A.defi.enCours.recompense}`, { taille: 9.5, italique: true, couleur: C.doux });
+        }
+    }
+
+    /* ---------- 8. Vie de la classe ---------- */
+    if (S.vie) {
+        section("Vie de la classe", C.primaire);
+        const v = A.vie, p = A.participation;
+        const points = [];
+        if (p.effectif) points.push(`${p.actifs} élève${p.actifs > 1 ? "s" : ""} actif${p.actifs > 1 ? "s" : ""} sur ${p.effectif} (${ccPct(A.tauxParticipation)}) : ${p.reactions || 0} réaction${(p.reactions || 0) > 1 ? "s" : ""} aux idées, ${p.votes || 0} vote${(p.votes || 0) > 1 ? "s" : ""} aux sondages.`);
+        points.push(`${v.annonces || 0} annonce${(v.annonces || 0) > 1 ? "s" : ""} publiée${(v.annonces || 0) > 1 ? "s" : ""}${(v.annonces_titres || []).length ? " : " + v.annonces_titres.slice(0, 4).map(a => `« ${ccCourt(a.titre, 60)} »`).join(", ") : ""}.`);
+        points.push(`Forum : ${v.forum_discussions || 0} discussion${(v.forum_discussions || 0) > 1 ? "s" : ""}, ${v.forum_messages || 0} message${(v.forum_messages || 0) > 1 ? "s" : ""}${(v.forum_top || []).length ? ". Sujet le plus actif : « " + ccCourt(v.forum_top[0].titre, 60) + " » (" + v.forum_top[0].messages + " messages)" : ""}.`);
+        if (v.messages_prives) points.push(`${v.messages_prives} conversation${v.messages_prives > 1 ? "s" : ""} privée${v.messages_prives > 1 ? "s" : ""} ouverte${v.messages_prives > 1 ? "s" : ""} avec les délégués (contenu confidentiel : il n’est ni lu ni repris dans ce document).`);
+        if (v.documents) points.push(`${v.documents} document${v.documents > 1 ? "s" : ""} partagé${v.documents > 1 ? "s" : ""} dans la rubrique Documents.`);
+        doc.puces(points, { taille: 10 });
+        if (p.effectif) doc.barre("Participation des élèves", p.actifs / p.effectif, `${ccPct(A.tauxParticipation)} · ${p.actifs}/${p.effectif}`, { couleur: A.tauxParticipation >= 0.5 ? C.vert : C.ambre });
+    }
+
+    /* ---------- 9. Décisions ---------- */
+    if (O.decisions !== false) {
+        section("Décisions du conseil", C.fonce);
+        doc.mention("À remplir pendant ou après le conseil de classe, pour garder une trace et informer la classe.");
+        const sujets = A.points.slice(0, 6).map(p => [{ t: p.titre, gras: true }, "", ""]);
+        const vides = Array.from({ length: Math.max(3, 8 - sujets.length) }, () => ["", "", ""]);
+        doc.tableau({ colonnes: [{ titre: "Sujet", ratio: 3 }, { titre: "Décision / réponse du conseil", ratio: 5 }, { titre: "Suite (qui ? quand ?)", ratio: 3 }], lignes: sujets.concat(vides), hauteurMin: 34, zebra: false, grille: true });
+    }
+
+    /* ---------- Annexe : méthode ---------- */
+    doc.titreSection("", "Comment ce document a été préparé", C.doux);
+    doc.puces([
+        "Les idées à la benne ne sont jamais reprises. Les idées « cool » sont reprises, les idées « réalisées » sont mentionnées, les idées « de côté » ne le sont que si l’option est cochée.",
+        `Une idée non triée n’est reprise que si elle est plébiscitée : au moins ${A.seuilSoutien} soutiens, 65 % d’avis favorables et un solde positif. Sinon elle est ignorée.`,
+        "Les idées qui parlent de la vie privée, contiennent un langage inapproprié ou citent un adulte nommément sont écartées automatiquement pour relecture.",
+        O.nomsAuteurs ? "Les noms des auteurs des idées sont indiqués, à la demande des délégués." : "Les auteurs des idées ne sont pas nommés : les idées sont présentées de façon anonyme.",
+        "Les votes des sondages sont anonymes et agrégés. Les conversations privées avec les délégués et les comptes-rendus individuels ne sont ni lus ni repris.",
+        "Les tarifs des sorties sont des estimations par élève, hors transport, à confirmer auprès des lieux. Les délégués restent responsables du contenu présenté."
+    ], { taille: 8.5, couleur: C.doux });
+
+    const piedGauche = `Espace Classe · Lycée Saint-François d’Assise · généré le ${ccDateFr(ccIso(maintenant))} à ${heureTxt}`;
+    const entete = `Compte rendu des délégués — Conseil de classe · ${classeTxt}`;
+    const { octets, pages } = doc.construire(piedGauche, entete, maintenant);
+    return { octets, pages, nom: ccNomFichier(D, maintenant) };
+}
+
+/* =====================================================
+   CONSEIL DE CLASSE : rubrique des délégués (interface)
+===================================================== */
+
+const CC_CATEGORIES = { loisir: "Loisirs", sport: "Sport", culture: "Culture", sciences: "Sciences", nature: "Nature", metier: "Métiers et orientation", autre: "Autre" };
+const ccEtat = { donnees: null, extras: null, cle: "", chargeA: 0, analyse: null, overrides: {}, pdfUrl: null, catalogueTout: [], dernier: null, occupe: false, sortieEnEdition: null };
+
+const ccEl = (id) => document.getElementById(id);
+const ccValeur = (id) => (ccEl(id)?.value || "").trim();
+const ccCoche = (id) => !!ccEl(id)?.checked;
+
+function ccStatut(texte, type = "") {
+    const zone = ccEl("ccStatut");
+    if (!zone) return;
+    zone.innerHTML = texte ? `<div class="message ${type}">${escapeHtml(texte)}</div>` : "";
+}
+
+/* ---------- Ouverture et onglets ---------- */
+function ouvrirConseilClasse() {
+    if (!profilUtilisateur || !estDelegue()) return;
+    cacherToutesLesSections();
+    ccEl("conseilClasse").classList.remove("hidden");
+    changerTitre("Conseil de classe");
+    mettreNavigationActive("conseil");
+    ccChoisirOnglet("preparer");
+    ccChargerHistorique();
+}
+
+function ccChoisirOnglet(cle) {
+    [["preparer", "ccTabPreparer", "ccPanelPreparer"], ["sorties", "ccTabSorties", "ccPanelSorties"]].forEach(([k, tab, panneau]) => {
+        const actif = k === cle;
+        ccEl(tab)?.classList.toggle("actif", actif);
+        ccEl(tab)?.setAttribute("aria-selected", String(actif));
+        ccEl(panneau)?.classList.toggle("hidden", !actif);
+    });
+    if (cle === "sorties") ccChargerCatalogue();
+}
+
+function ccPeriodeChange() {
+    ccEl("ccDatesPerso").classList.toggle("hidden", ccValeur("ccPeriode") !== "perso");
+    ccInvalider();
+}
+function ccInvalider() {
+    // Les réglages ont changé : le prochain calcul recharge les données
+    ccEtat.cle = "";
+    ccEl("ccResultat")?.classList.add("hidden");
+}
+
+function ccPeriode() {
+    const choix = ccValeur("ccPeriode");
+    const auj = new Date(), fin = ccIso(auj);
+    if (choix === "30j") { const d = new Date(auj); d.setDate(d.getDate() - 30); return { debut: ccIso(d), fin }; }
+    if (choix === "dernier" && ccEtat.dernier) return { debut: ccEtat.dernier, fin };
+    if (choix === "perso") {
+        const d1 = ccValeur("ccDebut"), d2 = ccValeur("ccFin");
+        if (!d1 || !d2) return { erreur: "Choisis une date de début et une date de fin." };
+        if (d2 < d1) return { erreur: "La date de fin doit être après la date de début." };
+        return { debut: d1, fin: d2 };
+    }
+    const annee = auj.getMonth() >= 8 ? auj.getFullYear() : auj.getFullYear() - 1;   // rentrée : 1er septembre
+    return { debut: `${annee}-09-01`, fin };
+}
+
+function ccOptions() {
+    return {
+        sections: {
+            idees: ccCoche("ccSecIdees"), sorties: ccCoche("ccSecSorties"), sondages: ccCoche("ccSecSondages"),
+            agenda: ccCoche("ccSecAgenda"), ap: ccCoche("ccSecAp"), defi: ccCoche("ccSecDefi"), vie: ccCoche("ccSecVie")
+        },
+        nomsAuteurs: ccCoche("ccOptNoms"),
+        inclureDeCote: ccCoche("ccOptDeCote"),
+        decisions: ccCoche("ccOptDecisions"),
+        notes: ccEl("ccNotes")?.value || "",
+        overrides: ccEtat.overrides
+    };
+}
+
+/* ---------- Collecte des données ---------- */
+async function ccCollecter() {
+    const per = ccPeriode();
+    if (per.erreur) throw new Error(per.erreur);
+    const classe = ccValeur("ccClasse") || null;
+    const cle = JSON.stringify([per.debut, per.fin, classe]);
+    if (ccEtat.donnees && ccEtat.cle === cle && Date.now() - ccEtat.chargeA < 300000) return;
+
+    const [res, cat, defi] = await Promise.all([
+        supabaseClient.rpc("conseil_classe_donnees", { p_debut: per.debut, p_fin: per.fin, p_classe: classe }),
+        supabaseClient.from("sorties_idees").select("*").eq("actif", true).order("nom"),
+        supabaseClient.rpc("defi_etat")
+    ]);
+    if (res.error) throw new Error(res.error.message || "Impossible de rassembler les données.");
+    ccEtat.donnees = res.data;
+    ccEtat.extras = { catalogue: cat.error ? [] : (cat.data || []), defi: defi.error ? null : defi.data };
+    if (cat.error) console.warn("Catalogue de sorties indisponible :", cat.error);
+    if (ccEtat.cle !== cle) ccEtat.overrides = {};
+    ccEtat.cle = cle;
+    ccEtat.chargeA = Date.now();
+}
+
+function ccAnalyser() {
+    ccEtat.analyse = ccAnalyserTout(ccEtat.donnees, { ...ccEtat.extras, maintenant: new Date() }, ccOptions());
+    return ccEtat.analyse;
+}
+
+/* ---------- Aperçu intelligent ---------- */
+async function ccApercu() {
+    if (ccEtat.occupe) return;
+    ccEtat.occupe = true;
+    ccStatut("Analyse en cours…");
+    try {
+        await ccCollecter();
+        ccAnalyser();
+        ccStatut("");
+        ccRendreApercu();
+        ccEl("ccApercu").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+        console.error("Conseil de classe :", e);
+        ccStatut(e.message || "Impossible de préparer l’aperçu.", "error");
+    } finally { ccEtat.occupe = false; }
+}
+
+function ccBasculerIdee(id) {
+    const i = ccEtat.analyse?.idees.find(x => String(x.id) === String(id));
+    if (!i) return;
+    ccEtat.overrides[String(id)] = !i.inclus;
+    ccAnalyser();
+    ccRendreApercu();
+    ccEl("ccResultat")?.classList.add("hidden");
+}
+
+function ccTag(texte, type = "") { return `<span class="cc-tag ${type}">${escapeHtml(texte)}</span>`; }
+function ccLigneIdee(i) {
+    const tags = [];
+    if (i.cpt.pour) tags.push(ccTag(`${i.cpt.pour} soutien${i.cpt.pour > 1 ? "s" : ""}`, "ok"));
+    if (i.cpt.contre) tags.push(ccTag(`${i.cpt.contre} contre`, "ko"));
+    if (i.aClarifier) tags.push(ccTag(`${i.cpt.flou} pas clair`, "warn"));
+    tags.push(ccTag(i.themeLabel));
+    if (i.force !== null) tags.push(ccTag(i.force ? "ajoutée par toi" : "retirée par toi", "info"));
+    return `<li class="cc-idee"><div class="cc-idee-texte"><p>${escapeHtml(i.contenu)}</p><div class="cc-tags">${tags.join("")}</div><p class="cc-raison">${escapeHtml(i.raison)}</p></div>`
+        + `<button type="button" class="${i.inclus ? "btn-secondary" : "btn-primary"}" onclick="ccBasculerIdee('${escapeHtml(String(i.id))}')">${i.inclus ? "Retirer" : "Ajouter"}</button></li>`;
+}
+
+function ccRendreApercu() {
+    const A = ccEtat.analyse, zone = ccEl("ccApercu");
+    if (!A || !zone) return;
+    const inclus = A.idees.filter(i => i.inclus);
+    const aRelire = A.idees.filter(i => !i.inclus && i.sensible);
+    const autres = A.idees.filter(i => !i.inclus && !i.sensible);
+    const nbSortie = A.sorties ? A.sorties.pistesSondage.length + A.sorties.pistesIdees.length + A.sorties.autres.length : 0;
+    const per = A.donnees.periode;
+    let html = `<div class="form-card cc-apercu"><h3>2. Vérifier avant de créer</h3>`
+        + `<p class="muted">Période du ${escapeHtml(ccDateFr(per.debut))} au ${escapeHtml(ccDateFr(per.fin))} · ${escapeHtml(ccNomClasses(A.donnees))} · ${A.effectif} élèves.</p>`
+        + `<div class="cc-chiffres"><div><strong>${inclus.length}</strong><span>idée${inclus.length > 1 ? "s" : ""} reprise${inclus.length > 1 ? "s" : ""}</span></div>`
+        + `<div><strong>${A.sondages.length}</strong><span>sondage${A.sondages.length > 1 ? "s" : ""}</span></div>`
+        + `<div><strong>${nbSortie}</strong><span>piste${nbSortie > 1 ? "s" : ""} de sortie</span></div>`
+        + `<div><strong>${A.participation.effectif ? ccPct(A.tauxParticipation) : "—"}</strong><span>de participation</span></div></div>`;
+
+    if (A.points.length) {
+        html += `<h4>Points qui seront portés au conseil</h4><ol class="cc-points">${A.points.map(p => `<li><strong>${escapeHtml(p.titre)}</strong> — ${escapeHtml(p.detail)}</li>`).join("")}</ol>`;
+    }
+    html += `<h4>Idées reprises dans le PDF (${inclus.length})</h4>`
+        + (inclus.length ? `<ul class="cc-liste-idees">${inclus.map(ccLigneIdee).join("")}</ul>` : `<p class="muted">Aucune idée reprise pour l’instant.</p>`);
+    if (aRelire.length) {
+        html += `<h4>À relire avant de présenter (${aRelire.length})</h4><p class="muted">Sujet personnel, langage inapproprié ou adulte cité : écartées automatiquement. Ajoute-les seulement si tu es sûr.</p><ul class="cc-liste-idees">${aRelire.map(ccLigneIdee).join("")}</ul>`;
+    }
+    html += `<details class="cc-details"><summary>Idées non reprises (${autres.length + A.nbEcarteesBenne})</summary>`
+        + `<p class="muted">${A.nbEcarteesBenne} idée${A.nbEcarteesBenne > 1 ? "s sont" : " est"} à la benne : elles ne sont jamais reprises. Les autres sont des idées mises de côté ou trop peu soutenues.</p>`
+        + (autres.length ? `<ul class="cc-liste-idees">${autres.map(ccLigneIdee).join("")}</ul>` : "") + `</details>`;
+    html += `<div class="form-actions"><button type="button" class="btn-primary" onclick="ccCreerPdf()">Créer le compte rendu PDF</button></div></div>`;
+    zone.innerHTML = html;
+    zone.classList.remove("hidden");
+}
+
+/* ---------- Création du PDF ---------- */
+async function ccCreerPdf() {
+    if (ccEtat.occupe) return;
+    ccEtat.occupe = true;
+    const bouton = ccEl("ccBtnCreer");
+    bouton?.setAttribute("disabled", "disabled");
+    ccEl("ccResultat")?.classList.add("hidden");
+    try {
+        ccStatut("Je rassemble les idées, sondages, agenda et vie de la classe…");
+        await ccCollecter();
+        ccStatut("J’analyse et je mets en page le compte rendu…");
+        await new Promise(r => setTimeout(r, 30));
+        const A = ccAnalyser();
+        const r = ccConstruirePdf(A);
+        if (ccEtat.pdfUrl) URL.revokeObjectURL(ccEtat.pdfUrl);
+        ccEtat.pdfUrl = URL.createObjectURL(new Blob([r.octets], { type: "application/pdf" }));
+        ccStatut("");
+        ccAfficherResultat(r, A);
+        if (!ccEl("ccApercu").classList.contains("hidden")) ccRendreApercu();
+        ccEnregistrerHistorique(A);
+    } catch (e) {
+        console.error("Conseil de classe :", e);
+        ccStatut("Le compte rendu n’a pas pu être créé : " + (e.message || "erreur inconnue"), "error");
+    } finally {
+        ccEtat.occupe = false;
+        bouton?.removeAttribute("disabled");
+    }
+}
+
+function ccTaille(octets) {
+    return octets < 1048576 ? Math.max(1, Math.round(octets / 1024)) + " Ko" : (octets / 1048576).toFixed(1).replace(".", ",") + " Mo";
+}
+
+function ccAfficherResultat(r, A) {
+    const n = Object.values(A.parRubrique).reduce((s, l) => s + l.length, 0);
+    const resume = [];
+    if (A.sections.idees) resume.push(`${n} idée${n > 1 ? "s" : ""} reprise${n > 1 ? "s" : ""} (${A.ecartees.length + A.nbEcarteesBenne} ignorée${A.ecartees.length + A.nbEcarteesBenne > 1 ? "s" : ""})`);
+    if (A.sections.sondages) resume.push(`${A.sondages.length} sondage${A.sondages.length > 1 ? "s" : ""}`);
+    if (A.sorties) resume.push(`${A.sorties.pistesSondage.length + A.sorties.pistesIdees.length + A.sorties.autres.length} pistes de sortie chiffrées`);
+    if (A.points.length) resume.push(`${A.points.length} point${A.points.length > 1 ? "s" : ""} à porter au conseil`);
+    const zone = ccEl("ccResultat");
+    zone.innerHTML = `<div class="cc-resultat"><svg class="ico cc-resultat-ico" aria-hidden="true"><use href="#i-file"/></svg>`
+        + `<div class="cc-resultat-corps"><h3>Ton compte rendu est prêt</h3><p class="cc-fichier">${escapeHtml(r.nom)} · ${r.pages} pages · ${ccTaille(r.octets.length)}</p>`
+        + `<ul>${resume.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`
+        + `<div class="form-actions"><a class="btn-primary" href="${ccEtat.pdfUrl}" download="${escapeHtml(r.nom)}">Télécharger le PDF</a>`
+        + `<a class="btn-secondary" href="${ccEtat.pdfUrl}" target="_blank" rel="noopener">Ouvrir dans un onglet</a></div>`
+        + `<p class="muted cc-note">Le fichier n’est pas conservé sur le site : télécharge-le maintenant. Tu peux le régénérer à tout moment.</p></div></div>`;
+    zone.classList.remove("hidden");
+    zone.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+/* ---------- Historique des comptes rendus générés ---------- */
+async function ccEnregistrerHistorique(A) {
+    try {
+        const p = A.donnees.periode;
+        const n = Object.values(A.parRubrique).reduce((s, l) => s + l.length, 0);
+        await supabaseClient.from("conseil_rapports").insert({
+            classe: p.classe || null, debut: p.debut, fin: p.fin,
+            resume: { idees: n, sondages: A.sondages.length, pistes: A.sorties ? A.sorties.pistesSondage.length : 0 }
+        });
+        ccChargerHistorique();
+    } catch (e) { console.warn("Historique non enregistré :", e); }
+}
+
+async function ccChargerHistorique() {
+    const zone = ccEl("ccHistorique");
+    if (!zone) return;
+    try {
+        const { data, error } = await supabaseClient.from("conseil_rapports").select("id, classe, debut, fin, created_at, resume, genere_par").order("created_at", { ascending: false }).limit(6);
+        if (error) throw error;
+        const lignes = data || [];
+        ccEtat.dernier = lignes.length ? ccIso(new Date(lignes[0].created_at)) : null;
+        const option = ccEl("ccPeriode")?.querySelector('option[value="dernier"]');
+        if (option) {
+            option.disabled = !ccEtat.dernier;
+            option.textContent = ccEtat.dernier ? `Depuis le dernier compte rendu (${ccDateCourte(ccEtat.dernier)})` : "Depuis le dernier compte rendu (aucun pour l’instant)";
+        }
+        zone.innerHTML = lignes.length
+            ? `<div class="form-card"><h3>Derniers comptes rendus créés</h3><ul class="cc-historique">${lignes.map(l => {
+                const d = new Date(l.created_at);
+                return `<li><strong>${escapeHtml(d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }))}</strong> · ${escapeHtml(l.classe || "les deux classes")} · du ${escapeHtml(ccDateCourte(l.debut))} au ${escapeHtml(ccDateCourte(l.fin))}${l.resume?.idees != null ? ` · ${l.resume.idees} idée${l.resume.idees > 1 ? "s" : ""}` : ""}</li>`;
+            }).join("")}</ul></div>`
+            : "";
+    } catch (e) { zone.innerHTML = ""; }
+}
+
+/* ---------- Pistes de sortie (catalogue) ---------- */
+async function ccChargerCatalogue() {
+    const zone = ccEl("ccListeSorties");
+    if (!zone) return;
+    zone.innerHTML = "<p class='muted'>Chargement…</p>";
+    const { data, error } = await supabaseClient.from("sorties_idees").select("*").order("categorie").order("nom");
+    if (error) { zone.innerHTML = `<div class="message error">${escapeHtml(error.message || "Impossible de charger les pistes.")}</div>`; return; }
+    ccEtat.catalogueTout = data || [];
+    ccRendreCatalogue();
+}
+
+function ccRendreCatalogue() {
+    const zone = ccEl("ccListeSorties");
+    const liste = ccEtat.catalogueTout;
+    if (!liste.length) { zone.innerHTML = "<p class='muted'>Aucune piste pour l’instant. Ajoute la première ci-dessous.</p>"; return; }
+    zone.innerHTML = liste.map(c => {
+        const tarif = ccFourchette(c.tarif_min != null ? Number(c.tarif_min) : null, c.tarif_max != null ? Number(c.tarif_max) : null, " / élève");
+        const meta = [tarif, c.duree, c.ville].filter(Boolean).map(escapeHtml).join(" · ");
+        return `<div class="cc-piste${c.actif ? "" : " inactive"}"><div class="cc-piste-corps"><div><strong>${escapeHtml(c.nom)}</strong> ${ccTag(CC_CATEGORIES[c.categorie] || c.categorie)} ${ccTag(c.precision_tarif === "confirme" ? "tarif confirmé" : "tarif indicatif", c.precision_tarif === "confirme" ? "ok" : "warn")}${c.actif ? "" : " " + ccTag("masquée", "info")}</div>`
+            + `<div class="cc-meta">${meta}</div>${c.details ? `<div class="cc-meta">${escapeHtml(c.details)}</div>` : ""}</div>`
+            + `<div class="item-actions"><button type="button" class="btn-secondary" onclick="ccBasculerSortie('${escapeHtml(c.id)}')">${c.actif ? "Masquer" : "Réactiver"}</button>`
+            + `<button type="button" class="btn-secondary" onclick="ccEditerSortie('${escapeHtml(c.id)}')">Modifier</button>`
+            + `<button type="button" class="btn-danger" onclick="ccSupprimerSortie('${escapeHtml(c.id)}')">Supprimer</button></div></div>`;
+    }).join("");
+}
+
+const CC_CHAMPS_SORTIE = { ccSNom: "nom", ccSCategorie: "categorie", ccSMotsCles: "mots_cles", ccSTarifMin: "tarif_min", ccSTarifMax: "tarif_max", ccSDuree: "duree", ccSPrecision: "precision_tarif", ccSVille: "ville", ccSLien: "lien", ccSDetails: "details" };
+
+function ccEditerSortie(id) {
+    const c = ccEtat.catalogueTout.find(x => String(x.id) === String(id));
+    if (!c) return;
+    ccEtat.sortieEnEdition = c.id;
+    Object.entries(CC_CHAMPS_SORTIE).forEach(([champ, col]) => { const el = ccEl(champ); if (el) el.value = c[col] ?? ""; });
+    ccEl("ccFormSortieTitre").textContent = "Modifier la piste";
+    ccEl("ccBtnAnnulerSortie").classList.remove("hidden");
+    ccEl("ccFormSortie").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function ccAnnulerSortie() {
+    ccEtat.sortieEnEdition = null;
+    Object.keys(CC_CHAMPS_SORTIE).forEach(champ => { const el = ccEl(champ); if (el) el.value = champ === "ccSCategorie" ? "loisir" : champ === "ccSPrecision" ? "indicatif" : ""; });
+    ccEl("ccFormSortieTitre").textContent = "Ajouter une piste";
+    ccEl("ccBtnAnnulerSortie").classList.add("hidden");
+    ccEl("ccSortieMessage").innerHTML = "";
+}
+
+async function ccEnregistrerSortie() {
+    const nombre = (id) => { const v = ccValeur(id).replace(",", "."); return v === "" ? null : Number(v); };
+    const p = {
+        nom: ccValeur("ccSNom"), categorie: ccValeur("ccSCategorie") || "autre", mots_cles: ccValeur("ccSMotsCles"),
+        tarif_min: nombre("ccSTarifMin"), tarif_max: nombre("ccSTarifMax"), duree: ccValeur("ccSDuree") || null,
+        precision_tarif: ccValeur("ccSPrecision") || "indicatif", ville: ccValeur("ccSVille") || null,
+        lien: ccValeur("ccSLien") || null, details: ccValeur("ccSDetails") || null
+    };
+    const erreur = (t) => afficherMessage("ccSortieMessage", t, "error");
+    if (p.nom.length < 2) return erreur("Donne un nom à la piste (2 caractères minimum).");
+    if ([p.tarif_min, p.tarif_max].some(v => v !== null && (!Number.isFinite(v) || v < 0))) return erreur("Les tarifs doivent être des nombres positifs.");
+    if (p.tarif_min !== null && p.tarif_max === null) p.tarif_max = p.tarif_min;
+    if (p.tarif_min !== null && p.tarif_max < p.tarif_min) return erreur("Le tarif maximum doit être supérieur ou égal au tarif minimum.");
+    if (p.lien && !/^https?:\/\//i.test(p.lien)) return erreur("Le lien doit commencer par http:// ou https://.");
+    const enEdition = ccEtat.sortieEnEdition;
+    const { data, error } = enEdition
+        ? await supabaseClient.from("sorties_idees").update(p).eq("id", enEdition).select("id")
+        : await supabaseClient.from("sorties_idees").insert({ ...p, created_by: utilisateur.id }).select("id");
+    if (error || !data || !data.length) { erreur("Enregistrement impossible : " + (error?.message || "droits insuffisants")); return; }
+    ccAnnulerSortie();
+    ccInvalider();
+    afficherToast?.(enEdition ? "Piste modifiée" : "Piste ajoutée");
+    ccChargerCatalogue();
+}
+
+async function ccBasculerSortie(id) {
+    const c = ccEtat.catalogueTout.find(x => String(x.id) === String(id));
+    if (!c) return;
+    const { data, error } = await supabaseClient.from("sorties_idees").update({ actif: !c.actif }).eq("id", id).select("id");
+    if (error || !data?.length) { afficherToast?.("Action impossible"); return; }
+    ccInvalider();
+    ccChargerCatalogue();
+}
+
+async function ccSupprimerSortie(id) {
+    const c = ccEtat.catalogueTout.find(x => String(x.id) === String(id));
+    if (!c || !confirm(`Supprimer la piste « ${c.nom} » ? Cette action est définitive.`)) return;
+    const { data, error } = await supabaseClient.from("sorties_idees").delete().eq("id", id).select("id");
+    if (error || !data?.length) { afficherToast?.("Suppression impossible"); return; }
+    ccInvalider();
+    ccChargerCatalogue();
+}
+
+/* ---------- Clavier : flèches dans les onglets (toute la page) ---------- */
+document.addEventListener("keydown", (e) => {
+    const onglet = e.target?.closest?.(".onglets .onglet");
+    if (!onglet || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    const liste = [...onglet.parentElement.querySelectorAll(".onglet")].filter(b => !b.classList.contains("hidden"));
+    const i = liste.indexOf(onglet);
+    const cible = e.key === "Home" ? liste[0] : e.key === "End" ? liste[liste.length - 1] : liste[(i + (e.key === "ArrowRight" ? 1 : -1) + liste.length) % liste.length];
+    if (cible && cible !== onglet) { e.preventDefault(); cible.focus(); cible.click(); }
+});
+
 </script>
 
 </body>
