@@ -1186,6 +1186,107 @@ body { background-image: none; font-size: 16px; }
 .cc-piste .btn-secondary, .cc-piste .btn-danger { min-height: 36px; padding: 5px 12px; font-size: 14px; }
 @media (max-width: 640px) { .cc-idee { flex-direction: column; } .cc-idee .btn-primary, .cc-idee .btn-secondary { width: 100%; } .cc-resultat { flex-direction: column; } }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* =====================================================
+   V4 — interface simplifiée : menu groupé, pages claires,
+   Conseil de classe en deux étapes. (placé en dernier : il prime)
+===================================================== */
+:root { --radius: 14px; --side-w: 250px; }
+.content { max-width: 1120px; }
+.topbar { max-width: 1120px; }
+
+/* Menu : titres de groupes discrets, entrées nettes */
+.sidebar-menu { gap: 0; }
+.sidebar-menu .nav-group, .sidebar-menu #menuProfesseur, .sidebar-menu #menuAdmin { display: flex; flex-direction: column; gap: 2px; }
+.sidebar-menu .nav-group[data-titre]:has(.nav-button:not(.hidden))::before,
+#menuProfesseur:not(.hidden)::before, #menuAdmin:not(.hidden)::before {
+    display: block; padding: 18px 12px 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); opacity: 1;
+}
+.nav-group:not(:has(.nav-button:not(.hidden))) { display: none !important; }
+#menuProfesseur:not(.hidden)::before { content: "Professeur"; }
+#menuAdmin:not(.hidden)::before { content: "Gestion de la classe"; }
+.nav-button { min-height: 42px; padding: 8px 12px; transition: background .12s ease; }
+.nav-button .ico { width: 20px; height: 20px; }
+
+/* En-têtes de page : même gabarit partout */
+.section-header { align-items: center; margin: 4px 0 20px; }
+.section-header h2, .home-hello h1 { font-size: 28px; }
+.section-header p { font-size: 15px; margin-top: 4px; }
+.home-hello { margin: 4px 0 22px; }
+.home-hello h1 { font-size: 30px; }
+.panel, .form-card, .cc-card { border-radius: var(--radius); }
+.panel { padding: 18px 20px; }
+.panel-heading h2 { font-size: 17px; }
+.btn-primary, .btn-secondary, .btn-success, .btn-danger { transition: background .12s ease, border-color .12s ease; }
+.home-cols { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+@media (max-width: 1100px) { .home-cols { grid-template-columns: 1fr; } }
+
+/* Contrôle segmenté (choix entre deux vues d'une même page) */
+.seg { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); }
+.seg-btn { border: 0; background: transparent; padding: 8px 16px; border-radius: 9px; font-weight: 700; font-size: 14.5px; color: var(--ink-soft); min-height: 40px; }
+.seg-btn:hover { color: var(--ink); }
+.seg-btn.actif { background: var(--card); color: var(--primary); box-shadow: var(--shadow); }
+
+/* Conseil de classe */
+.cc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.cc-main { display: grid; gap: 16px; min-width: 0; }
+.cc-side { position: sticky; top: 16px; }
+.cc-card { background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 20px; }
+.cc-etape { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.cc-etape h3 { font-size: 18px; margin: 0; }
+.cc-etape p { margin: 2px 0 0; font-size: 14px; color: var(--ink-soft); }
+.cc-num { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; font-size: 15px; }
+@media (prefers-color-scheme: dark) { .cc-num { color: #0d1224; } }
+.cc-opt { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--paper-2); color: var(--ink-soft); font-size: 12.5px; font-weight: 700; vertical-align: 2px; }
+.cc-label { margin: 18px 0 8px; font-weight: 700; font-size: 15px; }
+.cc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cc-chip { position: relative; margin: 0; cursor: pointer; }
+.cc-chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; cursor: pointer; }
+.cc-chip span { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 1.5px solid var(--line); border-radius: 999px; font-weight: 600; font-size: 14.5px; color: var(--ink-soft); background: var(--paper); transition: all .12s ease; }
+.cc-chip input:checked + span { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+.cc-chip input:checked + span::before { content: "✓"; font-weight: 800; }
+.cc-chip input:focus-visible + span { outline: 3px solid var(--primary); outline-offset: 2px; }
+.cc-plus { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.cc-plus summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.cc-options { display: grid; gap: 4px; margin: 8px 0 4px; }
+.cc-check { display: flex; align-items: center; gap: 10px; font-weight: 500; margin: 0; min-height: 38px; }
+.cc-check input { width: 18px; height: 18px; min-height: 0; margin: 0; flex: none; }
+.cc-regle { margin: 16px 0 0; font-size: 13.5px; color: var(--ink-soft); }
+.cc-creer .cc-gros { width: 100%; margin-top: 10px; }
+.cc-creer .btn-primary.cc-gros { min-height: 52px; font-size: 17px; }
+.cc-creer #ccStatut .message { margin: 0 0 6px; font-size: 14.5px; }
+.cc-vide { margin: 16px 0 0; padding: 18px 14px; text-align: center; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--ink-soft); font-size: 14.5px; }
+#ccResultat:not(.hidden) + .cc-vide { display: none; }
+.cc-side .cc-resultat { display: block; border: 2px solid var(--success); background: var(--success-light); border-radius: 12px; padding: 16px; margin: 16px 0 0; }
+.cc-resultat-tete { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.cc-side .cc-resultat h3 { font-size: 17px; margin: 0 0 2px; }
+.cc-side .cc-resultat p { margin: 0; }
+.cc-side .cc-resultat .cc-fichier { font-size: 14px; }
+.cc-side .cc-resultat .cc-gros { width: 100%; margin-top: 8px; text-decoration: none; }
+.cc-side .cc-resultat .btn-secondary { background: var(--card); }
+.cc-resume { margin: 14px 0 0; padding-left: 18px; font-size: 14px; display: grid; gap: 2px; }
+.cc-note { margin-top: 12px !important; font-size: 13px; }
+.cc-apercu .cc-etape { margin-bottom: 10px; }
+.cc-histo summary { cursor: pointer; font-weight: 700; }
+.cc-histo .cc-historique { margin-top: 12px; }
+#ccPanelSorties { max-width: 860px; }
+#ccPanelSorties .form-card { margin-bottom: 16px; }
+
+@media (max-width: 960px) {
+    .cc-layout { grid-template-columns: 1fr; }
+    .cc-side { position: static; }
+    .section-header .seg { width: 100%; }
+    .section-header .seg-btn { flex: 1; }
+}
+@media (max-width: 899px) {
+    .section-header h2, .home-hello h1 { font-size: 24px; }
+    .sidebar-menu .nav-group, .sidebar-menu #menuProfesseur, .sidebar-menu #menuAdmin { display: flex; }
+}
+
+@media (max-width: 899px) {
+    .sidebar-menu > #menuAdmin:not(.hidden), .sidebar-menu > #menuProfesseur:not(.hidden) { display: flex !important; flex-direction: column; gap: 2px; }
+    .sidebar-menu > #menuAdmin:not(.hidden) .nav-button, .sidebar-menu > #menuProfesseur:not(.hidden) .nav-button { flex-direction: row; justify-content: flex-start; text-align: left; min-height: 48px; }
+}
 </style>
 </head>
 
@@ -1212,6 +1313,7 @@ body { background-image: none; font-size: 16px; }
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15.5" cy="11.5" r=".8"/><circle cx="18" cy="13.5" r=".8"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 6v8M9 11.5l3 3 3-3"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 20h16"/></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v1a3 3 0 003 3M16 6h4v1a3 3 0 01-3 3"/><path d="M12 13v4M8 20h8M10 17h4"/></symbol>
 </defs>
 </svg>
@@ -1299,28 +1401,33 @@ body { background-image: none; font-size: 16px; }
             </div>
 
             <nav class="sidebar-menu" aria-label="Navigation principale">
-<button id="navAccueil" class="nav-button active" onclick="retourAccueil()"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Accueil</span></button>
-<button id="navAnnonces" class="nav-button" onclick="ouvrirAnnonces()"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg><span>Annonces</span><span class="pastille hidden" data-rub="annonces">1</span></button>
-<button id="navAgenda" class="nav-button" onclick="ouvrirAgenda()"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Agenda</span><span class="pastille hidden" data-rub="agenda">1</span></button>
-<button id="navDocuments" class="nav-button" onclick="ouvrirDocuments()"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span>Documents</span><span class="pastille hidden" data-rub="documents">1</span></button>
+                <button id="navAccueil" class="nav-button active" onclick="retourAccueil()"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Accueil</span></button>
+                <div class="nav-group" data-titre="Vie de classe">
+                <button id="navAnnonces" class="nav-button" onclick="ouvrirAnnonces()"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg><span>Annonces</span><span class="pastille hidden" data-rub="annonces">1</span></button>
+                <button id="navAgenda" class="nav-button" onclick="ouvrirAgenda()"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Agenda</span><span class="pastille hidden" data-rub="agenda">1</span></button>
+                <button id="navDocuments" class="nav-button" onclick="ouvrirDocuments()"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span>Documents</span><span class="pastille hidden" data-rub="documents">1</span></button>
+                <button id="navDefi" class="nav-button" onclick="ouvrirDefi()"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><span>Défi des classes</span></button>
+                </div>
+                <div class="nav-group" data-titre="Échanger">
                 <button id="navForumGeneral" class="nav-button" onclick="ouvrirDiscussions()"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Discussions</span><span class="pastille hidden" data-rub="discussions">1</span></button>
-<button id="navSondagesAdmin" class="nav-button" onclick="ouvrirSondages()"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Sondages</span><span class="pastille hidden" data-rub="sondages">1</span></button>
-<button id="navIdeesEleve" class="nav-button" onclick="ouvrirIdees()"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><span>Idées</span><span class="pastille hidden" data-rub="idees">1</span></button>
-<button id="navDemandeAP" class="nav-button" onclick="ouvrirDemandeAP()"><svg class="ico" aria-hidden="true"><use href="#i-lifebuoy"/></svg><span>Demande d’AP</span><span class="pastille hidden" data-rub="ap">1</span></button>
-<button id="navDefi" class="nav-button" onclick="ouvrirDefi()"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><span>Défi des classes</span></button>
-<button id="navRapportsEleve" class="nav-button" onclick="ouvrirMesComptesRendus()"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>Mes comptes-rendus</span><span class="pastille hidden" data-rub="comptes_rendus">1</span></button>
-<button id="navForumPrive" class="nav-button hidden" onclick="ouvrirForumPrive()"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>Parler aux délégués</span><span class="pastille hidden" data-rub="prive">1</span></button>
-<button id="navCalculatrice" class="nav-button" onclick="ouvrirCalculatrice()"><svg class="ico" aria-hidden="true"><use href="#i-gamepad"/></svg><span>Jeux calculatrice</span></button>
+                <button id="navIdeesEleve" class="nav-button" onclick="ouvrirIdees()"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><span>Idées</span><span class="pastille hidden" data-rub="idees">1</span></button>
+                <button id="navSondagesAdmin" class="nav-button" onclick="ouvrirSondages()"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Sondages</span><span class="pastille hidden" data-rub="sondages">1</span></button>
+                </div>
+                <div class="nav-group" data-titre="Mon suivi">
+                <button id="navDemandeAP" class="nav-button" onclick="ouvrirDemandeAP()"><svg class="ico" aria-hidden="true"><use href="#i-lifebuoy"/></svg><span>Demande d’AP</span><span class="pastille hidden" data-rub="ap">1</span></button>
+                <button id="navRapportsEleve" class="nav-button" onclick="ouvrirMesComptesRendus()"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>Mes comptes-rendus</span><span class="pastille hidden" data-rub="comptes_rendus">1</span></button>
+                </div>
                 <div id="menuProfesseur" class="hidden">
                     <button class="nav-button" onclick="ouvrirGestionAP()"><svg class="ico" aria-hidden="true"><use href="#i-lifebuoy"/></svg><span>Gestion des AP</span><span class="pastille hidden" data-rub="ap">1</span></button>
                 </div>
-
                 <div id="menuAdmin" class="hidden">
-                    <button class="nav-button" onclick="ouvrirGestionEleves()"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Élèves</span></button>
-                    <button class="nav-button" onclick="ouvrirIdeesAdmin()"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><span>Gérer les idées</span></button>
+                    <button class="nav-button" onclick="ouvrirConseilClasse()" id="navConseil"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>Conseil de classe</span></button>
                     <button class="nav-button" onclick="ouvrirComptesRendusAdmin()"><svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Comptes-rendus</span></button>
-                    <button id="navConseil" class="nav-button" onclick="ouvrirConseilClasse()"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>Conseil de classe</span></button>
+                    <button class="nav-button" onclick="ouvrirGestionEleves()"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Élèves</span></button>
                     <button class="nav-button" onclick="ouvrirGestionProfesseurs()"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Professeurs</span></button>
+                </div>
+                <div class="nav-group" data-titre="Plus">
+                <button id="navCalculatrice" class="nav-button" onclick="ouvrirCalculatrice()"><svg class="ico" aria-hidden="true"><use href="#i-gamepad"/></svg><span>Jeux calculatrice</span></button>
                 </div>
             </nav>
 
@@ -1360,21 +1467,6 @@ body { background-image: none; font-size: 16px; }
                         <p class="home-role">Connecté comme <strong id="heroRole">utilisateur</strong>.</p>
                     </div>
 
-                    <div class="tuiles" aria-label="Rubriques">
-<button type="button" class="tuile t-rouge" data-pour="all" onclick="ouvrirAnnonces()"><span class="pastille hidden" data-rub="annonces">1</span><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg><span>Annonces</span></button>
-<button type="button" class="tuile t-bleu" data-pour="all" onclick="ouvrirAgenda()"><span class="pastille hidden" data-rub="agenda">1</span><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Agenda</span></button>
-<button type="button" class="tuile t-orange" data-pour="all" onclick="ouvrirDocuments()"><span class="pastille hidden" data-rub="documents">1</span><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span>Documents</span></button>
-<button type="button" class="tuile t-vert" data-pour="eleve" data-nav="navForumGeneral" onclick="ouvrirDiscussions()"><span class="pastille hidden" data-rub="discussions">1</span><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Discussions</span></button>
-<button type="button" class="tuile t-violet" data-pour="eleve" data-nav="navSondagesAdmin" onclick="ouvrirSondages()"><span class="pastille hidden" data-rub="sondages">1</span><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Sondages</span></button>
-<button type="button" class="tuile t-jaune" data-pour="eleve" data-nav="navIdeesEleve" onclick="ouvrirIdees()"><span class="pastille hidden" data-rub="idees">1</span><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><span>Idées</span></button>
-<button type="button" class="tuile t-orange" data-pour="eleve" data-nav="navDemandeAP" onclick="ouvrirDemandeAP()"><span class="pastille hidden" data-rub="ap">1</span><svg class="ico" aria-hidden="true"><use href="#i-lifebuoy"/></svg><span>Demander une AP</span></button>
-<button type="button" class="tuile t-orange" data-pour="prof" onclick="ouvrirGestionAP()"><span class="pastille hidden" data-rub="ap">1</span><svg class="ico" aria-hidden="true"><use href="#i-lifebuoy"/></svg><span>Gérer mes AP</span></button>
-<button type="button" class="tuile t-jaune" data-pour="eleve" data-nav="navDefi" onclick="ouvrirDefi()"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><span>Défi des classes</span></button>
-<button type="button" class="tuile t-bleu" data-pour="eleve" data-nav="navRapportsEleve" onclick="ouvrirMesComptesRendus()"><span class="pastille hidden" data-rub="comptes_rendus">1</span><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>Mes comptes-rendus</span></button>
-<button type="button" class="tuile t-violet" data-pour="deleg" onclick="ouvrirGestionEleves()"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Élèves</span></button>
-<button type="button" class="tuile t-bleu" data-pour="deleg" onclick="ouvrirConseilClasse()"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>Conseil de classe</span></button>
-                    </div>
-
                     <div class="home-cols">
                         <div class="home-main">
                             <section id="accueilAVenir" class="panel">
@@ -1404,20 +1496,10 @@ body { background-image: none; font-size: 16px; }
                             <section class="panel ideas-panel">
                                 <div class="panel-heading"><h2>Dernières idées</h2><button class="link-button" onclick="ouvrirIdees()">Voir tout</button></div>
                                 <div id="accueilIdees" class="neon-news-list"><p class="dashboard-empty">Chargement…</p></div>
-                                <div id="accueilInfos" class="hidden" aria-hidden="true"></div>
                             </section>
                         </div>
                     </div>
 
-                    <div class="stats-block">
-                        <h3 class="home-sub">En chiffres</h3>
-                        <div class="stats-row">
-                            <button class="stat" onclick="ouvrirIdees()"><strong id="statIdees">—</strong> idées</button>
-                            <button class="stat" onclick="ouvrirSondages()"><strong id="statSondages">—</strong> sondages ouverts</button>
-                            <button class="stat" onclick="estDelegue() || estAdministrateur() ? ouvrirComptesRendusAdmin() : ouvrirMesComptesRendus()"><strong id="statRapports">—</strong> comptes-rendus</button>
-                            <button class="stat" onclick="ouvrirGestionEleves()"><strong id="statEleves">—</strong> élèves</button>
-                        </div>
-                    </div>
                 </section>
 
                 <section id="agenda" class="section hidden">
@@ -1628,8 +1710,8 @@ body { background-image: none; font-size: 16px; }
 
                     <div class="panel">
                         <div class="panel-heading"><h2>Le principe</h2></div>
-                        <p>Chaque mois, la <strong>1STL</strong> et la <strong>1STI2D</strong> s’affrontent. Chaque fois que tu participes sur le site, ta classe gagne des points. À la fin du mois, la classe qui a le plus de points gagne <strong>la récompense choisie par les délégués</strong>.</p>
-                        <p>Le défi redémarre à zéro le 1er de chaque mois.</p>
+                        <p>Chaque mois, la <strong>1STL</strong> et la <strong>1STI2D</strong> s’affrontent. Chaque fois que tu participes sur le site, ta classe gagne des points. À la fin du défi, la classe qui a le plus de points gagne <strong>la récompense choisie par les délégués</strong>.</p>
+                        <p>Chaque défi repart de zéro. Le défi de novembre se termine exceptionnellement le dimanche 22 novembre à minuit, avant le conseil de classe.</p>
                     </div>
 
                     <div class="panel">
@@ -1672,60 +1754,68 @@ body { background-image: none; font-size: 16px; }
                     <div class="section-header">
                         <div>
                             <h2 id="ccTitre">Conseil de classe</h2>
-                            <p>Le site rassemble tout ce qui s’est passé et crée un compte rendu PDF prêt à présenter.</p>
+                            <p>Le site rassemble idées, sondages et agenda dans un compte rendu PDF prêt à présenter.</p>
+                        </div>
+                        <div class="seg" role="tablist" aria-label="Conseil de classe">
+                            <button type="button" id="ccTabPreparer" class="seg-btn actif" role="tab" aria-selected="true" aria-controls="ccPanelPreparer" onclick="ccChoisirOnglet('preparer')">Compte rendu</button>
+                            <button type="button" id="ccTabSorties" class="seg-btn" role="tab" aria-selected="false" aria-controls="ccPanelSorties" onclick="ccChoisirOnglet('sorties')">Pistes de sortie</button>
                         </div>
                     </div>
-                    <div class="onglets" role="tablist" aria-label="Conseil de classe">
-                        <button type="button" id="ccTabPreparer" class="onglet actif" role="tab" aria-selected="true" aria-controls="ccPanelPreparer" onclick="ccChoisirOnglet('preparer')">Préparer le compte rendu</button>
-                        <button type="button" id="ccTabSorties" class="onglet" role="tab" aria-selected="false" aria-controls="ccPanelSorties" onclick="ccChoisirOnglet('sorties')">Pistes de sortie</button>
-                    </div>
 
-                    <div id="ccStatut" aria-live="polite"></div>
-
-                    <div id="ccPanelPreparer" role="tabpanel">
-                        <div class="form-card">
-                            <h3>1. Réglages</h3>
-                            <div class="form-grid">
-                                <div>
-                                    <label for="ccClasse">Classe</label>
-                                    <select id="ccClasse" onchange="ccInvalider()"><option value="">Les deux classes</option><option value="1STI2D">1STI2D</option><option value="1STL">1STL</option></select>
+                    <div id="ccPanelPreparer" role="tabpanel" class="cc-layout">
+                        <div class="cc-main">
+                            <div class="cc-card">
+                                <div class="cc-etape"><span class="cc-num">1</span><div><h3>Choisis ce que contient le PDF</h3><p>Pour qui, sur quelle période, et quelles parties.</p></div></div>
+                                <div class="form-grid">
+                                    <div>
+                                        <label for="ccClasse">Classe</label>
+                                        <select id="ccClasse" onchange="ccInvalider()"><option value="">Les deux classes</option><option value="1STI2D">1STI2D</option><option value="1STL">1STL</option></select>
+                                    </div>
+                                    <div>
+                                        <label for="ccPeriode">Période</label>
+                                        <select id="ccPeriode" onchange="ccPeriodeChange()"><option value="trimestre">Depuis la rentrée</option><option value="30j">Les 30 derniers jours</option><option value="dernier" disabled>Depuis le dernier compte rendu</option><option value="perso">Dates personnalisées…</option></select>
+                                    </div>
                                 </div>
-                                <div>
-                                    <label for="ccPeriode">Période</label>
-                                    <select id="ccPeriode" onchange="ccPeriodeChange()"><option value="trimestre">Depuis la rentrée</option><option value="30j">Les 30 derniers jours</option><option value="dernier" disabled>Depuis le dernier compte rendu</option><option value="perso">Dates personnalisées…</option></select>
+                                <div id="ccDatesPerso" class="form-grid hidden">
+                                    <div><label for="ccDebut">Du</label><input type="date" id="ccDebut" onchange="ccInvalider()"></div>
+                                    <div><label for="ccFin">Au</label><input type="date" id="ccFin" onchange="ccInvalider()"></div>
                                 </div>
+                                <p class="cc-label">Parties du compte rendu</p>
+                                <div class="cc-chips">
+                                <label class="cc-chip"><input type="checkbox" id="ccSecIdees" checked onchange="ccInvalider()"><span>Idées triées</span></label>
+                                <label class="cc-chip"><input type="checkbox" id="ccSecSorties" checked onchange="ccInvalider()"><span>Sorties chiffrées</span></label>
+                                <label class="cc-chip"><input type="checkbox" id="ccSecSondages" checked onchange="ccInvalider()"><span>Sondages</span></label>
+                                <label class="cc-chip"><input type="checkbox" id="ccSecAgenda" checked onchange="ccInvalider()"><span>Agenda</span></label>
+                                <label class="cc-chip"><input type="checkbox" id="ccSecAp" checked onchange="ccInvalider()"><span>AP</span></label>
+                                <label class="cc-chip"><input type="checkbox" id="ccSecDefi" checked onchange="ccInvalider()"><span>Défi des classes</span></label>
+                                <label class="cc-chip"><input type="checkbox" id="ccSecVie" checked onchange="ccInvalider()"><span>Vie de la classe</span></label>
+                                </div>
+                                <details class="cc-plus">
+                                    <summary>Options et note des délégués</summary>
+                                    <div class="cc-options">
+                                        <label class="cc-check"><input type="checkbox" id="ccOptDecisions" checked onchange="ccInvalider()"> Ajouter un tableau « Décisions du conseil » à remplir</label>
+                                        <label class="cc-check"><input type="checkbox" id="ccOptDeCote" onchange="ccInvalider()"> Reprendre aussi les idées mises de côté</label>
+                                        <label class="cc-check"><input type="checkbox" id="ccOptNoms" onchange="ccInvalider()"> Afficher le prénom des auteurs d’idées</label>
+                                    </div>
+                                    <label for="ccNotes">Note des délégués (facultatif)</label>
+                                    <textarea id="ccNotes" rows="3" maxlength="1500" placeholder="Ex. : sujets à ne pas oublier, contexte…" oninput="ccInvalider()"></textarea>
+                                </details>
+                                <p class="cc-regle">Les idées à la benne ne sont jamais reprises, et les messages privés sont seulement comptés, jamais lus.</p>
                             </div>
-                            <div id="ccDatesPerso" class="form-grid hidden">
-                                <div><label for="ccDebut">Du</label><input type="date" id="ccDebut" onchange="ccInvalider()"></div>
-                                <div><label for="ccFin">Au</label><input type="date" id="ccFin" onchange="ccInvalider()"></div>
-                            </div>
-                            <fieldset class="cc-fieldset">
-                                <legend>Contenu du PDF</legend>
-                                <label class="cc-check"><input type="checkbox" id="ccSecIdees" checked onchange="ccInvalider()"> Idées triées</label>
-                                <label class="cc-check"><input type="checkbox" id="ccSecSorties" checked onchange="ccInvalider()"> Sorties chiffrées</label>
-                                <label class="cc-check"><input type="checkbox" id="ccSecSondages" checked onchange="ccInvalider()"> Sondages</label>
-                                <label class="cc-check"><input type="checkbox" id="ccSecAgenda" checked onchange="ccInvalider()"> Agenda</label>
-                                <label class="cc-check"><input type="checkbox" id="ccSecAp" checked onchange="ccInvalider()"> AP</label>
-                                <label class="cc-check"><input type="checkbox" id="ccSecDefi" checked onchange="ccInvalider()"> Défi des classes</label>
-                                <label class="cc-check"><input type="checkbox" id="ccSecVie" checked onchange="ccInvalider()"> Vie de la classe</label>
-                            </fieldset>
-                            <fieldset class="cc-fieldset">
-                                <legend>Options</legend>
-                                <label class="cc-check"><input type="checkbox" id="ccOptDecisions" checked onchange="ccInvalider()"> Ajouter un tableau « Décisions du conseil » à remplir</label>
-                                <label class="cc-check"><input type="checkbox" id="ccOptDeCote" onchange="ccInvalider()"> Reprendre aussi les idées mises de côté</label>
-                                <label class="cc-check"><input type="checkbox" id="ccOptNoms" onchange="ccInvalider()"> Afficher le prénom des auteurs d’idées</label>
-                            </fieldset>
-                            <label for="ccNotes">Note des délégués (facultatif)</label>
-                            <textarea id="ccNotes" rows="3" maxlength="1500" placeholder="Ex. : sujets à ne pas oublier, contexte…" oninput="ccInvalider()"></textarea>
-                            <p class="muted">Les idées à la benne ne sont jamais reprises. Les idées non triées le sont seulement si la classe les soutient clairement. Les messages privés sont seulement comptés, jamais lus.</p>
-                            <div class="form-actions">
-                                <button type="button" id="ccBtnCreer" class="btn-primary" onclick="ccCreerPdf()">Créer le compte rendu PDF</button>
-                                <button type="button" class="btn-secondary" onclick="ccApercu()">Vérifier d’abord (aperçu)</button>
-                            </div>
+                            <div id="ccApercu" class="hidden"></div>
+                            <div id="ccHistorique"></div>
                         </div>
-                        <div id="ccResultat" class="hidden" aria-live="polite"></div>
-                        <div id="ccApercu" class="hidden"></div>
-                        <div id="ccHistorique"></div>
+
+                        <aside id="ccSide" class="cc-side" aria-label="Créer le PDF">
+                            <div class="cc-card cc-creer">
+                                <div class="cc-etape"><span class="cc-num">2</span><div><h3>Crée et télécharge</h3><p>Le PDF se génère sur ton appareil.</p></div></div>
+                                <div id="ccStatut" aria-live="polite"></div>
+                                <button type="button" id="ccBtnCreer" class="btn-primary cc-gros" onclick="ccCreerPdf()"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg> Créer le PDF</button>
+                                <button type="button" class="btn-secondary cc-gros" onclick="ccApercu()">Vérifier les idées avant</button>
+                                <div id="ccResultat" class="hidden" aria-live="polite"></div>
+                                <p class="cc-vide">Ton PDF apparaîtra ici, prêt à télécharger.</p>
+                            </div>
+                        </aside>
                     </div>
 
                     <div id="ccPanelSorties" role="tabpanel" class="hidden">
@@ -1959,7 +2049,6 @@ body { background-image: none; font-size: 16px; }
                             </p>
                         </div>
 
-                        <button type="button" class="btn-secondary" onclick="ouvrirSondages()"> Sondages</button>
 
                     </div>
 
@@ -3322,10 +3411,18 @@ function barreDefiHtml(classes, maClasse) {
         <div class="defi-legend">${equipe(gauche, "l", tg)}${equipe(droite, "r", td)}</div>`;
 }
 
+function bandeauFinDefi(etat) {
+    if (!etat.terminee) return "";
+    const h = (etat.historique || []).find(w => String(w.mois).slice(0, 10) === String(etat.mois).slice(0, 10));
+    let verdict = "Le résultat est en cours de calcul.";
+    if (h) verdict = (h.gagnante && h.gagnante !== "egalite") ? `<strong>${escapeHtml(h.gagnante)} remporte le défi !</strong>` : (h.gagnante === "egalite" ? "<strong>Égalité parfaite entre les deux classes.</strong>" : "Aucun point marqué : pas de gagnant.");
+    return `<p class="defi-recompense"><strong>Défi terminé.</strong> ${verdict}</p>`;
+}
+
 function texteRecompenseDefi(etat) {
     const attente = etat.demarre ? "" : `<p class="muted">Le défi démarre le ${new Date(String(etat.mois).slice(0, 10) + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} : les points gagnés avant cette date ne comptent pas.</p>`;
-    return attente + (etat.recompense
-        ? `<p class="defi-recompense"><strong>Récompense en jeu :</strong> ${escapeHtml(etat.recompense)}</p>`
+    return attente + bandeauFinDefi(etat) + (etat.recompense
+        ? `<p class="defi-recompense"><strong>${etat.terminee ? "Récompense" : "Récompense en jeu"} :</strong> ${escapeHtml(etat.recompense)}</p>`
         : `<p class="defi-recompense muted">Pas encore de récompense ce mois-ci${etat.delegue ? " : tu peux en choisir une" : " : les délégués peuvent en choisir une"}.</p>`);
 }
 
@@ -3349,7 +3446,7 @@ function dessinerDefi() {
         const finTexte = dernierJour.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
         const debutTexte = new Date(String(etat.mois).slice(0, 10) + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
         periode.textContent = etat.demarre
-            ? `Défi de ${nomMoisDefi(etat.mois)} : du ${debutTexte} au ${finTexte}. Remise à zéro le mois suivant.`
+            ? `Défi de ${nomMoisDefi(etat.mois)} : du ${debutTexte} au ${finTexte}${etat.terminee ? " (terminé). Le prochain défi démarre au début du mois suivant." : ". Les points sont remis à zéro au défi suivant."}`
             : `Le premier défi commence le ${debutTexte} et se termine le ${finTexte}.`;
     }
     document.getElementById("defiFormulaire")?.classList.toggle("hidden", !etat.delegue);
@@ -3360,7 +3457,7 @@ function dessinerDefi() {
     if (histo) {
         const semaines = Array.isArray(etat.historique) ? etat.historique : [];
         if (!semaines.length) {
-            histo.innerHTML = '<p class="dashboard-empty">Pas encore de mois terminé. Le premier résultat tombera le 1er décembre.</p>';
+            histo.innerHTML = '<p class="dashboard-empty">Pas encore de défi terminé. Le premier résultat tombera à la fin du défi en cours.</p>';
         } else {
             histo.innerHTML = semaines.map(w => {
                 const scores = Array.isArray(w.scores) ? w.scores : [];
@@ -4188,20 +4285,20 @@ async function chargerApplication() {
         // les entrées de gestion pour les idées et les comptes-rendus.
         // Les raccourcis élèves restent disponibles sur l'accueil lorsque leur
         // fonctionnalité est distincte (ex. consulter ses propres comptes-rendus).
-        document.getElementById("navIdeesEleve")?.classList.toggle("hidden", !isEleveOuDelegue || isProf || isGestionnaire);
+        document.getElementById("navIdeesEleve")?.classList.toggle("hidden", !isEleveOuDelegue || isProf);
         document.getElementById("navRapportsEleve")?.classList.toggle("hidden", !isEleveOuDelegue || isProf || isGestionnaire);
         document.getElementById("navDemandeAP")?.classList.toggle("hidden", !isEleveOuDelegue || isProf);
 
 
 
-        document.getElementById("mobileIdees")?.classList.toggle("hidden", !isEleveOuDelegue || isProf || isGestionnaire);
+        document.getElementById("mobileIdees")?.classList.toggle("hidden", !isEleveOuDelegue || isProf);
         document.getElementById("btnNouvelleAnnonce")?.classList.toggle("hidden", !peutGererAnnonces());
         document.getElementById("mobileRapports")?.classList.toggle("hidden", !isEleveOuDelegue || isProf || isGestionnaire);
         document.getElementById("mobileAP")?.classList.toggle("hidden", !isEleveOuDelegue || isProf);
         document.getElementById("mobileGestionAP")?.classList.toggle("hidden", !isProf);
         document.getElementById("navAnnonces")?.classList.remove("hidden");
         document.getElementById("navAccueil")?.classList.remove("hidden");
-        document.getElementById("navIdeesEleve")?.classList.toggle("hidden", !isEleveOuDelegue || isProf || isGestionnaire);
+        document.getElementById("navIdeesEleve")?.classList.toggle("hidden", !isEleveOuDelegue || isProf);
         document.getElementById("navRapportsEleve")?.classList.toggle("hidden", !isEleveOuDelegue || isProf || isGestionnaire);
         document.getElementById("navDemandeAP")?.classList.toggle("hidden", !isEleveOuDelegue || isProf);
         document.getElementById("navForumGeneral")?.classList.toggle("hidden", isProf);
@@ -4211,7 +4308,6 @@ async function chargerApplication() {
         document.getElementById("navForumPrive")?.classList.toggle("hidden", !(isEleveOuDelegue && !isProf));
         document.getElementById("mobileForum")?.classList.toggle("hidden", isProf);
         document.getElementById("mobileForumPrive")?.classList.toggle("hidden", !(isEleveOuDelegue && !isProf));
-        document.getElementById("sondagesDelegues")?.classList.toggle("hidden", !isEleveOuDelegue || isProf);
         document.getElementById("sondageCreation")?.classList.toggle("hidden", !(isDelegue || isAdmin));
         if (isEleveOuDelegue && !isProf) chargerSondages();
         demarrerEcouteForumsTempsReel();
@@ -8654,7 +8750,8 @@ function ccAnalyserDefi(defi, debutIso, finIso) {
         const m = String(h.mois).slice(0, 10);
         return m >= debutIso.slice(0, 7) + "-01" && m <= finIso;
     }).sort((a, b) => String(a.mois).localeCompare(String(b.mois)));
-    const enCours = defi.demarre && (defi.classes || []).some(c => Number(c.pts) > 0) ? defi : null;
+    const dejaDansHistorique = historique.some(h => String(h.mois).slice(0, 10) === String(defi.mois).slice(0, 10));
+    const enCours = defi.demarre && !dejaDansHistorique && (defi.classes || []).some(c => Number(c.pts) > 0) ? defi : null;
     if (!historique.length && !enCours) return null;
     return { historique, enCours };
 }
@@ -9191,6 +9288,11 @@ async function ccApercu() {
     } finally { ccEtat.occupe = false; }
 }
 
+function ccVersCreation() {
+    ccEl("ccSide")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    ccEl("ccBtnCreer")?.focus({ preventScroll: true });
+}
+
 function ccBasculerIdee(id) {
     const i = ccEtat.analyse?.idees.find(x => String(x.id) === String(id));
     if (!i) return;
@@ -9220,7 +9322,7 @@ function ccRendreApercu() {
     const autres = A.idees.filter(i => !i.inclus && !i.sensible);
     const nbSortie = A.sorties ? A.sorties.pistesSondage.length + A.sorties.pistesIdees.length + A.sorties.autres.length : 0;
     const per = A.donnees.periode;
-    let html = `<div class="form-card cc-apercu"><h3>2. Vérifier avant de créer</h3>`
+    let html = `<div class="cc-card cc-apercu"><div class="cc-etape"><div><h3>Vérifier les idées <span class="cc-opt">facultatif</span></h3></div></div>`
         + `<p class="muted">Période du ${escapeHtml(ccDateFr(per.debut))} au ${escapeHtml(ccDateFr(per.fin))} · ${escapeHtml(ccNomClasses(A.donnees))} · ${A.effectif} élèves.</p>`
         + `<div class="cc-chiffres"><div><strong>${inclus.length}</strong><span>idée${inclus.length > 1 ? "s" : ""} reprise${inclus.length > 1 ? "s" : ""}</span></div>`
         + `<div><strong>${A.sondages.length}</strong><span>sondage${A.sondages.length > 1 ? "s" : ""}</span></div>`
@@ -9238,7 +9340,7 @@ function ccRendreApercu() {
     html += `<details class="cc-details"><summary>Idées non reprises (${autres.length + A.nbEcarteesBenne})</summary>`
         + `<p class="muted">${A.nbEcarteesBenne} idée${A.nbEcarteesBenne > 1 ? "s sont" : " est"} à la benne : elles ne sont jamais reprises. Les autres sont des idées mises de côté ou trop peu soutenues.</p>`
         + (autres.length ? `<ul class="cc-liste-idees">${autres.map(ccLigneIdee).join("")}</ul>` : "") + `</details>`;
-    html += `<div class="form-actions"><button type="button" class="btn-primary" onclick="ccCreerPdf()">Créer le compte rendu PDF</button></div></div>`;
+    html += `<div class="form-actions"><button type="button" class="btn-secondary" onclick="ccVersCreation()">C’est bon, retour à la création du PDF</button></div></div>`;
     zone.innerHTML = html;
     zone.classList.remove("hidden");
 }
@@ -9284,12 +9386,12 @@ function ccAfficherResultat(r, A) {
     if (A.sorties) resume.push(`${A.sorties.pistesSondage.length + A.sorties.pistesIdees.length + A.sorties.autres.length} pistes de sortie chiffrées`);
     if (A.points.length) resume.push(`${A.points.length} point${A.points.length > 1 ? "s" : ""} à porter au conseil`);
     const zone = ccEl("ccResultat");
-    zone.innerHTML = `<div class="cc-resultat"><svg class="ico cc-resultat-ico" aria-hidden="true"><use href="#i-file"/></svg>`
-        + `<div class="cc-resultat-corps"><h3>Ton compte rendu est prêt</h3><p class="cc-fichier">${escapeHtml(r.nom)} · ${r.pages} pages · ${ccTaille(r.octets.length)}</p>`
-        + `<ul>${resume.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`
-        + `<div class="form-actions"><a class="btn-primary" href="${ccEtat.pdfUrl}" download="${escapeHtml(r.nom)}">Télécharger le PDF</a>`
-        + `<a class="btn-secondary" href="${ccEtat.pdfUrl}" target="_blank" rel="noopener">Ouvrir dans un onglet</a></div>`
-        + `<p class="muted cc-note">Le fichier n’est pas conservé sur le site : télécharge-le maintenant. Tu peux le régénérer à tout moment.</p></div></div>`;
+    zone.innerHTML = `<div class="cc-resultat"><div class="cc-resultat-tete"><svg class="ico cc-resultat-ico" aria-hidden="true"><use href="#i-shield"/></svg>`
+        + `<div><h3>Ton PDF est prêt</h3><p class="cc-fichier">${escapeHtml(r.nom)}</p><p class="muted">${r.pages} pages · ${ccTaille(r.octets.length)}</p></div></div>`
+        + `<a class="btn-primary cc-gros" href="${ccEtat.pdfUrl}" download="${escapeHtml(r.nom)}"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Télécharger le PDF</a>`
+        + `<a class="btn-secondary cc-gros" href="${ccEtat.pdfUrl}" target="_blank" rel="noopener">Ouvrir dans un onglet</a>`
+        + `<ul class="cc-resume">${resume.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`
+        + `<p class="muted cc-note">Le fichier n’est pas conservé sur le site : télécharge-le maintenant. Tu peux le recréer à tout moment.</p></div>`;
     zone.classList.remove("hidden");
     zone.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
@@ -9321,10 +9423,10 @@ async function ccChargerHistorique() {
             option.textContent = ccEtat.dernier ? `Depuis le dernier compte rendu (${ccDateCourte(ccEtat.dernier)})` : "Depuis le dernier compte rendu (aucun pour l’instant)";
         }
         zone.innerHTML = lignes.length
-            ? `<div class="form-card"><h3>Derniers comptes rendus créés</h3><ul class="cc-historique">${lignes.map(l => {
+            ? `<details class="cc-card cc-histo"><summary>Derniers comptes rendus créés</summary><ul class="cc-historique">${lignes.map(l => {
                 const d = new Date(l.created_at);
                 return `<li><strong>${escapeHtml(d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }))}</strong> · ${escapeHtml(l.classe || "les deux classes")} · du ${escapeHtml(ccDateCourte(l.debut))} au ${escapeHtml(ccDateCourte(l.fin))}${l.resume?.idees != null ? ` · ${l.resume.idees} idée${l.resume.idees > 1 ? "s" : ""}` : ""}</li>`;
-            }).join("")}</ul></div>`
+            }).join("")}</ul></details>`
             : "";
     } catch (e) { zone.innerHTML = ""; }
 }
@@ -9419,9 +9521,9 @@ async function ccSupprimerSortie(id) {
 
 /* ---------- Clavier : flèches dans les onglets (toute la page) ---------- */
 document.addEventListener("keydown", (e) => {
-    const onglet = e.target?.closest?.(".onglets .onglet");
+    const onglet = e.target?.closest?.(".onglets .onglet, .seg .seg-btn");
     if (!onglet || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
-    const liste = [...onglet.parentElement.querySelectorAll(".onglet")].filter(b => !b.classList.contains("hidden"));
+    const liste = [...onglet.parentElement.querySelectorAll(".onglet, .seg-btn")].filter(b => !b.classList.contains("hidden"));
     const i = liste.indexOf(onglet);
     const cible = e.key === "Home" ? liste[0] : e.key === "End" ? liste[liste.length - 1] : liste[(i + (e.key === "ArrowRight" ? 1 : -1) + liste.length) % liste.length];
     if (cible && cible !== onglet) { e.preventDefault(); cible.focus(); cible.click(); }
