@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2457d6">
+<script>try{var __a=localStorage.getItem("espaceClasseAmbiance");if(__a&&/^[a-z0-9-]{1,30}$/.test(__a)&&__a!=="classique")document.documentElement.setAttribute("data-ambiance",__a);}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1287,6 +1288,191 @@ body { background-image: none; font-size: 16px; }
     .sidebar-menu > #menuAdmin:not(.hidden), .sidebar-menu > #menuProfesseur:not(.hidden) { display: flex !important; flex-direction: column; gap: 2px; }
     .sidebar-menu > #menuAdmin:not(.hidden) .nav-button, .sidebar-menu > #menuProfesseur:not(.hidden) .nav-button { flex-direction: row; justify-content: flex-start; text-align: left; min-height: 48px; }
 }
+
+
+/* ===== V5 : menu ⋯ du forum, dialogue de compte ===== */
+.forum-message { position: relative; }
+.forum-message .forum-message-author { padding-right: 34px; }
+.forum-more { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: 1px; cursor: pointer; opacity: .5; transition: opacity .12s ease, background .12s ease; }
+.forum-message:hover .forum-more, .forum-more:focus-visible, .forum-more[aria-expanded="true"] { opacity: 1; }
+.forum-more:hover { background: var(--line); }
+@media (hover: none) { .forum-more { opacity: .75; } }
+.forum-menu { position: absolute; top: 40px; right: 6px; z-index: 20; min-width: 200px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.forum-menu button { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); text-align: left; font: inherit; font-size: 15px; cursor: pointer; }
+.forum-menu button:hover, .forum-menu button:focus-visible { background: var(--paper-2); }
+.forum-menu button.danger { color: var(--danger); font-weight: 700; }
+.forum-flag { color: var(--danger); font-size: 13px; margin-left: 4px; }
+.dlg-compte { width: min(92vw, 520px); }
+.mdp-ligne { display: flex; gap: 8px; align-items: stretch; }
+.mdp-ligne input { flex: 1; min-width: 0; margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+.login-aide { margin: 14px 0 0; text-align: center; }
+.login-titre { margin: 0 0 8px; font-size: 20px; }
+.login-texte { margin: 0 0 14px; color: var(--ink-soft); font-size: 15px; }
+#mdpOublieBloc, #mdpNouveauBloc { display: block; }
+#mdpOublieBloc.hidden, #mdpNouveauBloc.hidden, #loginFormBloc.hidden { display: none; }
+
+/* ===== V5 : ambiances ===== */
+html[data-ambiance="noel"] { color-scheme: light;
+  --paper: #fbf3ea; --paper-2: #f4e8da; --card: #fffdf9; --ink: #2b1814; --ink-soft: #6b5047; --line: #e2d0bd;
+  --grid: #e2d0bd; --grid-fine: #f4e8da; --margin: #a3201f; --rouge: #a3201f; --cover: #17402b; --cover-ink: #fdf3e4;
+  --highlight: #f6d365; --highlight-ink: #3a2a00;
+  --primary: #a3201f; --primary-dark: #7d1716; --primary-light: #fbe4e1; --on-primary: #ffffff;
+  --success: #1f7a4a; --success-light: #e2f3e9; --danger: #b3261e; --danger-light: #fbe7e5; --warning: #855400; --warning-light: #fff1d1;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.09); }
+html[data-ambiance="hiver"] { color-scheme: light;
+  --paper: #eef5fb; --paper-2: #e2edf7; --card: #ffffff; --ink: #12263d; --ink-soft: #4c6079; --line: #cbdcec;
+  --grid: #cbdcec; --grid-fine: #e2edf7; --margin: #1d5fa8; --rouge: #1d5fa8; --cover: #16365c; --cover-ink: #eef5fb;
+  --highlight: #bfe0ff; --highlight-ink: #0b2a4a;
+  --primary: #1d5fa8; --primary-dark: #154a85; --primary-light: #e1edfa; --on-primary: #ffffff;
+  --success: #1f7a4a; --success-light: #e2f3e9; --danger: #b3261e; --danger-light: #fbe7e5; --warning: #855400; --warning-light: #fff1d1;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.09); }
+html[data-ambiance="printemps"] { color-scheme: light;
+  --paper: #f6fbf1; --paper-2: #eaf5e1; --card: #ffffff; --ink: #1d3320; --ink-soft: #516b54; --line: #d3e5c8;
+  --grid: #d3e5c8; --grid-fine: #eaf5e1; --margin: #d6457f; --rouge: #d6457f; --cover: #2e5d34; --cover-ink: #f6fbf1;
+  --highlight: #ffd1e3; --highlight-ink: #4a1530;
+  --primary: #276f33; --primary-dark: #1d5527; --primary-light: #e1f3e0; --on-primary: #ffffff;
+  --success: #1f7a4a; --success-light: #e2f3e9; --danger: #b3261e; --danger-light: #fbe7e5; --warning: #855400; --warning-light: #fff1d1;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.09); }
+html[data-ambiance="ete"] { color-scheme: light;
+  --paper: #fffaf0; --paper-2: #fff0d6; --card: #ffffff; --ink: #3a2300; --ink-soft: #765a2c; --line: #f0dcb4;
+  --grid: #f0dcb4; --grid-fine: #fff0d6; --margin: #0e6f87; --rouge: #0e6f87; --cover: #0a566a; --cover-ink: #fffaf0;
+  --highlight: #ffe066; --highlight-ink: #3a2d00;
+  --primary: #b84a00; --primary-dark: #8f3a00; --primary-light: #fff1e0; --on-primary: #ffffff;
+  --success: #1f7a4a; --success-light: #e2f3e9; --danger: #b3261e; --danger-light: #fbe7e5; --warning: #855400; --warning-light: #fff1d1;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.09); }
+html[data-ambiance="automne"] { color-scheme: light;
+  --paper: #fbf3e8; --paper-2: #f3e5d0; --card: #fffcf7; --ink: #33200f; --ink-soft: #6e5238; --line: #e6d3b8;
+  --grid: #e6d3b8; --grid-fine: #f3e5d0; --margin: #a8480f; --rouge: #a8480f; --cover: #5b2f12; --cover-ink: #fbf3e8;
+  --highlight: #f2c46b; --highlight-ink: #3a2600;
+  --primary: #a8480f; --primary-dark: #843a0c; --primary-light: #fbe6d3; --on-primary: #ffffff;
+  --success: #1f7a4a; --success-light: #e2f3e9; --danger: #b3261e; --danger-light: #fbe7e5; --warning: #855400; --warning-light: #fff1d1;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.09); }
+html[data-ambiance="halloween"] { color-scheme: dark;
+  --paper: #15101c; --paper-2: #1c1526; --card: #221a2e; --ink: #f3e9ff; --ink-soft: #b9a8cf; --line: #3a2d4d;
+  --grid: #3a2d4d; --grid-fine: #1c1526; --margin: #ff8a1f; --rouge: #ff8a1f; --cover: #0d0a12; --cover-ink: #f3e9ff;
+  --highlight: #5b2a8f; --highlight-ink: #f3e1ff;
+  --primary: #ff8a1f; --primary-dark: #ffab57; --primary-light: #3a2412; --on-primary: #1a0f00;
+  --success: #6fd3a0; --success-light: #16372a; --danger: #ff8d85; --danger-light: #3f2127; --warning: #f2c14e; --warning-light: #3a2f14;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.34); }
+html[data-ambiance="festif"] { color-scheme: dark;
+  --paper: #1a0f2e; --paper-2: #221440; --card: #2a1a4d; --ink: #fbf3ff; --ink-soft: #c9b4e8; --line: #43307a;
+  --grid: #43307a; --grid-fine: #221440; --margin: #ff5ad9; --rouge: #ff5ad9; --cover: #10081f; --cover-ink: #fbf3ff;
+  --highlight: #ffd23f; --highlight-ink: #2a1f00;
+  --primary: #ff5ad9; --primary-dark: #ff8be4; --primary-light: #44205f; --on-primary: #1a0b2a;
+  --success: #6fd3a0; --success-light: #16372a; --danger: #ff8d85; --danger-light: #3f2127; --warning: #f2c14e; --warning-light: #3a2f14;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.34); }
+html[data-ambiance="melancolie"] { color-scheme: dark;
+  --paper: #1a1f27; --paper-2: #202731; --card: #252d39; --ink: #e1e7f0; --ink-soft: #9fabbd; --line: #37414f;
+  --grid: #37414f; --grid-fine: #202731; --margin: #8fadd6; --rouge: #8fadd6; --cover: #12161c; --cover-ink: #e1e7f0;
+  --highlight: #3a4a60; --highlight-ink: #dbe6f5;
+  --primary: #8fadd6; --primary-dark: #b3c8e6; --primary-light: #2c3a4e; --on-primary: #0f1622;
+  --success: #6fd3a0; --success-light: #16372a; --danger: #ff8d85; --danger-light: #3f2127; --warning: #f2c14e; --warning-light: #3a2f14;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.34); }
+html[data-ambiance="nuit"] { color-scheme: dark;
+  --paper: #0b1020; --paper-2: #10172c; --card: #141c36; --ink: #e8ecfb; --ink-soft: #9aa6cc; --line: #262f55;
+  --grid: #262f55; --grid-fine: #10172c; --margin: #9db8ff; --rouge: #9db8ff; --cover: #060913; --cover-ink: #e8ecfb;
+  --highlight: #2c3a78; --highlight-ink: #dfe7ff;
+  --primary: #9db8ff; --primary-dark: #c0d1ff; --primary-light: #1e2a58; --on-primary: #0a1030;
+  --success: #6fd3a0; --success-light: #16372a; --danger: #ff8d85; --danger-light: #3f2127; --warning: #f2c14e; --warning-light: #3a2f14;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.34); }
+html[data-ambiance="ocean"] { color-scheme: light;
+  --paper: #eef9fb; --paper-2: #dff1f5; --card: #ffffff; --ink: #0b2c36; --ink-soft: #456a75; --line: #c2e0e8;
+  --grid: #c2e0e8; --grid-fine: #dff1f5; --margin: #0b6e8a; --rouge: #0b6e8a; --cover: #0a4a5e; --cover-ink: #eef9fb;
+  --highlight: #9be7f0; --highlight-ink: #043844;
+  --primary: #0b6e8a; --primary-dark: #085870; --primary-light: #d9f0f6; --on-primary: #ffffff;
+  --success: #1f7a4a; --success-light: #e2f3e9; --danger: #b3261e; --danger-light: #fbe7e5; --warning: #855400; --warning-light: #fff1d1;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.09); }
+html[data-ambiance="foret"] { color-scheme: dark;
+  --paper: #0f1a14; --paper-2: #14231b; --card: #182b20; --ink: #e6f3ea; --ink-soft: #9db8a6; --line: #28402f;
+  --grid: #28402f; --grid-fine: #14231b; --margin: #6fcf97; --rouge: #6fcf97; --cover: #09110d; --cover-ink: #e6f3ea;
+  --highlight: #2d5a3d; --highlight-ink: #d9f5e3;
+  --primary: #6fcf97; --primary-dark: #9be0b6; --primary-light: #1d3a2a; --on-primary: #06150c;
+  --success: #6fd3a0; --success-light: #16372a; --danger: #ff8d85; --danger-light: #3f2127; --warning: #f2c14e; --warning-light: #3a2f14;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.34); }
+html[data-ambiance="coucher"] { color-scheme: dark;
+  --paper: #2a1425; --paper-2: #341a2e; --card: #3d2036; --ink: #fff0e6; --ink-soft: #e0b9b0; --line: #5a3050;
+  --grid: #5a3050; --grid-fine: #341a2e; --margin: #ff9a5c; --rouge: #ff9a5c; --cover: #1d0d1a; --cover-ink: #fff0e6;
+  --highlight: #ff5e8a; --highlight-ink: #2a0614;
+  --primary: #ff9a5c; --primary-dark: #ffb78a; --primary-light: #5a2d3a; --on-primary: #2a0f12;
+  --success: #6fd3a0; --success-light: #16372a; --danger: #ff8d85; --danger-light: #3f2127; --warning: #f2c14e; --warning-light: #3a2f14;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.34); }
+html[data-ambiance="sakura"] { color-scheme: light;
+  --paper: #fff5f8; --paper-2: #ffe9f0; --card: #ffffff; --ink: #3a1426; --ink-soft: #7a4a60; --line: #f3d3df;
+  --grid: #f3d3df; --grid-fine: #ffe9f0; --margin: #b02e6b; --rouge: #b02e6b; --cover: #6b1f45; --cover-ink: #fff5f8;
+  --highlight: #ffc2d8; --highlight-ink: #4a0f2a;
+  --primary: #b02e6b; --primary-dark: #8a2354; --primary-light: #ffe3ee; --on-primary: #ffffff;
+  --success: #1f7a4a; --success-light: #e2f3e9; --danger: #b3261e; --danger-light: #fbe7e5; --warning: #855400; --warning-light: #fff1d1;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.09); }
+html[data-ambiance="arcade"] { color-scheme: dark;
+  --paper: #0a0a12; --paper-2: #10101c; --card: #14141f; --ink: #eafff0; --ink-soft: #8fb9a0; --line: #26263a;
+  --grid: #26263a; --grid-fine: #10101c; --margin: #39ff88; --rouge: #39ff88; --cover: #050509; --cover-ink: #eafff0;
+  --highlight: #ff2bd6; --highlight-ink: #050509;
+  --primary: #39ff88; --primary-dark: #7dffb0; --primary-light: #12301f; --on-primary: #031208;
+  --success: #6fd3a0; --success-light: #16372a; --danger: #ff8d85; --danger-light: #3f2127; --warning: #f2c14e; --warning-light: #3a2f14;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.34); }
+html[data-ambiance="chocolat"] { color-scheme: light;
+  --paper: #f5ede4; --paper-2: #eadccd; --card: #fffaf4; --ink: #2e1d12; --ink-soft: #6e5340; --line: #dccab6;
+  --grid: #dccab6; --grid-fine: #eadccd; --margin: #6f4a2b; --rouge: #6f4a2b; --cover: #3a2414; --cover-ink: #f5ede4;
+  --highlight: #e8c79a; --highlight-ink: #3a2208;
+  --primary: #6f4a2b; --primary-dark: #573820; --primary-light: #f0e0cf; --on-primary: #ffffff;
+  --success: #1f7a4a; --success-light: #e2f3e9; --danger: #b3261e; --danger-light: #fbe7e5; --warning: #855400; --warning-light: #fff1d1;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.09); }
+html[data-ambiance="valentin"] { color-scheme: light;
+  --paper: #fff1f3; --paper-2: #ffe2e7; --card: #ffffff; --ink: #3a0f1a; --ink-soft: #7c4452; --line: #f5cdd5;
+  --grid: #f5cdd5; --grid-fine: #ffe2e7; --margin: #c0264a; --rouge: #c0264a; --cover: #7a1230; --cover-ink: #fff1f3;
+  --highlight: #ffb3c4; --highlight-ink: #4a0a1a;
+  --primary: #c0264a; --primary-dark: #981c3a; --primary-light: #ffe0e6; --on-primary: #ffffff;
+  --success: #1f7a4a; --success-light: #e2f3e9; --danger: #b3261e; --danger-light: #fbe7e5; --warning: #855400; --warning-light: #fff1d1;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.09); }
+html[data-ambiance="encre"] { color-scheme: light;
+  --paper: #fafafa; --paper-2: #f0f0f0; --card: #ffffff; --ink: #111111; --ink-soft: #555555; --line: #dcdcdc;
+  --grid: #dcdcdc; --grid-fine: #f0f0f0; --margin: #111111; --rouge: #111111; --cover: #111111; --cover-ink: #fafafa;
+  --highlight: #e2e2e2; --highlight-ink: #111111;
+  --primary: #111111; --primary-dark: #000000; --primary-light: #ececec; --on-primary: #ffffff;
+  --success: #1f7a4a; --success-light: #e2f3e9; --danger: #b3261e; --danger-light: #fbe7e5; --warning: #855400; --warning-light: #fff1d1;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.09); }
+html[data-ambiance="pop"] { color-scheme: light;
+  --paper: #fffbe8; --paper-2: #fff3b8; --card: #ffffff; --ink: #24103f; --ink-soft: #5c4780; --line: #efe3a0;
+  --grid: #efe3a0; --grid-fine: #fff3b8; --margin: #6d28d9; --rouge: #6d28d9; --cover: #3b1a7a; --cover-ink: #fffbe8;
+  --highlight: #ffd60a; --highlight-ink: #2a2200;
+  --primary: #6d28d9; --primary-dark: #5420a8; --primary-light: #efe5ff; --on-primary: #ffffff;
+  --success: #1f7a4a; --success-light: #e2f3e9; --danger: #b3261e; --danger-light: #fbe7e5; --warning: #855400; --warning-light: #fff1d1;
+  --shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 22px rgba(0,0,0,.09); }
+html[data-ambiance] .btn-primary, html[data-ambiance] .btn-success, html[data-ambiance] .login-button,
+html[data-ambiance] .login-button:hover, html[data-ambiance] .cc-num, html[data-ambiance] .jour.choisi,
+html[data-ambiance] .pastille, html[data-ambiance] .toast { color: var(--on-primary); }
+html[data-ambiance] body { background-color: var(--paper); }
+
+#ambianceDecor { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 4; }
+#ambianceDecor span { position: absolute; top: -30px; opacity: .7; will-change: transform; animation-timing-function: linear; animation-iteration-count: infinite; user-select: none; }
+.decor-tomber span { animation-name: ambTomber; }
+.decor-monter span { top: auto; bottom: -30px; animation-name: ambMonter; color: var(--primary); }
+.decor-pluie span { animation-name: ambPluie; opacity: .35; }
+.decor-scintiller span { animation-name: ambScintille; animation-timing-function: ease-in-out; }
+@keyframes ambTomber { from { transform: translate3d(0, -5vh, 0) rotate(0); } to { transform: translate3d(var(--dx), 110vh, 0) rotate(360deg); } }
+@keyframes ambMonter { from { transform: translate3d(0, 0, 0); opacity: 0; } 15% { opacity: .7; } to { transform: translate3d(var(--dx), -110vh, 0); opacity: 0; } }
+@keyframes ambPluie { from { transform: translate3d(0, -5vh, 0); } to { transform: translate3d(-30px, 110vh, 0); } }
+@keyframes ambScintille { 0%, 100% { opacity: .15; transform: scale(.7); } 50% { opacity: .95; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { #ambianceDecor { display: none; } }
+
+.amb-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: 16px; }
+.amb-carte { position: relative; display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px 10px 14px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; transition: transform .12s ease, border-color .12s ease; }
+.amb-carte:hover { transform: translateY(-2px); border-color: var(--ink-soft); }
+.amb-carte.actif { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+.amb-carte strong { margin-top: 8px; font-size: 16px; }
+.amb-carte small { color: var(--ink-soft); font-size: 13.5px; line-height: 1.35; }
+.amb-apercu { position: relative; display: block; height: 92px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(128,128,128,.35); }
+.amb-bandeau { position: absolute; inset: 0 0 auto 0; height: 18px; }
+.amb-mini { position: absolute; left: 12px; right: 40px; top: 28px; height: 52px; border-radius: 8px; padding: 8px; display: block; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.amb-mini b, .amb-mini u { display: block; height: 8px; border-radius: 4px; text-decoration: none; }
+.amb-mini b { width: 70%; }
+.amb-mini u { width: 45%; margin-top: 8px; }
+.amb-apercu em { position: absolute; right: 8px; bottom: 6px; font-style: normal; font-size: 26px; line-height: 1; }
+.amb-badge { position: absolute; top: 16px; left: 16px; padding: 2px 10px; border-radius: 999px; background: var(--primary); color: var(--on-primary, #fff); font-size: 12px; font-weight: 800; }
+@media (prefers-color-scheme: dark) { .amb-badge { color: #0d1224; } }
+html[data-ambiance] .amb-badge { color: var(--on-primary); }
+@media (max-width: 520px) { .amb-grille { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
 </style>
 </head>
 
@@ -1314,6 +1500,7 @@ body { background-image: none; font-size: 16px; }
 <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15.5" cy="11.5" r=".8"/><circle cx="18" cy="13.5" r=".8"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 6v8M9 11.5l3 3 3-3"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 20h16"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.6-2.1-.4-1.1.2-2.4 1.6-2.4H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v1a3 3 0 003 3M16 6h4v1a3 3 0 01-3 3"/><path d="M12 13v4M8 20h8M10 17h4"/></symbol>
 </defs>
 </svg>
@@ -1323,21 +1510,43 @@ body { background-image: none; font-size: 16px; }
         <h1>Espace <span>Classe</span></h1>
         <p class="login-subtitle">Lycée Saint-François d'Assise</p>
 
-        <label for="email">Adresse e-mail</label>
-        <input type="email" id="email" placeholder="exemple@email.com" autocomplete="email">
+        <div id="loginFormBloc">
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" placeholder="exemple@email.com" autocomplete="email">
 
-        <label for="password">Mot de passe</label>
-        <input type="password" id="password" placeholder="Ton mot de passe" autocomplete="current-password">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" placeholder="Ton mot de passe" autocomplete="current-password">
 
-        <button class="login-button" onclick="connexion()">Se connecter</button>
-        <div id="loginMessage"></div>
+            <button class="login-button" onclick="connexion()">Se connecter</button>
+            <p class="login-aide"><button type="button" class="link-button" onclick="afficherBlocConnexion('oubli')">Mot de passe oublié ?</button></p>
+        </div>
+
+        <div id="mdpOublieBloc" class="hidden">
+            <h2 class="login-titre">Mot de passe oublié</h2>
+            <p class="login-texte">Indique ton adresse e-mail : tu recevras un lien pour choisir un nouveau mot de passe, et les délégués seront prévenus.</p>
+            <label for="emailOubli">Adresse e-mail</label>
+            <input type="email" id="emailOubli" placeholder="exemple@email.com" autocomplete="email">
+            <button class="login-button" id="btnMdpOubli" onclick="demanderNouveauMdp()">Envoyer le lien</button>
+            <p class="login-aide"><button type="button" class="link-button" onclick="afficherBlocConnexion('connexion')">← Retour à la connexion</button></p>
+        </div>
+
+        <div id="mdpNouveauBloc" class="hidden">
+            <h2 class="login-titre">Choisis ton nouveau mot de passe</h2>
+            <label for="nouveauMdp1">Nouveau mot de passe (8 caractères minimum)</label>
+            <input type="password" id="nouveauMdp1" autocomplete="new-password">
+            <label for="nouveauMdp2">Confirme-le</label>
+            <input type="password" id="nouveauMdp2" autocomplete="new-password">
+            <button class="login-button" id="btnMdpNouveau" onclick="enregistrerNouveauMdp()">Enregistrer</button>
+        </div>
+
+        <div id="loginMessage" role="status" aria-live="polite"></div>
         <p class="login-legal"><button type="button" class="link-button" onclick="ouvrirConfidentialiteLogin()">Confidentialité et règles du site</button></p>
     </div>
 </div>
 
 <template id="tplConfidentialite">
 <div class="panel"><h3>En deux mots</h3>
-<p>Espace Classe est géré par les délégués des classes de 1STI2D et de 1STL du lycée Saint-François d’Assise. Ce n’est pas le site officiel de l’établissement. Il sert à s’organiser : annonces, agenda, documents, idées, sondages, AP, discussions. Il n’y a <strong>aucune publicité</strong>, aucun traceur, et tes données ne sont <strong>jamais vendues</strong>.</p></div>
+<p>Espace Classe est géré par les délégués des classes de 1STI2D et de 1STL du lycée Saint-François d’Assise. Ce n’est pas le site officiel de l’établissement. Il sert à s’organiser : annonces, agenda, idées, sondages, AP, discussions. Il n’y a <strong>aucune publicité</strong>, aucun traceur, et tes données ne sont <strong>jamais vendues</strong>.</p></div>
 
 <div class="panel"><h3>Ce que le site enregistre</h3>
 <ul>
@@ -1382,13 +1591,19 @@ body { background-image: none; font-size: 16px; }
 <li>Pour voir, corriger ou faire supprimer tes données, parle à un délégué.</li>
 <li>Ne publie pas de photo ou d’information sur une autre personne sans son accord.</li>
 <li>Reste respectueux : un message ou un fichier inapproprié peut être supprimé par un délégué.</li>
-<li>Seuls des documents scolaires sont attendus dans l’espace Documents.</li>
 </ul></div>
 </template>
 
 <dialog id="dlgConfidentialite" class="dlg-confid">
     <div class="dlg-confid-tete"><h2>Confidentialité</h2><button type="button" class="btn-secondary" onclick="document.getElementById('dlgConfidentialite').close()">Fermer</button></div>
     <div id="dlgConfidentialiteCorps" class="confid"></div>
+</dialog>
+
+<dialog id="dlgCompte" class="dlg-confid dlg-compte" aria-labelledby="dlgCompteTitre">
+    <div class="dlg-confid-tete"><h2 id="dlgCompteTitre">Compte</h2><button type="button" class="btn-secondary" onclick="document.getElementById('dlgCompte').close()">Annuler</button></div>
+    <div id="dlgCompteCorps"></div>
+    <div id="dlgCompteMessage" role="status" aria-live="polite"></div>
+    <div class="form-actions"><button type="button" id="dlgCompteValider" class="btn-primary" onclick="validerDialogueCompte()">Enregistrer</button></div>
 </dialog>
 
 <div id="app" class="hidden">
@@ -1405,7 +1620,6 @@ body { background-image: none; font-size: 16px; }
                 <div class="nav-group" data-titre="Vie de classe">
                 <button id="navAnnonces" class="nav-button" onclick="ouvrirAnnonces()"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg><span>Annonces</span><span class="pastille hidden" data-rub="annonces">1</span></button>
                 <button id="navAgenda" class="nav-button" onclick="ouvrirAgenda()"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Agenda</span><span class="pastille hidden" data-rub="agenda">1</span></button>
-                <button id="navDocuments" class="nav-button" onclick="ouvrirDocuments()"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span>Documents</span><span class="pastille hidden" data-rub="documents">1</span></button>
                 <button id="navDefi" class="nav-button" onclick="ouvrirDefi()"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><span>Défi des classes</span></button>
                 </div>
                 <div class="nav-group" data-titre="Échanger">
@@ -1425,6 +1639,7 @@ body { background-image: none; font-size: 16px; }
                     <button class="nav-button" onclick="ouvrirComptesRendusAdmin()"><svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Comptes-rendus</span></button>
                     <button class="nav-button" onclick="ouvrirGestionEleves()"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Élèves</span></button>
                     <button class="nav-button" onclick="ouvrirGestionProfesseurs()"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Professeurs</span></button>
+                    <button class="nav-button" id="navAmbiance" onclick="ouvrirAmbiances()"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span>Ambiance</span></button>
                 </div>
                 <div class="nav-group" data-titre="Plus">
                 <button id="navCalculatrice" class="nav-button" onclick="ouvrirCalculatrice()"><svg class="ico" aria-hidden="true"><use href="#i-gamepad"/></svg><span>Jeux calculatrice</span></button>
@@ -1554,42 +1769,6 @@ body { background-image: none; font-size: 16px; }
                     </div>
                 </section>
 
-                <section id="documents" class="section hidden">
-                    <div class="section-header">
-                        <div>
-                            <h2>Documents</h2>
-                            <p>Les cours et documents de la classe, rangés par dossiers.</p>
-                        </div>
-                    </div>
-
-                    <div class="doc-barre">
-                        <nav id="docChemin" class="doc-chemin" aria-label="Chemin du dossier"></nav>
-                        <div class="doc-actions">
-                            <button type="button" id="docBtnDossier" class="btn-secondary hidden" onclick="docBasculerCreation()"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg> Nouveau dossier</button>
-                            <button type="button" id="docBtnFichier" class="btn-primary hidden" onclick="document.getElementById('docInputFichier').click()"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg> Ajouter un fichier</button>
-                            <input type="file" id="docInputFichier" class="hidden" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.odt,.odp,.ods" onchange="docEnvoyerFichiers(this)">
-                        </div>
-                    </div>
-
-                    <form id="docFormDossier" class="panel doc-form hidden" onsubmit="docCreerDossier(event)">
-                        <label for="docNomDossier">Nom du dossier</label>
-                        <input id="docNomDossier" maxlength="80" required placeholder="Ex. Mathématiques — Chapitre 3">
-                        <div id="docChoixClasseBloc">
-                            <label for="docClasseDossier">Pour qui ?</label>
-                            <select id="docClasseDossier"></select>
-                        </div>
-                        <div class="form-actions">
-                            <button type="submit" class="btn-primary">Créer</button>
-                            <button type="button" class="btn-secondary" onclick="docBasculerCreation(false)">Annuler</button>
-                        </div>
-                    </form>
-                    <div id="docMessage" role="status" aria-live="polite"></div>
-
-                    <div class="panel doc-liste-panel">
-                        <div id="docListe" class="doc-liste"><p class="dashboard-empty">Chargement…</p></div>
-                    </div>
-                    <p class="doc-aide muted">Formats acceptés : PDF, images, Word, PowerPoint, Excel, texte — 10 Mo maximum par fichier. Seuls les délégués créent les dossiers ; tout le monde peut y ajouter des fichiers.</p>
-                </section>
 
                 <section id="confidentialite" class="section hidden">
                     <div class="section-header">
@@ -2100,7 +2279,7 @@ body { background-image: none; font-size: 16px; }
                         <div class="section-header">
                             <div>
                                 <h2 id="sondagesTitre"> Sondages</h2>
-                                <p>Consultez les sondages et donnez votre avis. Les délégués peuvent en créer.</p>
+                                <p>Donnez votre avis sur les sondages. Les délégués et les professeurs peuvent en lancer.</p>
                             </div>
                         </div>
                         <div id="sondageCreation" class="form-card">
@@ -2690,6 +2869,17 @@ body { background-image: none; font-size: 16px; }
 
                 </section>
 
+                <section id="ambiances" class="section hidden" aria-labelledby="ambianceTitre">
+                    <div class="section-header">
+                        <div>
+                            <h2 id="ambianceTitre">Ambiance du site</h2>
+                            <p>Tu choisis le décor pour tout le monde : élèves, délégués et professeurs. Le changement est immédiat, et seuls les délégués peuvent le modifier.</p>
+                        </div>
+                    </div>
+                    <div id="ambianceMessage" role="status" aria-live="polite"></div>
+                    <div id="ambianceListe" class="amb-grille" role="radiogroup" aria-label="Ambiances du site"></div>
+                </section>
+
                 <!-- =========================
                      GESTION IDÉES
                 ========================= -->
@@ -2875,6 +3065,11 @@ const SUPABASE_URL =
 
 const SUPABASE_KEY =
     "sb_publishable_NiTiGJaWmcFw9UHB2t0izA_JLVXtUaR";
+
+// Lien « mot de passe oublié » reçu par e-mail : on doit afficher l'écran de nouveau mot de passe
+// (et non ouvrir le site), donc on le repère avant que supabase-js ne vide l'adresse.
+const RECUPERATION_MDP = /[#&?]type=recovery/.test(location.hash + location.search);
+const RECUPERATION_ERREUR = /error_code=otp_expired|error=access_denied/.test(location.hash + location.search);
 
 const supabaseClient =
     supabase.createClient(
@@ -3887,7 +4082,7 @@ function ouvrirIdees() {
 }
 
 function ouvrirSondages() {
-    if (!profilUtilisateur || !estEleveOuDelegue() || estProfesseur()) return;
+    if (!profilUtilisateur || (!estEleveOuDelegue() && !estProfesseur())) return;
 
     cacherToutesLesSections();
     const page = document.getElementById("sondagesDelegues");
@@ -4099,6 +4294,8 @@ function mettreNavigationActive(page) {
     } else if (page === "forumPrive") {
         document.getElementById("navForumGeneral")?.classList.add("active");
         document.getElementById("mobileForumPrive")?.classList.add("active");
+    } else if (page === "ambiance") {
+        document.getElementById("navAmbiance")?.classList.add("active");
     } else if (page === "sondages") {
         document.getElementById("navSondagesAdmin")?.classList.add("active");
     }
@@ -4108,6 +4305,60 @@ function mettreNavigationActive(page) {
 /* =====================================================
    CONNEXION
 ===================================================== */
+
+function afficherBlocConnexion(bloc) {
+    document.getElementById("loginFormBloc")?.classList.toggle("hidden", bloc !== "connexion");
+    document.getElementById("mdpOublieBloc")?.classList.toggle("hidden", bloc !== "oubli");
+    document.getElementById("mdpNouveauBloc")?.classList.toggle("hidden", bloc !== "nouveau");
+    const msg = document.getElementById("loginMessage");
+    if (msg) msg.innerHTML = "";
+    if (bloc === "oubli") {
+        const saisi = document.getElementById("email")?.value.trim();
+        if (saisi && !document.getElementById("emailOubli").value) document.getElementById("emailOubli").value = saisi;
+        document.getElementById("emailOubli")?.focus();
+    }
+}
+
+async function demanderNouveauMdp() {
+    const email = document.getElementById("emailOubli")?.value.trim().toLowerCase() || "";
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        afficherMessage("loginMessage", "Indique une adresse e-mail valide.", "error");
+        return;
+    }
+    const bouton = document.getElementById("btnMdpOubli");
+    bouton.disabled = true;
+    afficherMessage("loginMessage", "Envoi en cours…");
+    try {
+        await supabaseClient.functions.invoke("mdp-oublie", { body: { email } });
+    } catch (_) { /* la réponse est volontairement identique dans tous les cas */ }
+    afficherMessage("loginMessage", "Si cette adresse correspond à un compte, un e-mail vient de partir (pense à regarder les courriers indésirables). Les délégués sont prévenus : si le mail n’arrive pas, ils peuvent te définir un mot de passe provisoire.");
+    setTimeout(() => { bouton.disabled = false; }, 8000);
+}
+
+async function enregistrerNouveauMdp() {
+    const a = document.getElementById("nouveauMdp1")?.value || "";
+    const b = document.getElementById("nouveauMdp2")?.value || "";
+    if (a.length < 8) { afficherMessage("loginMessage", "Le mot de passe doit contenir au moins 8 caractères.", "error"); return; }
+    if (a !== b) { afficherMessage("loginMessage", "Les deux mots de passe ne sont pas identiques.", "error"); return; }
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) { afficherMessage("loginMessage", "Ce lien a expiré ou a déjà servi. Refais une demande avec « Mot de passe oublié ».", "error"); return; }
+    const bouton = document.getElementById("btnMdpNouveau");
+    bouton.disabled = true;
+    const { error } = await supabaseClient.auth.updateUser({ password: a });
+    if (error) {
+        bouton.disabled = false;
+        const deja = /same|different from the old/i.test(error.message || "");
+        afficherMessage("loginMessage", deja ? "Choisis un mot de passe différent de l’ancien." : (error.message || "Impossible d’enregistrer le mot de passe."), "error");
+        return;
+    }
+    await supabaseClient.auth.signOut();
+    try { history.replaceState(null, "", location.pathname); } catch (_) {}
+    document.getElementById("nouveauMdp1").value = "";
+    document.getElementById("nouveauMdp2").value = "";
+    bouton.disabled = false;
+    afficherBlocConnexion("connexion");
+    afficherMessage("loginMessage", "Mot de passe modifié. Tu peux te connecter.");
+}
 
 async function connexion() {
 
@@ -4304,12 +4555,16 @@ async function chargerApplication() {
         document.getElementById("navForumGeneral")?.classList.toggle("hidden", isProf);
         document.getElementById("navDefi")?.classList.toggle("hidden", isProf);
         document.getElementById("navCalculatrice")?.classList.toggle("hidden", isProf);
-        document.getElementById("navSondagesAdmin")?.classList.toggle("hidden", isProf);
+        document.getElementById("navSondagesAdmin")?.classList.remove("hidden");
         document.getElementById("navForumPrive")?.classList.toggle("hidden", !(isEleveOuDelegue && !isProf));
         document.getElementById("mobileForum")?.classList.toggle("hidden", isProf);
         document.getElementById("mobileForumPrive")?.classList.toggle("hidden", !(isEleveOuDelegue && !isProf));
-        document.getElementById("sondageCreation")?.classList.toggle("hidden", !(isDelegue || isAdmin));
-        if (isEleveOuDelegue && !isProf) chargerSondages();
+        document.getElementById("sondageCreation")?.classList.toggle("hidden", !(isDelegue || isAdmin || isProf));
+        const selPortee = document.getElementById("sondagePortee");
+        if (selPortee) selPortee.innerHTML = isProf
+            ? '<option value="1STI2D">1STI2D</option><option value="1STL">1STL</option><option value="toutes">Les deux classes (1STI2D et 1STL)</option>'
+            : '<option value="classe">Ma classe seulement</option><option value="toutes">Les deux classes (1STI2D et 1STL)</option>';
+        if (isEleveOuDelegue || isProf) chargerSondages();
         demarrerEcouteForumsTempsReel();
 
 
@@ -4583,6 +4838,14 @@ async function chargerEleves() {
                             escapeHtml(eleve.id) +
                         "')\">" +
                         " Modifier" +
+                    "</button>" +
+
+                    "<button " +
+                        "class='btn-secondary' " +
+                        "onclick=\"ouvrirMotDePasseCompte('" +
+                            escapeHtml(eleve.id) +
+                        "')\">" +
+                        "Mot de passe" +
                     "</button>" +
 
                     "<button " +
@@ -5033,12 +5296,113 @@ async function chargerProfesseurs() {
                 "<div class='student-class'>Matière : " +
                     escapeHtml(prof.classe || "Non renseignée") +
                 "</div>" +
+            "</div>" +
+            "<div class='item-actions'>" +
+                "<button class='btn-primary' onclick=\"ouvrirModifProf('" + escapeHtml(prof.id) + "')\">Modifier</button>" +
+                "<button class='btn-secondary' onclick=\"ouvrirMotDePasseCompte('" + escapeHtml(prof.id) + "')\">Mot de passe</button>" +
+                "<button class='btn-danger' onclick=\"supprimerProfesseur('" + escapeHtml(prof.id) + "')\">Supprimer</button>" +
             "</div>";
 
         liste.appendChild(card);
     });
 }
 
+
+/* ---------- Comptes : corriger, nouveau mot de passe, supprimer ---------- */
+async function appelCompte(corps) {
+    const { data, error } = await supabaseClient.functions.invoke("manage-compte", { body: corps });
+    if (error) {
+        let message = error.message;
+        try { const j = await error.context.json(); if (j?.error) message = j.error; } catch (_) {}
+        throw new Error(message);
+    }
+    if (data?.error) throw new Error(data.error);
+    return data;
+}
+
+function genererMotDePasse() {
+    const c = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const a = new Uint32Array(10);
+    crypto.getRandomValues(a);
+    return Array.from(a, x => c[x % c.length]).join("");
+}
+
+let dialogueCompte = null;
+
+function ouvrirDialogueCompte(cfg) {
+    dialogueCompte = cfg;
+    document.getElementById("dlgCompteTitre").textContent = cfg.titre;
+    document.getElementById("dlgCompteCorps").innerHTML = cfg.html;
+    document.getElementById("dlgCompteMessage").innerHTML = "";
+    const bouton = document.getElementById("dlgCompteValider");
+    bouton.textContent = cfg.bouton;
+    bouton.disabled = false;
+    document.getElementById("dlgCompte").showModal();
+}
+
+function ouvrirModifProf(id) {
+    const prof = professeursEnMemoire.find(x => x.id === id);
+    if (!prof) return;
+    ouvrirDialogueCompte({
+        type: "prof", id, titre: "Corriger le professeur", bouton: "Enregistrer",
+        html: `<div class="form-grid">
+            <div><label for="cptPrenom">Prénom</label><input id="cptPrenom" type="text" maxlength="60" value="${escapeHtml(prof.prenom || "")}"></div>
+            <div><label for="cptNom">Nom</label><input id="cptNom" type="text" maxlength="60" value="${escapeHtml(prof.nom || "")}"></div>
+            <div><label for="cptMatiere">Matière</label><input id="cptMatiere" type="text" maxlength="80" value="${escapeHtml(prof.classe || "")}"></div>
+            <div><label for="cptEmail">Adresse e-mail</label><input id="cptEmail" type="email" maxlength="160" placeholder="Laisser vide pour ne pas la changer"></div>
+        </div>`
+    });
+}
+
+function ouvrirMotDePasseCompte(id) {
+    const cible = [...elevesEnMemoire, ...professeursEnMemoire].find(x => x.id === id);
+    if (!cible) return;
+    const nom = `${cible.prenom || ""} ${cible.nom || ""}`.trim();
+    ouvrirDialogueCompte({
+        type: "mdp", id, titre: "Nouveau mot de passe", bouton: "Définir ce mot de passe",
+        html: `<p>Définis un mot de passe provisoire pour <strong>${escapeHtml(nom)}</strong>. Transmets-le lui : il pourra le changer ensuite dans son profil.</p>
+            <label for="cptMdp">Mot de passe (8 caractères minimum)</label>
+            <div class="mdp-ligne"><input id="cptMdp" type="text" autocomplete="off" minlength="8" maxlength="72"><button type="button" class="btn-secondary" onclick="document.getElementById('cptMdp').value = genererMotDePasse()">Générer</button></div>`
+    });
+}
+
+async function validerDialogueCompte() {
+    const cfg = dialogueCompte;
+    if (!cfg) return;
+    const val = id => (document.getElementById(id)?.value || "").trim();
+    let corps;
+    if (cfg.type === "prof") {
+        corps = { action: "update_prof", id: cfg.id, prenom: val("cptPrenom"), nom: val("cptNom"), matiere: val("cptMatiere"), email: val("cptEmail") };
+        if (!corps.prenom || !corps.nom) { afficherMessage("dlgCompteMessage", "Le prénom et le nom sont obligatoires.", "error"); return; }
+    } else {
+        corps = { action: "set_password", id: cfg.id, password: document.getElementById("cptMdp")?.value || "" };
+        if (corps.password.length < 8) { afficherMessage("dlgCompteMessage", "Le mot de passe doit contenir au moins 8 caractères.", "error"); return; }
+    }
+    const bouton = document.getElementById("dlgCompteValider");
+    bouton.disabled = true;
+    try {
+        const r = await appelCompte(corps);
+        afficherMessage("dlgCompteMessage", r.message || "C’est fait.");
+        if (cfg.type === "prof") await chargerProfesseurs();
+        setTimeout(() => document.getElementById("dlgCompte").close(), cfg.type === "mdp" ? 1400 : 600);
+    } catch (e) {
+        afficherMessage("dlgCompteMessage", e.message || "Action impossible.", "error");
+        bouton.disabled = false;
+    }
+}
+
+async function supprimerProfesseur(id) {
+    const prof = professeursEnMemoire.find(x => x.id === id);
+    if (!prof) return;
+    const nom = `${prof.prenom || ""} ${prof.nom || ""}`.trim();
+    if (!confirm(`Supprimer le compte de ${nom} ?\n\nSes annonces, ses AP et ses sondages seront supprimés. Ses évènements d’agenda sont conservés.`)) return;
+    try {
+        await appelCompte({ action: "delete_prof", id });
+        await chargerProfesseurs();
+    } catch (e) {
+        alert("Suppression impossible : " + (e.message || "erreur"));
+    }
+}
 
 async function creerProfesseur() {
 
@@ -5103,7 +5467,8 @@ async function creerProfesseur() {
 
 async function chargerSondages() {
     const liste = document.getElementById("listeSondages");
-    if (!liste || !utilisateur || !estEleveOuDelegue() || estProfesseur()) return;
+    if (!liste || !utilisateur || (!estEleveOuDelegue() && !estProfesseur())) return;
+    const prof = estProfesseur();
     liste.innerHTML = "<p>Chargement des sondages…</p>";
     try {
         const { data: sondages, error } = await supabaseClient
@@ -5112,7 +5477,7 @@ async function chargerSondages() {
             .order("created_at", { ascending: false });
         if (error) throw error;
         // Anonymat : on ne lit que MES votes, et les totaux viennent de la fonction SQL sondage_resultats().
-        const { data: mesVotesLignes, error: votesError } = await supabaseClient
+        const { data: mesVotesLignes, error: votesError } = prof ? { data: [], error: null } : await supabaseClient
             .from("sondage_votes")
             .select("sondage_id, option_index")
             .eq("eleve_id", utilisateur.id);
@@ -5120,15 +5485,15 @@ async function chargerSondages() {
         const { data: totauxLignes, error: totauxError } = await supabaseClient.rpc("sondage_resultats");
         if (totauxError) throw totauxError;
         const classeCourante = String(profilUtilisateur?.classe || "").trim();
-        const sondagesClasse = (sondages || []).filter(s => !s.classe || String(s.classe).trim() === "Toutes" || String(s.classe).trim() === classeCourante);
-        if (!sondagesClasse.length) { liste.innerHTML = "<p class='muted'>Aucun sondage ouvert pour le moment.</p>"; return; }
+        const sondagesClasse = prof ? (sondages || []) : (sondages || []).filter(s => !s.classe || String(s.classe).trim() === "Toutes" || String(s.classe).trim() === classeCourante);
+        if (!sondagesClasse.length) { liste.innerHTML = prof ? "<p class='muted'>Tu n’as pas encore lancé de sondage.</p>" : "<p class='muted'>Aucun sondage ouvert pour le moment.</p>"; return; }
         liste.innerHTML = sondagesClasse.map(s => {
             const options = Array.isArray(s.options) ? s.options : [];
             const totauxSondage = (totauxLignes || []).filter(t => String(t.sondage_id) === String(s.id));
             const mesVotes = (mesVotesLignes || []).some(v => String(v.sondage_id) === String(s.id));
             const compteurs = options.map((_, index) => totauxSondage.filter(t => Number(t.option_index) === index).reduce((somme, t) => somme + Number(t.nb), 0));
             const totalVotes = compteurs.reduce((a, b) => a + b, 0);
-            return `<article class="idea-card"><h3>${escapeHtml(s.question || "Sondage")}</h3><div class="poll-options">${options.map((o,i) => `<button type="button" class="btn-secondary" ${mesVotes || s.ferme ? "disabled" : ""} onclick="voterSondage('${escapeHtml(s.id)}',${i})"><span>${escapeHtml(o)}</span><span>${compteurs[i]} vote(s)</span></button>`).join("")}</div><div class="idea-meta">${s.classe === "Toutes" ? "Pour les deux classes · " : ""}${s.ferme ? "Sondage clôturé" : "Sondage ouvert"}${mesVotes ? " · Vous avez déjà voté" : ""} · ${totalVotes} vote(s)</div>${peutGererAdministration() ? `<div class="idea-actions"><button type="button" class="btn-secondary" onclick="cloturerSondage('${escapeHtml(s.id)}')">${s.ferme ? " Rouvrir" : " Clôturer"}</button><button type="button" class="btn-danger" onclick="supprimerSondage('${escapeHtml(s.id)}')"> Supprimer</button></div>` : ""}</article>`;
+            return `<article class="idea-card"><h3>${escapeHtml(s.question || "Sondage")}</h3><div class="poll-options">${options.map((o,i) => `<button type="button" class="btn-secondary" ${mesVotes || s.ferme || prof ? "disabled" : ""} onclick="voterSondage('${escapeHtml(s.id)}',${i})"><span>${escapeHtml(o)}</span><span>${compteurs[i]} vote(s)</span></button>`).join("")}</div><div class="idea-meta">${s.classe === "Toutes" ? "Pour les deux classes · " : prof ? `Pour la ${escapeHtml(s.classe)} · ` : ""}${s.ferme ? "Sondage clôturé" : "Sondage ouvert"}${mesVotes ? " · Vous avez déjà voté" : ""} · ${totalVotes} vote(s)</div>${(peutGererAdministration() || prof) ? `<div class="idea-actions"><button type="button" class="btn-secondary" onclick="cloturerSondage('${escapeHtml(s.id)}')">${s.ferme ? " Rouvrir" : " Clôturer"}</button><button type="button" class="btn-danger" onclick="supprimerSondage('${escapeHtml(s.id)}')"> Supprimer</button></div>` : ""}</article>`;
         }).join("");
     } catch (error) {
         console.error("Chargement sondages :", error);
@@ -5137,11 +5502,11 @@ async function chargerSondages() {
 }
 
 async function creerSondage() {
-    if (!peutGererAdministration()) { alert("Réservé aux délégués."); return; }
+    if (!peutGererAdministration() && !estProfesseur()) { alert("Réservé aux délégués et aux professeurs."); return; }
     const question = document.getElementById("sondageQuestion")?.value.trim() || "";
     const options = (document.getElementById("sondageOptions")?.value || "").split("\n").map(v => v.trim()).filter(Boolean);
-    const portee = document.getElementById("sondagePortee")?.value === "toutes";
-    const classe = portee ? "Toutes" : String(profilUtilisateur?.classe || "").trim();
+    const choixPortee = document.getElementById("sondagePortee")?.value || "";
+    const classe = choixPortee === "toutes" ? "Toutes" : estProfesseur() ? choixPortee : String(profilUtilisateur?.classe || "").trim();
     if (!classe) { afficherMessage("sondageMessage", "La classe n’est pas renseignée sur ton profil.", "error"); return; }
     if (!question || options.length < 2 || options.length > 6 || new Set(options.map(v => v.toLocaleLowerCase("fr-FR"))).size !== options.length) {
         afficherMessage("sondageMessage", "Indique une question et 2 à 6 réponses différentes, une par ligne.", "error"); return;
@@ -6903,14 +7268,22 @@ async function chargerMessagesForum(discussionId, silencieux = false) {
     zone.innerHTML = data.map(m => {
         const profil = profils.find(p => p.id === m.auteur_id);
         const mine = m.auteur_id === utilisateur.id;
+        const id = escapeHtml(m.id);
+        const nbSignale = signalements[m.id] || 0;
+        const items = [];
+        if (mine || estDelegue()) items.push(`<button type="button" role="menuitem" class="danger" onclick="supprimerMessageForum('${id}')">Supprimer le message</button>`);
+        if (!mine && !estDelegue()) items.push(`<button type="button" role="menuitem" onclick="signalerMessageForum('${id}')">Signaler</button>`);
+        if (estDelegue() && nbSignale) items.push(`<button type="button" role="menuitem" onclick="ignorerSignalementForum('${id}')">Ignorer le signalement</button>`);
+        const menu = items.length
+            ? `<button type="button" class="forum-more" aria-label="Plus d’actions" aria-haspopup="menu" aria-expanded="false" onclick="basculerMenuMessage(event,'${id}')">⋯</button><div class="forum-menu hidden" id="fm_${id}" role="menu">${items.join("")}</div>`
+            : "";
+        const drapeau = estDelegue() && nbSignale ? ` <span class="forum-flag" title="Signalé ${nbSignale} fois">⚑</span>` : "";
         return `
             <div class="forum-message ${mine ? "mine" : ""}">
-                <div class="forum-message-author">${escapeHtml(nomProfilForum(profil))}${estProfesseur(profil?.role) ? " · Professeur" : ["delegue", "admin", "administrateur"].includes(normaliserRole(profil?.role)) ? " · Délégué" : ""}</div>
+                ${menu}
+                <div class="forum-message-author">${escapeHtml(nomProfilForum(profil))}${estProfesseur(profil?.role) ? " · Professeur" : ["delegue", "admin", "administrateur"].includes(normaliserRole(profil?.role)) ? " · Délégué" : ""}${drapeau}</div>
                 <div class="forum-message-content">${escapeHtml(m.contenu)}</div>
                 <div class="forum-message-date">${formatDateHeureForum(m.created_at)}</div>
-                ${mine ? `<div class="idea-actions"><button type="button" class="btn-danger" onclick="supprimerMessageForum('${escapeHtml(m.id)}')"> Supprimer</button></div>`
-                    : estDelegue() ? `${signalements[m.id] ? `<div class="forum-signale">⚑ Signalé ${signalements[m.id]} fois</div>` : ""}<div class="idea-actions"><button type="button" class="btn-danger" onclick="supprimerMessageForum('${escapeHtml(m.id)}')">Supprimer (modération)</button>${signalements[m.id] ? `<button type="button" class="btn-secondary" onclick="ignorerSignalementForum('${escapeHtml(m.id)}')">Ignorer le signalement</button>` : ""}</div>`
-                    : `<div class="idea-actions"><button type="button" class="btn-secondary" onclick="signalerMessageForum('${escapeHtml(m.id)}')">Signaler</button></div>`}
             </div>`;
     }).join("");
 
@@ -6988,6 +7361,25 @@ async function envoyerReponseForum() {
     await chargerForumGeneral();
 }
 
+
+function fermerMenusMessage() {
+    document.querySelectorAll(".forum-menu:not(.hidden)").forEach(m => m.classList.add("hidden"));
+    document.querySelectorAll(".forum-more[aria-expanded='true']").forEach(b => b.setAttribute("aria-expanded", "false"));
+}
+
+function basculerMenuMessage(ev, id) {
+    ev.stopPropagation();
+    const menu = document.getElementById("fm_" + id);
+    if (!menu) return;
+    const etaitOuvert = !menu.classList.contains("hidden");
+    fermerMenusMessage();
+    if (!etaitOuvert) {
+        menu.classList.remove("hidden");
+        ev.currentTarget.setAttribute("aria-expanded", "true");
+    }
+}
+document.addEventListener("click", fermerMenusMessage);
+document.addEventListener("keydown", e => { if (e.key === "Escape") fermerMenusMessage(); });
 
 async function supprimerDiscussionForum(id) {
     if (!confirm("Supprimer cette discussion et toutes ses réponses ?")) return;
@@ -7479,15 +7871,135 @@ appliquerTheme();
 
 initialiserNotifications();
 
-verifierSession().then(() => {
-    console.log("Espace Classe : session vérifiée");
-});
+
+/* =====================================================
+   AMBIANCES (choisies par les délégués, appliquées à tous)
+===================================================== */
+const AMBIANCES = [{"id": "classique", "nom": "Classique", "emoji": "🏫", "desc": "Suit le mode clair ou sombre de l’appareil", "decor": "", "sw": ["#fbf8f0", "#ffffff", "#2a4bb3", "#ffe36e", "#1f2a4d"]}, {"id": "noel", "nom": "Noël", "emoji": "🎄", "desc": "Rouge, vert sapin et neige qui tombe", "decor": "neige", "sw": ["#fbf3ea", "#fffdf9", "#a3201f", "#f6d365", "#17402b"]}, {"id": "hiver", "nom": "Hiver givré", "emoji": "⛄", "desc": "Bleus glacés et flocons légers", "decor": "neige", "sw": ["#eef5fb", "#ffffff", "#1d5fa8", "#bfe0ff", "#16365c"]}, {"id": "printemps", "nom": "Printemps", "emoji": "🌸", "desc": "Vert tendre, rose pâle et pétales", "decor": "petales", "sw": ["#f6fbf1", "#ffffff", "#276f33", "#ffd1e3", "#2e5d34"]}, {"id": "ete", "nom": "Été", "emoji": "☀️", "desc": "Soleil, turquoise et bonne humeur", "decor": "bulles", "sw": ["#fffaf0", "#ffffff", "#b84a00", "#ffe066", "#0a566a"]}, {"id": "automne", "nom": "Automne", "emoji": "🍂", "desc": "Orange brûlé, feuilles mortes", "decor": "feuilles", "sw": ["#fbf3e8", "#fffcf7", "#a8480f", "#f2c46b", "#5b2f12"]}, {"id": "halloween", "nom": "Halloween", "emoji": "🎃", "desc": "Nuit noire, orange et chauves-souris", "decor": "halloween", "sw": ["#15101c", "#221a2e", "#ff8a1f", "#5b2a8f", "#0d0a12"]}, {"id": "festif", "nom": "Festif", "emoji": "🎉", "desc": "Mood fête : violet, magenta et confettis", "decor": "confettis", "sw": ["#1a0f2e", "#2a1a4d", "#ff5ad9", "#ffd23f", "#10081f"]}, {"id": "melancolie", "nom": "Pluie grise", "emoji": "🌧️", "desc": "Mood triste : gris bleuté et pluie fine", "decor": "pluie", "sw": ["#1a1f27", "#252d39", "#8fadd6", "#3a4a60", "#12161c"]}, {"id": "nuit", "nom": "Nuit étoilée", "emoji": "🌙", "desc": "Bleu nuit profond et étoiles qui scintillent", "decor": "etoiles", "sw": ["#0b1020", "#141c36", "#9db8ff", "#2c3a78", "#060913"]}, {"id": "ocean", "nom": "Océan", "emoji": "🌊", "desc": "Turquoise, écume et bulles", "decor": "bulles", "sw": ["#eef9fb", "#ffffff", "#0b6e8a", "#9be7f0", "#0a4a5e"]}, {"id": "foret", "nom": "Forêt", "emoji": "🌲", "desc": "Vert profond, mousse et feuilles", "decor": "feuilles", "sw": ["#0f1a14", "#182b20", "#6fcf97", "#2d5a3d", "#09110d"]}, {"id": "coucher", "nom": "Coucher de soleil", "emoji": "🌇", "desc": "Prune, orange et rose du soir", "decor": "", "sw": ["#2a1425", "#3d2036", "#ff9a5c", "#ff5e8a", "#1d0d1a"]}, {"id": "sakura", "nom": "Sakura", "emoji": "🌺", "desc": "Rose pâle et pétales de cerisier", "decor": "petales", "sw": ["#fff5f8", "#ffffff", "#b02e6b", "#ffc2d8", "#6b1f45"]}, {"id": "arcade", "nom": "Arcade rétro", "emoji": "🕹️", "desc": "Noir profond et vert néon", "decor": "", "sw": ["#0a0a12", "#14141f", "#39ff88", "#ff2bd6", "#050509"]}, {"id": "chocolat", "nom": "Chocolat chaud", "emoji": "☕", "desc": "Bruns doux et crème", "decor": "", "sw": ["#f5ede4", "#fffaf4", "#6f4a2b", "#e8c79a", "#3a2414"]}, {"id": "valentin", "nom": "Saint-Valentin", "emoji": "💗", "desc": "Rose, rouge et cœurs qui montent", "decor": "coeurs", "sw": ["#fff1f3", "#ffffff", "#c0264a", "#ffb3c4", "#7a1230"]}, {"id": "encre", "nom": "Encre", "emoji": "🖋️", "desc": "Noir et blanc, sobre et net", "decor": "", "sw": ["#fafafa", "#ffffff", "#111111", "#e2e2e2", "#111111"]}, {"id": "pop", "nom": "Pop", "emoji": "🎈", "desc": "Violet vif, jaune citron, très joyeux", "decor": "confettis", "sw": ["#fffbe8", "#ffffff", "#6d28d9", "#ffd60a", "#3b1a7a"]}];
+const DECORS = {
+    neige: { signes: ["❄", "❅", "❆"], mode: "tomber", nb: 24 },
+    petales: { signes: ["🌸", "💮", "🌸"], mode: "tomber", nb: 18 },
+    feuilles: { signes: ["🍂", "🍁", "🍃"], mode: "tomber", nb: 16 },
+    halloween: { signes: ["🎃", "🦇", "👻"], mode: "tomber", nb: 14 },
+    confettis: { signes: ["🎉", "🎊", "✨", "⭐"], mode: "tomber", nb: 22 },
+    pluie: { signes: ["💧"], mode: "pluie", nb: 34 },
+    etoiles: { signes: ["✨", "⭐", "·"], mode: "scintiller", nb: 28 },
+    bulles: { signes: ["○", "◦", "○"], mode: "monter", nb: 18 },
+    coeurs: { signes: ["💗", "💖", "💕"], mode: "monter", nb: 16 }
+};
+const CLE_AMBIANCE = "espaceClasseAmbiance";
+let ambianceActive = "classique";
+
+function dessinerDecor(nom) {
+    let zone = document.getElementById("ambianceDecor");
+    const d = DECORS[nom];
+    const calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!d || calme) { zone?.remove(); return; }
+    if (!zone) {
+        zone = document.createElement("div");
+        zone.id = "ambianceDecor";
+        zone.setAttribute("aria-hidden", "true");
+        document.body.appendChild(zone);
+    }
+    zone.className = "decor-" + d.mode;
+    zone.innerHTML = "";
+    const nb = Math.round(d.nb * (window.innerWidth < 700 ? 0.55 : 1));
+    for (let i = 0; i < nb; i++) {
+        const el = document.createElement("span");
+        el.textContent = d.signes[i % d.signes.length];
+        el.style.left = (Math.random() * 100) + "%";
+        el.style.fontSize = (12 + Math.random() * 16) + "px";
+        el.style.animationDuration = (d.mode === "pluie" ? 0.9 + Math.random() * 0.8 : d.mode === "scintiller" ? 2.5 + Math.random() * 3 : 9 + Math.random() * 10) + "s";
+        el.style.animationDelay = (-Math.random() * 18) + "s";
+        el.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
+        if (d.mode === "scintiller") el.style.top = (Math.random() * 100) + "%";
+        zone.appendChild(el);
+    }
+}
+
+function appliquerAmbiance(id) {
+    const a = AMBIANCES.find(x => x.id === id) || AMBIANCES[0];
+    ambianceActive = a.id;
+    const html = document.documentElement;
+    if (a.id === "classique") html.removeAttribute("data-ambiance"); else html.setAttribute("data-ambiance", a.id);
+    try { localStorage.setItem(CLE_AMBIANCE, a.id); } catch (_) {}
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", a.id === "classique" ? "#2457d6" : a.sw[4]);
+    dessinerDecor(a.decor);
+    dessinerListeAmbiances();
+}
+
+async function chargerAmbiance() {
+    try {
+        const { data } = await supabaseClient.from("app_reglages").select("valeur").eq("cle", "ambiance").maybeSingle();
+        if (data?.valeur && data.valeur !== ambianceActive) appliquerAmbiance(data.valeur);
+    } catch (_) { /* hors ligne : on garde l'ambiance mémorisée */ }
+}
+
+function dessinerListeAmbiances() {
+    const zone = document.getElementById("ambianceListe");
+    if (!zone) return;
+    zone.innerHTML = AMBIANCES.map(a => {
+        const actif = a.id === ambianceActive;
+        return `<button type="button" role="radio" aria-checked="${actif}" class="amb-carte${actif ? " actif" : ""}" onclick="choisirAmbiance('${a.id}')">
+            <span class="amb-apercu" style="background:${a.sw[0]}">
+                <span class="amb-bandeau" style="background:${a.sw[4]}"></span>
+                <span class="amb-mini" style="background:${a.sw[1]}"><b style="background:${a.sw[2]}"></b><u style="background:${a.sw[3]}"></u></span>
+                <em aria-hidden="true">${a.emoji}</em>
+            </span>
+            <strong>${escapeHtml(a.nom)}</strong>
+            <small>${escapeHtml(a.desc)}</small>
+            ${actif ? '<span class="amb-badge">Active</span>' : ""}
+        </button>`;
+    }).join("");
+}
+
+function ouvrirAmbiances() {
+    if (!profilUtilisateur || !peutGererAdministration()) return;
+    cacherToutesLesSections();
+    document.getElementById("ambiances").classList.remove("hidden");
+    changerTitre("Ambiance du site");
+    mettreNavigationActive("ambiance");
+    document.getElementById("ambianceMessage").innerHTML = "";
+    dessinerListeAmbiances();
+}
+
+async function choisirAmbiance(id) {
+    if (!peutGererAdministration()) return;
+    const a = AMBIANCES.find(x => x.id === id);
+    if (!a) return;
+    const { error } = await supabaseClient.from("app_reglages").upsert({ cle: "ambiance", valeur: id }, { onConflict: "cle" });
+    if (error) { afficherMessage("ambianceMessage", "Impossible de changer l’ambiance : " + error.message, "error"); return; }
+    appliquerAmbiance(id);
+    afficherMessage("ambianceMessage", `Ambiance « ${a.nom} » appliquée pour tout le monde.`);
+}
+
+(function demarrerAmbiances() {
+    let memo = "classique";
+    try { memo = localStorage.getItem(CLE_AMBIANCE) || "classique"; } catch (_) {}
+    appliquerAmbiance(memo);
+    chargerAmbiance();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) chargerAmbiance(); });
+    setInterval(() => { if (!document.hidden) chargerAmbiance(); }, 180000);
+})();
+
+if (RECUPERATION_MDP) {
+    // Arrivée par le lien de l'e-mail : on affiche seulement l'écran de nouveau mot de passe.
+    afficherBlocConnexion("nouveau");
+} else {
+    if (RECUPERATION_ERREUR) {
+        afficherMessage("loginMessage", "Ce lien a expiré ou a déjà servi. Refais une demande avec « Mot de passe oublié ».", "error");
+        try { history.replaceState(null, "", location.pathname); } catch (_) {}
+    }
+    verifierSession().then(() => {
+        console.log("Espace Classe : session vérifiée");
+    });
+}
 
 
 /* =====================================================
    PASTILLES « NOUVEAU » + AGENDA
 ===================================================== */
-const RUBRIQUES_PASTILLES = ["annonces","agenda","ap","sondages","idees","forum","prive","comptes_rendus","documents"];
+const RUBRIQUES_PASTILLES = ["annonces","agenda","ap","sondages","idees","forum","prive","comptes_rendus"];
 let nouveautesRubriques = {};
 let minuteurPastilles = null;
 
@@ -7902,189 +8414,6 @@ function ouvrirConfidentialiteLogin() {
     $el("dlgConfidentialite").showModal();
 }
 
-/* ---------- Documents (gestionnaire de fichiers) ---------- */
-const DOC_TYPES = {
-    pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif", txt: "text/plain",
-    doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-    xls: "application/vnd.ms-excel", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    odt: "application/vnd.oasis.opendocument.text", odp: "application/vnd.oasis.opendocument.presentation", ods: "application/vnd.oasis.opendocument.spreadsheet"
-};
-let docPile = [];
-let docCache = { dossiers: [], fichiers: [] };
-const docCourant = () => (docPile.length ? docPile[docPile.length - 1] : null);
-const libelleClasse = (c) => (c === "Toutes" ? "Les deux classes" : c);
-function docTaille(o) { return o < 1024 ? o + " o" : o < 1048576 ? Math.round(o / 1024) + " Ko" : (o / 1048576).toFixed(1).replace(".", ",") + " Mo"; }
-
-function ouvrirDocuments() {
-    if (!profilUtilisateur) return;
-    cacherToutesLesSections();
-    $el("documents").classList.remove("hidden");
-    changerTitre("Documents");
-    document.querySelectorAll(".nav-button, .mobile-nav button").forEach(b => b.classList.remove("active"));
-    $el("navDocuments")?.classList.add("active");
-    docPile = [];
-    $el("docMessage").innerHTML = "";
-    docBasculerCreation(false);
-    const sel = $el("docClasseDossier");
-    if (sel) {
-        const choix = [profilUtilisateur.classe, "Toutes"].filter(Boolean);
-        sel.innerHTML = choix.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(libelleClasse(c))}</option>`).join("");
-    }
-    chargerDocuments();
-    marquerRubriqueVue("documents");
-}
-
-function docDessinerChemin() {
-    const nav = $el("docChemin");
-    let h = docPile.length ? `<button type="button" onclick="docAller(-1)">Documents</button>` : `<span class="courant">Documents</span>`;
-    docPile.forEach((d, i) => {
-        h += `<span class="sep">›</span>` + (i === docPile.length - 1 ? `<span class="courant">${escapeHtml(d.nom)}</span>` : `<button type="button" onclick="docAller(${i})">${escapeHtml(d.nom)}</button>`);
-    });
-    nav.innerHTML = h;
-}
-function docAller(i) { docPile = i < 0 ? [] : docPile.slice(0, i + 1); docBasculerCreation(false); chargerDocuments(); }
-function docOuvrirDossier(id) {
-    const d = docCache.dossiers.find(x => x.id === id);
-    if (!d) return;
-    docPile.push({ id: d.id, nom: d.nom, classe: d.classe });
-    docBasculerCreation(false);
-    chargerDocuments();
-}
-function docBasculerCreation(forcer) {
-    const f = $el("docFormDossier");
-    const afficher = typeof forcer === "boolean" ? forcer : f.classList.contains("hidden");
-    f.classList.toggle("hidden", !afficher);
-    if (afficher) $el("docNomDossier").focus(); else f.reset();
-}
-
-async function chargerDocuments() {
-    const cur = docCourant();
-    docDessinerChemin();
-    $el("docBtnDossier").classList.toggle("hidden", !estDelegue());
-    $el("docBtnFichier").classList.toggle("hidden", !cur);
-    $el("docChoixClasseBloc").classList.toggle("hidden", !!cur);
-    const liste = $el("docListe");
-    let qd = supabaseClient.from("doc_dossiers").select("id,nom,classe,created_at").order("nom");
-    qd = cur ? qd.eq("parent_id", cur.id) : qd.is("parent_id", null);
-    const qf = cur
-        ? supabaseClient.from("doc_fichiers").select("id,nom,chemin,taille,ajoute_par,created_at").eq("dossier_id", cur.id).order("created_at", { ascending: false })
-        : Promise.resolve({ data: [] });
-    const [rd, rf] = await Promise.all([qd, qf]);
-    if (rd.error || rf.error) { liste.innerHTML = '<p class="dashboard-empty">Impossible de charger les documents.</p>'; return; }
-    docCache = { dossiers: rd.data || [], fichiers: rf.data || [] };
-    let profils = [];
-    try { profils = await chargerProfilsForum(docCache.fichiers.map(f => f.ajoute_par)); } catch (e) { /* noms facultatifs */ }
-    const deleg = estDelegue();
-    let h = "";
-    docCache.dossiers.forEach(d => {
-        h += `<div class="doc-ligne"><span class="doc-icone"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>
-            <button type="button" class="doc-nom" onclick="docOuvrirDossier('${d.id}')">${escapeHtml(d.nom)}${!cur ? `<span class="doc-meta">${escapeHtml(libelleClasse(d.classe))}</span>` : ""}</button>
-            ${deleg ? `<span class="doc-btns"><button type="button" class="btn-secondary" onclick="docRenommer('${d.id}')">Renommer</button><button type="button" class="btn-danger" onclick="docSupprimerDossier('${d.id}')">Supprimer</button></span>` : ""}</div>`;
-    });
-    docCache.fichiers.forEach(f => {
-        const p = profils.find(x => x.id === f.ajoute_par);
-        const qui = f.ajoute_par === utilisateur.id ? "toi" : (p ? nomProfilForum(p) : "un camarade");
-        const ext = (f.nom.split(".").pop() || "").slice(0, 4).toUpperCase();
-        const peut = f.ajoute_par === utilisateur.id || deleg;
-        h += `<div class="doc-ligne"><span class="doc-icone fichier">${escapeHtml(ext)}</span>
-            <button type="button" class="doc-nom" onclick="docOuvrirFichier('${f.id}')">${escapeHtml(f.nom)}<span class="doc-meta">${docTaille(f.taille)} · ajouté par ${escapeHtml(qui)} · ${new Date(f.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}</span></button>
-            <span class="doc-btns"><button type="button" class="btn-secondary" onclick="docOuvrirFichier('${f.id}')">Ouvrir</button>${peut ? `<button type="button" class="btn-danger" onclick="docSupprimerFichier('${f.id}')">Supprimer</button>` : ""}</span></div>`;
-    });
-    if (!h) h = `<p class="dashboard-empty">${cur ? "Ce dossier est vide. Ajoute le premier fichier !" : (deleg ? "Aucun dossier pour l’instant. Crée le premier avec « Nouveau dossier »." : "Aucun dossier pour l’instant : les délégués les créent.")}</p>`;
-    liste.innerHTML = h;
-}
-
-async function docCreerDossier(ev) {
-    ev.preventDefault();
-    if (!estDelegue()) return;
-    const nom = $el("docNomDossier").value.trim();
-    if (!nom) return;
-    const cur = docCourant();
-    const ligne = { parent_id: cur ? cur.id : null, classe: cur ? cur.classe : $el("docClasseDossier").value, nom, created_by: utilisateur.id };
-    const { error } = await supabaseClient.from("doc_dossiers").insert(ligne);
-    if (error) { afficherMessage("docMessage", "Impossible de créer le dossier.", "error"); return; }
-    docBasculerCreation(false);
-    afficherToast?.("Dossier créé");
-    chargerDocuments();
-}
-async function docRenommer(id) {
-    if (!estDelegue()) return;
-    const d = docCache.dossiers.find(x => x.id === id);
-    const nom = prompt("Nouveau nom du dossier :", d?.nom || "");
-    if (nom === null || !nom.trim()) return;
-    const { error } = await supabaseClient.from("doc_dossiers").update({ nom: nom.trim().slice(0, 80) }).eq("id", id);
-    if (error) { alert("Renommage impossible."); return; }
-    chargerDocuments();
-}
-async function docOuvrirFichier(id) {
-    const f = docCache.fichiers.find(x => x.id === id);
-    if (!f) return;
-    const { data, error } = await supabaseClient.storage.from("documents").createSignedUrl(f.chemin, 300);
-    if (error || !data?.signedUrl) { alert("Impossible d’ouvrir ce fichier."); return; }
-    const a = document.createElement("a");
-    a.href = data.signedUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
-    document.body.appendChild(a); a.click(); a.remove();
-}
-async function docSupprimerFichier(id) {
-    const f = docCache.fichiers.find(x => x.id === id);
-    if (!f || !confirm("Supprimer « " + f.nom + " » ?")) return;
-    const { error } = await supabaseClient.from("doc_fichiers").delete().eq("id", id);
-    if (error) { alert("Suppression impossible."); return; }
-    await supabaseClient.storage.from("documents").remove([f.chemin]);
-    chargerDocuments();
-}
-async function docSupprimerDossier(id) {
-    if (!estDelegue()) return;
-    const d = docCache.dossiers.find(x => x.id === id);
-    if (!d || !confirm("Supprimer le dossier « " + d.nom + " » et tout ce qu’il contient ?")) return;
-    // 1) retrouver tous les fichiers du dossier et de ses sous-dossiers, 2) les effacer du stockage, 3) supprimer le dossier
-    let ids = [id], aVoir = [id];
-    while (aVoir.length) {
-        const { data: sub } = await supabaseClient.from("doc_dossiers").select("id").in("parent_id", aVoir);
-        aVoir = (sub || []).map(x => x.id);
-        ids = ids.concat(aVoir);
-    }
-    const { data: fs } = await supabaseClient.from("doc_fichiers").select("chemin").in("dossier_id", ids);
-    const chemins = (fs || []).map(x => x.chemin);
-    for (let i = 0; i < chemins.length; i += 50) await supabaseClient.storage.from("documents").remove(chemins.slice(i, i + 50));
-    const { error } = await supabaseClient.from("doc_dossiers").delete().eq("id", id);
-    if (error) { alert("Suppression impossible."); return; }
-    chargerDocuments();
-}
-
-async function docEnvoyerFichiers(input) {
-    const cur = docCourant();
-    const fichiers = Array.from(input.files || []);
-    input.value = "";
-    if (!cur || !fichiers.length) return;
-    let ok = 0;
-    const erreurs = [];
-    afficherMessage("docMessage", "Envoi en cours…");
-    for (const f of fichiers) {
-        const ext = (f.name.split(".").pop() || "").toLowerCase();
-        const mime = DOC_TYPES[ext];
-        if (!mime) { erreurs.push(f.name + " : format non accepté"); continue; }
-        if (f.size > 10 * 1024 * 1024) { erreurs.push(f.name + " : plus de 10 Mo"); continue; }
-        const sur = f.name.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9._-]+/g, "_").slice(-80);
-        const chemin = cur.id + "/" + crypto.randomUUID() + "-" + sur;
-        const up = await supabaseClient.storage.from("documents").upload(chemin, f, { contentType: mime, upsert: false });
-        if (up.error) { erreurs.push(f.name + " : envoi impossible"); continue; }
-        const ins = await supabaseClient.from("doc_fichiers").insert({ dossier_id: cur.id, nom: f.name.slice(0, 160), chemin, taille: f.size, type_mime: mime, ajoute_par: utilisateur.id });
-        if (ins.error) {
-            await supabaseClient.storage.from("documents").remove([chemin]);
-            erreurs.push(f.name + " : " + (String(ins.error.message).includes("Trop") ? "trop de fichiers en peu de temps" : "refusé"));
-            continue;
-        }
-        ok++;
-    }
-    if (erreurs.length) afficherMessage("docMessage", (ok ? ok + " fichier(s) ajouté(s). " : "") + erreurs.join(" · "), "error");
-    else { afficherMessage("docMessage", ""); afficherToast?.(ok + " fichier" + (ok > 1 ? "s" : "") + " ajouté" + (ok > 1 ? "s" : "")); }
-    chargerDocuments();
-}
-</script>
-
-<script>
 /* =====================================================
    CONSEIL DE CLASSE : moteur PDF autonome (sans bibliothèque externe)
    Polices standard Helvetica (accents français inclus), mise en page en flux.
@@ -8277,8 +8606,9 @@ class PdfDoc {
     }
 
     /* ---------- blocs ---------- */
-    titreSection(numero, titre, couleur = this.couleurs.primaire) {
-        this.assurer(96);
+    titreSection(numero, titre, couleur = this.couleurs.primaire, { page = false } = {}) {
+        if (page && this.y > this.marge.haut + 24) this.nouvellePage();
+        else this.assurer(230);
         this.y += 8;
         const h = 28;
         this.rect(this.marge.gauche, this.y, this.largeurUtile, h, { fond: couleur, rayon: 6 });
@@ -8288,8 +8618,8 @@ class PdfDoc {
         this.texte(this.marge.gauche + (numero ? 32 : 12), this.y + 3, titre, { taille: 13, gras: true, couleur: "#ffffff", interligne: 1.6 });
         this.y += h + 10;
     }
-    sousTitre(titre, couleur = this.couleurs.encre) {
-        this.assurer(54);
+    sousTitre(titre, couleur = this.couleurs.encre, garde = 120) {
+        this.assurer(garde);
         this.y += 4;
         this.rect(this.marge.gauche, this.y + 2, 3, 13, { fond: this.couleurs.primaire });
         this.texte(this.marge.gauche + 10, this.y, titre, { taille: 11.5, gras: true, couleur, interligne: 1.3 });
@@ -8309,7 +8639,7 @@ class PdfDoc {
         const lignes = this.couper(valeur, w - pad * 2 - 6, { taille });
         const hTitre = titre ? taille * 1.5 + 2 : 0;
         const h = pad * 2 + hTitre + lignes.length * lh;
-        this.assurer(Math.min(h, 140));
+        this.assurer(Math.min(h + 4, 260));
         this.rect(this.marge.gauche, this.y, w, h, { fond: palette[0], rayon: 7 });
         this.rect(this.marge.gauche, this.y, 4, h, { fond: palette[1], rayon: 2 });
         let yy = this.y + pad;
@@ -8895,7 +9225,7 @@ function ccConstruirePdf(A) {
     const C = doc.couleurs, L = doc.marge.gauche, W = doc.largeurUtile;
     const heureTxt = maintenant.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
     let num = 0;
-    const section = (titre, couleur) => doc.titreSection(++num, titre, couleur);
+    const section = (titre, couleur, page = false) => doc.titreSection(++num, titre, couleur, { page });
 
     /* ---------- Couverture ---------- */
     doc.rect(0, 0, PDF_A4.w, 176, { fond: C.primaire });
@@ -8983,7 +9313,7 @@ function ccConstruirePdf(A) {
             } else groupes = [{ titre: "", liste }];
             groupes.forEach(g => {
                 if (g.titre && groupes.length > 1) {
-                    doc.assurer(60);
+                    doc.assurer(150);
                     doc.texte(L, doc.y, g.titre.toUpperCase(), { taille: 8, gras: true, couleur: C.doux, interligne: 1.5 });
                     doc.y += 14;
                 }
@@ -9008,7 +9338,7 @@ function ccConstruirePdf(A) {
     /* ---------- 3. Sorties ---------- */
     if (S.sorties && A.sorties) {
         const so = A.sorties;
-        section("Sorties et projets : pistes chiffrées", C.primaire);
+        section("Sorties et projets : pistes chiffrées", C.primaire, true);
         const parts = [];
         A.ideesSortie.forEach(i => parts.push(`« ${ccCourt(i.contenu, 70)} » (${i.cpt.pour} soutien${i.cpt.pour > 1 ? "s" : ""})`));
         if (parts.length) doc.paragraphe("Idées de la classe sur ce thème : " + parts.join(" ; ") + ".", { taille: 10 });
@@ -9055,10 +9385,10 @@ function ccConstruirePdf(A) {
 
     /* ---------- 4. Sondages ---------- */
     if (S.sondages) {
-        section("Les sondages", C.primaire);
+        section("Les sondages", C.primaire, true);
         if (!A.sondages.length) doc.paragraphe("Aucun sondage sur la période.", { italique: true, couleur: C.doux });
         A.sondages.forEach(s => {
-            doc.assurer(100);
+            doc.assurer(60 + doc.couper(s.question, W, { taille: 11, gras: true }).length * 15 + (s.total ? s.lignes.reduce((h, l) => h + doc.couper(l.label, W, { taille: 9.5 }).length * 12.8 + 30, 0) + 40 : 20));
             doc.paragraphe(s.question, { taille: 11, gras: true, apres: 1 });
             const meta = [`Classe : ${s.classe === "Toutes" ? "toutes" : s.classe}`, s.ferme ? "clôturé" : "ouvert", ccDateFr(s.created_at), `${s.total} vote${s.total > 1 ? "s" : ""}${s.effectif ? ` sur ${s.effectif} élèves (${ccPct(s.participation)})` : ""}`];
             doc.paragraphe(meta.join("  ·  "), { taille: 8.5, couleur: C.doux, apres: 5 });
@@ -9079,7 +9409,7 @@ function ccConstruirePdf(A) {
 
     /* ---------- 5. Agenda ---------- */
     if (S.agenda) {
-        section("Agenda et charge de travail", C.primaire);
+        section("Agenda et charge de travail", C.primaire, true);
         const ag = A.agenda;
         if (ag.conseil) doc.encart(`${ccDateLongue(ag.conseil.date)}${ag.conseil.heure ? " à " + ccHeure(ag.conseil.heure) : ""} : ${ag.conseil.titre}`, { ton: "info", titre: "Prochain conseil de classe" });
         if (ag.aVenir.length) {
@@ -9102,7 +9432,8 @@ function ccConstruirePdf(A) {
             const stat = Object.entries(ap.par_statut || {}).map(([k, v]) => `${v} ${CC_STATUTS_AP[k] || k}`).join(", ");
             doc.puces([`${ap.total} AP au total : ${ap.demandes_eleves || 0} demande${(ap.demandes_eleves || 0) > 1 ? "s" : ""} d’élèves et ${ap.ap_classe || 0} proposée${(ap.ap_classe || 0) > 1 ? "s" : ""} pour la classe.`, `Répartition : ${stat}.`, ap.obligatoires ? `${ap.obligatoires} AP obligatoire${ap.obligatoires > 1 ? "s" : ""}.` : "Aucune AP obligatoire."], { taille: 10 });
             if ((ap.par_matiere || []).length) {
-                doc.sousTitre("Matières les plus sollicitées");
+                doc.assurer(60 + ap.par_matiere.length * 30);
+                doc.sousTitre("Matières les plus sollicitées", undefined, 0);
                 const max = Math.max(...ap.par_matiere.map(m => m.nb));
                 ap.par_matiere.forEach(m => doc.barre(m.matiere, m.nb / max, `${m.nb} AP`));
             }
@@ -9120,7 +9451,8 @@ function ccConstruirePdf(A) {
             });
         }
         if (A.defi.enCours) {
-            doc.sousTitre("Classement en cours");
+            doc.assurer(70 + (A.defi.enCours.classes || []).length * 30);
+            doc.sousTitre("Classement en cours", undefined, 0);
             const cl = A.defi.enCours.classes || [], max = Math.max(1, ...cl.map(c => Number(c.score) || 0));
             cl.forEach(c => doc.barre(c.classe, (Number(c.score) || 0) / max, `${Number(c.score).toLocaleString("fr-FR")} pts/élève`));
             if (A.defi.enCours.recompense) doc.paragraphe(`Récompense en jeu : ${A.defi.enCours.recompense}`, { taille: 9.5, italique: true, couleur: C.doux });
@@ -9136,14 +9468,14 @@ function ccConstruirePdf(A) {
         points.push(`${v.annonces || 0} annonce${(v.annonces || 0) > 1 ? "s" : ""} publiée${(v.annonces || 0) > 1 ? "s" : ""}${(v.annonces_titres || []).length ? " : " + v.annonces_titres.slice(0, 4).map(a => `« ${ccCourt(a.titre, 60)} »`).join(", ") : ""}.`);
         points.push(`Forum : ${v.forum_discussions || 0} discussion${(v.forum_discussions || 0) > 1 ? "s" : ""}, ${v.forum_messages || 0} message${(v.forum_messages || 0) > 1 ? "s" : ""}${(v.forum_top || []).length ? ". Sujet le plus actif : « " + ccCourt(v.forum_top[0].titre, 60) + " » (" + v.forum_top[0].messages + " messages)" : ""}.`);
         if (v.messages_prives) points.push(`${v.messages_prives} conversation${v.messages_prives > 1 ? "s" : ""} privée${v.messages_prives > 1 ? "s" : ""} ouverte${v.messages_prives > 1 ? "s" : ""} avec les délégués (contenu confidentiel : il n’est ni lu ni repris dans ce document).`);
-        if (v.documents) points.push(`${v.documents} document${v.documents > 1 ? "s" : ""} partagé${v.documents > 1 ? "s" : ""} dans la rubrique Documents.`);
+        doc.assurer(points.length * 40 + 40);
         doc.puces(points, { taille: 10 });
         if (p.effectif) doc.barre("Participation des élèves", p.actifs / p.effectif, `${ccPct(A.tauxParticipation)} · ${p.actifs}/${p.effectif}`, { couleur: A.tauxParticipation >= 0.5 ? C.vert : C.ambre });
     }
 
     /* ---------- 9. Décisions ---------- */
     if (O.decisions !== false) {
-        section("Décisions du conseil", C.fonce);
+        section("Décisions du conseil", C.fonce, true);
         doc.mention("À remplir pendant ou après le conseil de classe, pour garder une trace et informer la classe.");
         const sujets = A.points.slice(0, 6).map(p => [{ t: p.titre, gras: true }, "", ""]);
         const vides = Array.from({ length: Math.max(3, 8 - sujets.length) }, () => ["", "", ""]);
@@ -9151,7 +9483,7 @@ function ccConstruirePdf(A) {
     }
 
     /* ---------- Annexe : méthode ---------- */
-    doc.titreSection("", "Comment ce document a été préparé", C.doux);
+    doc.titreSection("", "Comment ce document a été préparé", C.doux, { page: false });
     doc.puces([
         "Les idées à la benne ne sont jamais reprises. Les idées « cool » sont reprises, les idées « réalisées » sont mentionnées, les idées « de côté » ne le sont que si l’option est cochée.",
         `Une idée non triée n’est reprise que si elle est plébiscitée : au moins ${A.seuilSoutien} soutiens, 65 % d’avis favorables et un solde positif. Sinon elle est ignorée.`,
