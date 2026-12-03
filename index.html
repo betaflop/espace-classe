@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://vwmcmhjxsaqvlnymoedh.supabase.co; media-src 'self' blob: data:; connect-src 'self' https://vwmcmhjxsaqvlnymoedh.supabase.co wss://vwmcmhjxsaqvlnymoedh.supabase.co https://cdn.jsdelivr.net; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2457d6">
 <script>try{var __a=localStorage.getItem("espaceClasseAmbiance");if(__a&&/^[a-z0-9-]{1,30}$/.test(__a)&&__a!=="classique")document.documentElement.setAttribute("data-ambiance",__a);}catch(e){}</script>
@@ -1691,6 +1693,26 @@ html { scroll-behavior: auto; }
 .amb-auto small { display: block; margin-top: 2px; font-weight: 400; color: var(--ink-soft); font-size: 13px; line-height: 1.35; }
 .amb-fam { margin: 26px 0 -4px; font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); }
 #ambianceDecor span.luciole { color: #f3ff8a; opacity: .9; text-shadow: 0 0 6px #e6ff4d, 0 0 14px rgba(230,255,77,.8); }
+
+.invit-notif{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--primary,#4f46e5);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.invit-notif>div{flex:1;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.invit-notif span{opacity:.8;font-size:.8rem}
+.invit-ok{background:var(--primary,#4f46e5);color:var(--on-primary,#fff);border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}
+.invit-non{background:transparent;border:0;font-size:1.3rem;line-height:1;opacity:.6;cursor:pointer;color:inherit}
+
+.qj-carte{background:var(--surface,#fff);border:1px solid var(--border,rgba(120,130,160,.35));border-radius:16px;padding:18px;margin-bottom:16px}
+.qj-q{font-size:1.25rem;font-weight:700;line-height:1.35;margin:6px 0 10px}
+.qj-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--primary,#4f46e5);color:var(--on-primary,#fff)}
+.qj-badge.gris{background:transparent;color:var(--ink,inherit);border:1px solid currentColor;opacity:.75}
+.qj-ligne{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.qj-ligne input{flex:1;min-width:200px}
+.qj-ok{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(80,160,110,.16)}
+.qj-table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.9rem}
+.qj-table th,.qj-table td{padding:6px 8px;text-align:left;border-bottom:1px solid rgba(120,130,160,.25)}
+.qj-rep{display:grid;gap:4px;margin:8px 0;padding:0;list-style:none}
+.qj-rep li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px;background:rgba(120,130,160,.12);font-size:.9rem}
+.qj-rep li.exacte{background:rgba(80,160,110,.22)}
+.qj-gagnants{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 </style>
 </head>
 
@@ -1720,6 +1742,7 @@ html { scroll-behavior: auto; }
 <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.6-2.1-.4-1.1.2-2.4 1.6-2.4H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
 <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15.5" cy="11.5" r=".8"/><circle cx="18" cy="13.5" r=".8"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 114 2c-.9.6-1.6 1.1-1.6 2.3"/><path d="M12 17.2v.1"/></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v1a3 3 0 003 3M16 6h4v1a3 3 0 01-3 3"/><path d="M12 13v4M8 20h8M10 17h4"/></symbol>
 </defs>
 </svg>
@@ -1849,6 +1872,7 @@ html { scroll-behavior: auto; }
                 <button id="navAnnonces" class="nav-button" onclick="ouvrirAnnonces()"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg><span>Annonces</span><span class="pastille hidden" data-rub="annonces">1</span></button>
                 <button id="navAgenda" class="nav-button" onclick="ouvrirAgenda()"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Agenda</span><span class="pastille hidden" data-rub="agenda">1</span></button>
                 <button id="navDefi" class="nav-button" onclick="ouvrirDefi()"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><span>Défi des classes</span></button>
+                <button id="navQuestion" class="nav-button" onclick="ouvrirQuestionJour()"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><span>Question du jour</span><span class="pastille hidden" id="pastilleQuestion">1</span></button>
                 </div>
                 <div class="nav-group" data-titre="Échanger">
                 <button id="navForumGeneral" class="nav-button" onclick="ouvrirDiscussions()"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Discussions</span><span class="pastille hidden" data-rub="discussions">1</span></button>
@@ -2012,6 +2036,16 @@ html { scroll-behavior: auto; }
                     <div id="confidentialiteCorps" class="confid"></div>
                 </section>
 
+                <section id="questionJour" class="section hidden">
+                    <div class="section-header">
+                        <div>
+                            <h2>Question du jour</h2>
+                            <p>Une question chaque jour. Une seule réponse par personne, non modifiable. Le gagnant du jour rapporte des points à sa classe.</p>
+                        </div>
+                    </div>
+                    <div id="qjEleve"><p class="muted">Chargement…</p></div>
+                    <div id="qjDelegue" class="hidden"></div>
+                </section>
                 <section id="defiBareme" class="section hidden">
                     <div class="section-header">
                         <div>
@@ -2034,6 +2068,7 @@ html { scroll-behavior: auto; }
                             <li><span class="bareme-pts">+3</span><div><strong>Répondre à une AP</strong><p>Tu dis si tu viens ou non à une AP proposée par un professeur.</p></div></li>
                             <li><span class="bareme-pts">+2</span><div><strong>Voter à un sondage</strong><p>Un vote par sondage. Ton vote reste anonyme.</p></div></li>
                             <li><span class="bareme-pts">+1</span><div><strong>Réagir à une idée</strong><p>Tu mets un 👍, ❤️, 😂 ou 👎 sur l’idée d’un camarade.</p></div></li>
+                            <li><span class="bareme-pts">+16</span><div><strong>Question du jour</strong><p>Si tu trouves la bonne réponse, c’est ta classe qui gagne les points (sans compter dans ton plafond). Une réponse par personne, non modifiable.</p></div></li>
                             <li><span class="bareme-pts">+1</span><div><strong>Écrire dans le forum</strong><p>Chaque message envoyé dans le forum de la classe.</p></div></li>
                         </ul>
                         <p class="muted">Tu peux gagner au maximum <strong>40 points par mois</strong>. Comme ça, personne ne peut gagner à la place de toute la classe : ce qui compte, c’est que le plus de monde possible participe.</p>
@@ -4447,6 +4482,8 @@ function mettreNavigationActive(page) {
         document.getElementById("navConseil")?.classList.add("active");
     } else if (page === "defi") {
         document.getElementById("navDefi")?.classList.add("active");
+    } else if (page === "question") {
+        document.getElementById("navQuestion")?.classList.add("active");
     } else if (page === "forumPrive") {
         document.getElementById("navForumGeneral")?.classList.add("active");
         document.getElementById("mobileForumPrive")?.classList.add("active");
@@ -4695,6 +4732,7 @@ async function chargerApplication() {
         document.getElementById("navIdeesEleve")?.classList.toggle("hidden", !isEleveOuDelegue || isProf);
         document.getElementById("navRapportsEleve")?.classList.toggle("hidden", !isEleveOuDelegue || isProf || isGestionnaire);
         document.getElementById("navDemandeAP")?.classList.toggle("hidden", !isEleveOuDelegue || isProf);
+        document.getElementById("navPenseBete")?.classList.toggle("hidden", isProf);
 
 
 
@@ -4708,8 +4746,10 @@ async function chargerApplication() {
         document.getElementById("navIdeesEleve")?.classList.toggle("hidden", !isEleveOuDelegue || isProf);
         document.getElementById("navRapportsEleve")?.classList.toggle("hidden", !isEleveOuDelegue || isProf || isGestionnaire);
         document.getElementById("navDemandeAP")?.classList.toggle("hidden", !isEleveOuDelegue || isProf);
+        document.getElementById("navPenseBete")?.classList.toggle("hidden", isProf);
         document.getElementById("navForumGeneral")?.classList.toggle("hidden", isProf);
         document.getElementById("navDefi")?.classList.toggle("hidden", isProf);
+        document.getElementById("navQuestion")?.classList.toggle("hidden", isProf);
         document.getElementById("navSondagesAdmin")?.classList.remove("hidden");
         document.getElementById("navForumPrive")?.classList.toggle("hidden", !(isEleveOuDelegue && !isProf));
         document.getElementById("mobileForum")?.classList.toggle("hidden", isProf);
@@ -8018,6 +8058,68 @@ appliquerTheme();
 
 initialiserNotifications();
 
+/* =====================================================
+   NOTIFICATIONS NAVIGATEUR (Web Push) : invitation + abonnement
+===================================================== */
+const WEBPUSH_CLE = "BMhgHmJxHnyP74tEE_ESxSw31BRKYesX5NocM-AC-PsoyYY6ImnBP6VvX-cIu_KTYrlkCDytrGTC-NokYH5lG2Y";
+function webPushPossible() {
+    return !window.Capacitor && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && location.protocol === "https:";
+}
+function cleVersBytes(b64) {
+    const pad = "=".repeat((4 - b64.length % 4) % 4);
+    const raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+    return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
+}
+async function abonnerWebPush() {
+    const reg = await navigator.serviceWorker.register("push-sw.js", { scope: "./push-sw-scope/" }).catch(() => null);
+    if (!reg) return false;
+    const r = reg;
+    if (!r.active) {
+        const sw = r.installing || r.waiting;
+        if (sw) await new Promise(ok => { if (sw.state === "activated") return ok(); sw.addEventListener("statechange", () => { if (sw.state === "activated") ok(); }); setTimeout(ok, 8000); });
+    }
+    let sub = await r.pushManager.getSubscription();
+    if (!sub) sub = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cleVersBytes(WEBPUSH_CLE) });
+    const j = sub.toJSON();
+    const u = await obtenirUtilisateurAuthentifie();
+    if (!u || !j.keys) return false;
+    const { error } = await supabaseClient.from("web_push_subscriptions").upsert(
+        { user_id: u.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, user_agent: navigator.userAgent.slice(0, 200) },
+        { onConflict: "endpoint" });
+    return !error;
+}
+async function activerNotificationsNavigateur() {
+    const bouton = document.getElementById("invitNotifBtn");
+    try {
+        if (bouton) bouton.disabled = true;
+        const perm = await Notification.requestPermission();
+        if (perm !== "granted") { try { localStorage.setItem("notifRefus", String(Date.now())); } catch (_) {} }
+        else if (await abonnerWebPush()) { try { localStorage.setItem("notifOk", "1"); } catch (_) {} }
+    } catch (e) { console.warn("Notifications :", e); }
+    document.getElementById("invitNotif")?.remove();
+}
+function refuserInvitationNotif() {
+    try { localStorage.setItem("notifRefus", String(Date.now())); } catch (_) {}
+    document.getElementById("invitNotif")?.remove();
+}
+async function proposerNotifications() {
+    try {
+        if (!webPushPossible() || !profilUtilisateur || document.getElementById("invitNotif")) return;
+        if (Notification.permission === "granted") { abonnerWebPush().catch(() => {}); return; }
+        if (Notification.permission === "denied") return;
+        let t = 0; try { t = Number(localStorage.getItem("notifRefus") || 0); } catch (_) {}
+        if (t && Date.now() - t < 7 * 86400000) return;
+        const zone = document.getElementById("aujourdhui");
+        if (!zone) return;
+        const c = document.createElement("div");
+        c.id = "invitNotif"; c.className = "invit-notif";
+        c.innerHTML = '<div><strong>Ne rate plus rien 🔔</strong><span>Reçois une alerte pour les annonces, contrôles, sondages et messages.</span></div>' +
+            '<button type="button" id="invitNotifBtn" class="invit-ok" onclick="activerNotificationsNavigateur()">Activer</button>' +
+            '<button type="button" class="invit-non" aria-label="Plus tard" onclick="refuserInvitationNotif()">×</button>';
+        zone.parentNode.insertBefore(c, zone);
+    } catch (_) {}
+}
+
 
 
 
@@ -8027,6 +8129,7 @@ initialiserNotifications();
 async function chargerAujourdhui() {
     const zone = document.getElementById("aujourdhui");
     if (!zone || !profilUtilisateur) return;
+    proposerNotifications();
     const paris = d => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
     const auj = new Date(), dem = new Date(Date.now() + 86400000), apres = new Date(Date.now() + 2 * 86400000);
     const puces = [];
@@ -8041,6 +8144,17 @@ async function chargerAujourdhui() {
     } catch (_) {}
     const n = nouveautesRubriques || {};
     const compte = (cle, un, plusieurs, f) => { if (n[cle] > 0) puces.push({ t: `${n[cle]} ${n[cle] > 1 ? plusieurs : un}`, f }); };
+    try {
+        if (!estProfesseur()) {
+            const { data: qj } = await supabaseClient.rpc("question_du_jour");
+            if (qj) {
+                qjEtat = qj; majPastilleQuestion();
+                const aq = qj.aujourdhui;
+                if (qj.peut_repondre && aq && aq.ouverte && !aq.a_repondu) puces.push({ t: "❓ Question du jour : à toi de jouer", f: "ouvrirQuestionJour()", ton: "alerte" });
+                else if (qj.delegue && !aq) puces.push({ t: "❓ Question du jour : pas encore publiée", f: "ouvrirQuestionJour()" });
+            }
+        }
+    } catch (_) {}
     compte("sondages", "sondage à voir", "sondages à voir", "ouvrirSondages()");
     compte("annonces", "nouvelle annonce", "nouvelles annonces", "ouvrirAnnonces()");
     if (!estProfesseur()) {
@@ -8049,6 +8163,196 @@ async function chargerAujourdhui() {
     }
     zone.classList.toggle("hidden", !puces.length);
     zone.innerHTML = puces.length ? '<span class="auj-titre">En ce moment</span>' + puces.map(p => `<button type="button" class="auj-puce ${p.ton}" onclick="${p.f}">${escapeHtml(p.t)}</button>`).join("") : "";
+}
+
+
+/* =====================================================
+   QUESTION DU JOUR
+===================================================== */
+let qjEtat = null, qjAdmin = null;
+const qjNorm = t => String(t ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+function qjLev(a, b) {
+    if (!a.length) return b.length; if (!b.length) return a.length;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+        const cur = [i];
+        for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = cur;
+    }
+    return prev[b.length];
+}
+function qjProximite(rep, attendue) {
+    const a = qjNorm(rep), b = qjNorm(attendue);
+    if (!a || !b) return 0;
+    if (a === b) return 1;
+    let sc = 1 - qjLev(a, b) / Math.max(a.length, b.length);
+    if (Math.min(a.length, b.length) >= 3 && (a.includes(b) || b.includes(a))) sc = Math.max(sc, 0.85);
+    return Math.max(0, sc);
+}
+function qjTexteResultat(g, pts) {
+    if (!g) return "";
+    if (g === "aucune") return "Personne n’a trouvé aujourd’hui : aucun point distribué.";
+    if (g === "egalite") return `Égalité ! Les ${pts} points sont partagés entre les classes.`;
+    return `🏆 ${escapeHtml(g)} remporte ${pts} points pour le Défi des classes !`;
+}
+async function chargerQuestionJour() {
+    if (!profilUtilisateur || estProfesseur()) return;
+    try {
+        const { data, error } = await supabaseClient.rpc("question_du_jour");
+        if (error) throw error;
+        qjEtat = data || null;
+    } catch (e) { console.warn("Question du jour :", e); qjEtat = null; }
+    dessinerQuestionJour();
+    if (qjEtat && qjEtat.delegue) {
+        try {
+            const { data, error } = await supabaseClient.rpc("question_admin");
+            if (error) throw error;
+            qjAdmin = data;
+        } catch (e) { qjAdmin = null; console.warn("Question du jour (délégués) :", e); }
+        dessinerQuestionDelegue();
+    } else {
+        document.getElementById("qjDelegue")?.classList.add("hidden");
+    }
+}
+function ouvrirQuestionJour() {
+    if (!profilUtilisateur || estProfesseur()) return;
+    cacherToutesLesSections();
+    document.getElementById("questionJour").classList.remove("hidden");
+    changerTitre("Question du jour");
+    mettreNavigationActive("question");
+    chargerQuestionJour();
+}
+function dessinerQuestionJour() {
+    const zone = document.getElementById("qjEleve");
+    if (!zone) return;
+    if (!qjEtat) { zone.innerHTML = '<p class="muted">La question du jour n’est pas disponible pour le moment.</p>'; return; }
+    const a = qjEtat.aujourdhui, prec = qjEtat.precedente;
+    let h = "";
+    if (!a) {
+        h += `<div class="qj-carte"><span class="qj-badge gris">Aujourd’hui</span><p class="qj-q">Pas encore de question aujourd’hui.</p><p class="muted">Reviens plus tard : tu seras prévenu${qjEtat.delegue ? "" : "(e)"} dès qu’elle est publiée.</p></div>`;
+    } else {
+        const pts = `<span class="qj-badge">+${a.points} points pour ta classe</span>`;
+        h += `<div class="qj-carte"><span class="qj-badge gris">Aujourd’hui</span> ${pts}<p class="qj-q">${escapeHtml(a.question)}</p>`;
+        if (a.gagnante) {
+            h += `<div class="qj-ok"><strong>Réponse :</strong> ${escapeHtml(a.reponse)}<br>${qjTexteResultat(a.gagnante, a.points)}</div>`;
+            if (a.ma_reponse) h += `<p class="muted">Ta réponse : « ${escapeHtml(a.ma_reponse)} »</p>`;
+        } else if (!qjEtat.peut_repondre) {
+            h += `<p class="muted">Tu es délégué : tu connais la réponse, tu ne joues pas. ${a.ouverte ? "Les élèves répondent jusqu’à 20h." : "La question est terminée : désigne la classe gagnante ci-dessous."}</p>`;
+        } else if (a.a_repondu) {
+            h += `<div class="qj-ok"><strong>Réponse enregistrée :</strong> « ${escapeHtml(a.ma_reponse)} »<br><span class="muted">Elle n’est plus modifiable. Résultat après 20h.</span></div>`;
+        } else if (a.ouverte) {
+            h += `<div class="qj-ligne"><input id="qjReponse" type="text" maxlength="200" autocomplete="off" placeholder="Ta réponse" onkeydown="if(event.key==='Enter')envoyerReponseQuestion('${a.id}')"><button type="button" class="btn-primary" id="qjEnvoi" onclick="envoyerReponseQuestion('${a.id}')">Valider</button></div><p class="muted">Une seule réponse, non modifiable. Tu as jusqu’à 20h.</p>`;
+        } else {
+            h += `<p class="muted">La question est terminée. Le résultat sera annoncé bientôt.</p>`;
+        }
+        h += `<div id="qjMessage" role="status" aria-live="polite"></div></div>`;
+    }
+    if (prec && (!a || a.id === undefined || prec.jour !== qjEtat.jour)) {
+        h += `<div class="qj-carte"><span class="qj-badge gris">Dernière question</span><p class="qj-q">${escapeHtml(prec.question)}</p><div class="qj-ok"><strong>Réponse :</strong> ${escapeHtml(prec.reponse)}<br>${qjTexteResultat(prec.gagnante, prec.points)}</div>${prec.ma_reponse ? `<p class="muted">Ta réponse : « ${escapeHtml(prec.ma_reponse)} »</p>` : ""}</div>`;
+    }
+    zone.innerHTML = h;
+    majPastilleQuestion();
+}
+function majPastilleQuestion() {
+    const p = document.getElementById("pastilleQuestion");
+    if (!p) return;
+    const a = qjEtat && qjEtat.aujourdhui;
+    const a_faire = qjEtat && qjEtat.peut_repondre && a && a.ouverte && !a.a_repondu;
+    p.classList.toggle("hidden", !a_faire);
+}
+async function envoyerReponseQuestion(id) {
+    const champ = document.getElementById("qjReponse");
+    const texte = (champ?.value || "").trim();
+    if (!texte) { afficherMessage("qjMessage", "Écris ta réponse d’abord.", "error"); return; }
+    if (!confirm("Valider cette réponse ? Elle sera définitive et non modifiable.")) return;
+    const bouton = document.getElementById("qjEnvoi");
+    if (bouton) bouton.disabled = true;
+    try {
+        const { error } = await supabaseClient.rpc("question_repondre", { p_question: id, p_reponse: texte });
+        if (error) throw error;
+        await chargerQuestionJour();
+    } catch (e) {
+        afficherMessage("qjMessage", e.message || "Impossible d’enregistrer ta réponse.", "error");
+        if (bouton) bouton.disabled = false;
+    }
+}
+function qjStatsClasses(liste) {
+    // liste : [{classe, s}] -> par classe : réponses, exactes, proximité moyenne
+    const m = {};
+    liste.forEach(x => { const c = x.classe || "?"; (m[c] = m[c] || []).push(x.s); });
+    return Object.keys(m).sort().map(c => ({ c, n: m[c].length, ex: m[c].filter(v => v === 1).length, moy: Math.round(m[c].reduce((t, v) => t + v, 0) / m[c].length * 100) }));
+}
+function qjTableStats(stats) {
+    if (!stats.length) return "";
+    return `<table class="qj-table"><thead><tr><th>Classe</th><th>Réponses</th><th>Exactes</th><th>Proximité moy.</th></tr></thead><tbody>${stats.map(s => `<tr><td><strong>${escapeHtml(s.c)}</strong></td><td>${s.n}</td><td>${s.ex}</td><td>${s.moy}%</td></tr>`).join("")}</tbody></table>`;
+}
+function dessinerQuestionDelegue() {
+    const zone = document.getElementById("qjDelegue");
+    if (!zone) return;
+    zone.classList.remove("hidden");
+    const d = qjAdmin;
+    if (!d) { zone.innerHTML = '<p class="muted">Espace délégué indisponible.</p>'; return; }
+    const auj = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+    const qs = (d.questions || []).map(q => ({ ...q, lignes: (q.reponses || []).map(r => ({ nom: `${r.prenom || ""} ${r.nom || ""}`.trim() || "?", classe: r.classe, rep: r.reponse, s: qjProximite(r.reponse, q.reponse) })).sort((x, y) => y.s - x.s) }));
+    const tout = qs.flatMap(q => q.lignes);
+    let h = `<hr class="section-separator"><h2>Espace délégués</h2>
+    <div class="form-card"><h3>Publier une question</h3>
+      <label for="qjNouvelleQ">Question</label><input id="qjNouvelleQ" type="text" maxlength="300" placeholder="Ex. : Quel est le symbole chimique de l’or ?">
+      <label for="qjNouvelleR">Réponse attendue (visible des délégués seulement)</label><input id="qjNouvelleR" type="text" maxlength="200" placeholder="Ex. : Au">
+      <div class="qj-ligne"><div><label for="qjNouveauxPts">Points</label><input id="qjNouveauxPts" type="number" min="0" max="100" value="16" style="min-width:90px"></div><div><label for="qjNouvelleJour">Pour le jour</label><input id="qjNouvelleJour" type="date" min="${auj}" value="${auj}" style="min-width:160px"></div></div>
+      <p class="muted">Tu peux préparer des questions à l’avance. Une question ne peut plus être changée dès qu’un élève a répondu. Avec une égalité, les points sont partagés (16 donne 8 et 8).</p>
+      <div class="form-actions"><button type="button" class="btn-primary" onclick="creerQuestionJour()">Publier</button></div>
+      <div id="qjCreationMessage" role="status" aria-live="polite"></div></div>`;
+    if (tout.length) h += `<div class="qj-carte"><h3>Qui se rapproche le plus souvent de la réponse ?</h3><p class="muted">Sur toutes les questions des 60 derniers jours.</p>${qjTableStats(qjStatsClasses(tout))}</div>`;
+    qs.forEach(q => {
+        const gag = q.gagnante;
+        h += `<div class="qj-carte"><span class="qj-badge gris">${escapeHtml(q.jour)}</span> <span class="qj-badge">${q.points} pts</span>${gag ? ` <span class="qj-badge">${gag === "egalite" ? "Égalité" : gag === "aucune" ? "Aucun gagnant" : escapeHtml(gag) + " gagne"}</span>` : (q.close ? ' <span class="qj-badge gris">Gagnant à désigner</span>' : "")}
+        <p class="qj-q">${escapeHtml(q.question)}</p><p><strong>Réponse attendue :</strong> ${escapeHtml(q.reponse)}</p>`;
+        if (q.lignes.length) {
+            h += qjTableStats(qjStatsClasses(q.lignes)) + `<ul class="qj-rep">${q.lignes.map(l => `<li class="${l.s === 1 ? "exacte" : ""}"><span><strong>${escapeHtml(l.nom)}</strong> (${escapeHtml(l.classe || "?")}) : « ${escapeHtml(l.rep)} »</span><span>${l.s === 1 ? "✅ exacte" : Math.round(l.s * 100) + "%"}</span></li>`).join("")}</ul>`;
+        } else h += '<p class="muted">Aucune réponse pour le moment.</p>';
+        if (q.close && d.principal) {
+            h += `<div class="qj-gagnants"><span class="muted" style="align-self:center">Classe gagnante :</span>${(d.classes || []).map(c => `<button type="button" class="${gag === c ? "btn-primary" : "btn-secondary"}" onclick="designerGagnanteQuestion('${q.id}','${escapeHtml(c)}')">${escapeHtml(c)}</button>`).join("")}<button type="button" class="${gag === "egalite" ? "btn-primary" : "btn-secondary"}" onclick="designerGagnanteQuestion('${q.id}','egalite')">Égalité</button><button type="button" class="${gag === "aucune" ? "btn-primary" : "btn-secondary"}" onclick="designerGagnanteQuestion('${q.id}','aucune')">Aucune</button></div>`;
+        } else if (q.close && !d.principal) {
+            h += '<p class="muted">Seul le délégué principal désigne la classe gagnante.</p>';
+        } else if (!q.lignes.length && !q.close) {
+            h += `<div class="form-actions"><button type="button" class="btn-secondary" onclick="supprimerQuestionJour('${q.id}')">Supprimer</button></div>`;
+        }
+        h += "</div>";
+    });
+    h += '<div id="qjAdminMessage" role="status" aria-live="polite"></div>';
+    zone.innerHTML = h;
+}
+async function creerQuestionJour() {
+    const q = document.getElementById("qjNouvelleQ")?.value.trim();
+    const r = document.getElementById("qjNouvelleR")?.value.trim();
+    const pts = parseInt(document.getElementById("qjNouveauxPts")?.value, 10);
+    const jour = document.getElementById("qjNouvelleJour")?.value || null;
+    if (!q || !r) { afficherMessage("qjCreationMessage", "Écris la question et la réponse attendue.", "error"); return; }
+    try {
+        const { error } = await supabaseClient.rpc("question_creer", { p_question: q, p_reponse: r, p_points: Number.isFinite(pts) ? pts : 16, p_jour: jour });
+        if (error) throw error;
+        await chargerQuestionJour();
+        afficherMessage("qjCreationMessage", "Question enregistrée.");
+    } catch (e) { afficherMessage("qjCreationMessage", e.message || "Impossible d’enregistrer la question.", "error"); }
+}
+async function supprimerQuestionJour(id) {
+    if (!confirm("Supprimer cette question ?")) return;
+    try {
+        const { error } = await supabaseClient.rpc("question_supprimer", { p_id: id });
+        if (error) throw error;
+        await chargerQuestionJour();
+    } catch (e) { afficherMessage("qjAdminMessage", e.message || "Suppression impossible.", "error"); }
+}
+async function designerGagnanteQuestion(id, gagnante) {
+    const libelle = gagnante === "egalite" ? "une égalité (points partagés)" : gagnante === "aucune" ? "aucun gagnant" : `la classe ${gagnante} gagnante`;
+    if (!confirm(`Confirmer ${libelle} ? Les points sont ajoutés au Défi des classes.`)) return;
+    try {
+        const { error } = await supabaseClient.rpc("question_designer", { p_id: id, p_gagnante: gagnante });
+        if (error) throw error;
+        await chargerQuestionJour();
+        if (typeof chargerDefi === "function") chargerDefi();
+    } catch (e) { afficherMessage("qjAdminMessage", e.message || "Impossible de désigner la classe.", "error"); }
 }
 
 /* =====================================================
