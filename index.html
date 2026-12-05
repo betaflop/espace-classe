@@ -244,8 +244,8 @@ a { color: var(--primary); }
     letter-spacing: .02em;
     opacity: .62;
 }
-#menuProfesseur:not(.hidden)::before { content: "Professeur"; }
-#menuAdmin:not(.hidden)::before { content: "Gestion de la classe"; }
+#menuProfesseur:not(.hidden)::before { content: "Espace professeur"; }
+#menuAdmin:not(.hidden)::before { content: "Espace délégués"; }
 
 .nav-button {
     display: flex;
@@ -1204,8 +1204,8 @@ body { background-image: none; font-size: 16px; }
     display: block; padding: 18px 12px 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); opacity: 1;
 }
 .nav-group:not(:has(.nav-button:not(.hidden))) { display: none !important; }
-#menuProfesseur:not(.hidden)::before { content: "Professeur"; }
-#menuAdmin:not(.hidden)::before { content: "Gestion de la classe"; }
+#menuProfesseur:not(.hidden)::before { content: "Espace professeur"; }
+#menuAdmin:not(.hidden)::before { content: "Espace délégués"; }
 .nav-button { min-height: 42px; padding: 8px 12px; transition: background .12s ease; }
 .nav-button .ico { width: 20px; height: 20px; }
 
@@ -1713,6 +1713,27 @@ html { scroll-behavior: auto; }
 .qj-rep li{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:10px;background:rgba(120,130,160,.12);font-size:.9rem}
 .qj-rep li.exacte{background:rgba(80,160,110,.22)}
 .qj-gagnants{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* ===== Menu et accueil plus lisibles ===== */
+.nav-button { flex-wrap: wrap; }
+.nav-desc { display: block; flex-basis: 100%; margin: 1px 0 0 32px; font-size: 12px; font-weight: 500; line-height: 1.3; opacity: .7; text-align: left; }
+.nav-button { align-items: center; }
+.nav-button.has-desc { padding-top: 9px; padding-bottom: 9px; }
+.racc { margin: 0 0 22px; }
+.racc h2 { font-size: 1.05rem; margin: 0 0 4px; }
+.racc .racc-sous { margin: 0 0 12px; opacity: .72; font-size: .88rem; }
+.racc-groupe { margin: 0 0 14px; }
+.racc-groupe h3 { margin: 0 0 8px; font-size: .74rem; letter-spacing: .09em; text-transform: uppercase; opacity: .65; }
+.racc-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 760px) { .racc-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.racc-tuile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 12px; min-height: 84px; border-radius: 14px; cursor: pointer;
+    background: var(--card, var(--surface, #fff)); color: inherit; border: 1px solid var(--line, rgba(120,130,160,.3)); box-shadow: 0 1px 4px rgba(0,0,0,.08); font: inherit; }
+.racc-tuile:active { transform: scale(.97); }
+.racc-tuile .ico { width: 24px; height: 24px; color: var(--primary, #2457d6); }
+.racc-tuile strong { font-size: .95rem; line-height: 1.2; }
+.racc-tuile span.racc-desc { font-size: .78rem; line-height: 1.3; opacity: .72; }
+.racc-tuile .pastille { position: absolute; top: 10px; right: 10px; }
+.racc-tuile.a-faire { border-color: var(--primary, #2457d6); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary, #2457d6) 28%, transparent); }
 </style>
 </head>
 
@@ -1868,31 +1889,33 @@ html { scroll-behavior: auto; }
 
             <nav class="sidebar-menu" aria-label="Navigation principale">
                 <button id="navAccueil" class="nav-button active" onclick="retourAccueil()"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Accueil</span></button>
-                <div class="nav-group" data-titre="Vie de classe">
+                <div class="nav-group" data-titre="Infos de la classe">
                 <button id="navAnnonces" class="nav-button" onclick="ouvrirAnnonces()"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg><span>Annonces</span><span class="pastille hidden" data-rub="annonces">1</span></button>
                 <button id="navAgenda" class="nav-button" onclick="ouvrirAgenda()"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Agenda</span><span class="pastille hidden" data-rub="agenda">1</span></button>
-                <button id="navDefi" class="nav-button" onclick="ouvrirDefi()"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><span>Défi des classes</span></button>
-                <button id="navQuestion" class="nav-button" onclick="ouvrirQuestionJour()"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><span>Question du jour</span><span class="pastille hidden" id="pastilleQuestion">1</span></button>
                 </div>
-                <div class="nav-group" data-titre="Échanger">
+                <div class="nav-group" data-titre="Parler et participer">
                 <button id="navForumGeneral" class="nav-button" onclick="ouvrirDiscussions()"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Discussions</span><span class="pastille hidden" data-rub="discussions">1</span></button>
                 <button id="navIdeesEleve" class="nav-button" onclick="ouvrirIdees()"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><span>Idées</span><span class="pastille hidden" data-rub="idees">1</span></button>
                 <button id="navSondagesAdmin" class="nav-button" onclick="ouvrirSondages()"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Sondages</span><span class="pastille hidden" data-rub="sondages">1</span></button>
                 </div>
-                <div class="nav-group" data-titre="Mon suivi">
-                <button id="navDemandeAP" class="nav-button" onclick="ouvrirDemandeAP()"><svg class="ico" aria-hidden="true"><use href="#i-lifebuoy"/></svg><span>Demande d’AP</span><span class="pastille hidden" data-rub="ap">1</span></button>
-                <button id="navPenseBete" class="nav-button" onclick="ouvrirPenseBete()"><svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Pense-bête</span></button>
+                <div class="nav-group" data-titre="Jeux et défis">
+                <button id="navQuestion" class="nav-button" onclick="ouvrirQuestionJour()"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><span>Question du jour</span><span class="pastille hidden" id="pastilleQuestion">1</span></button>
+                <button id="navDefi" class="nav-button" onclick="ouvrirDefi()"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><span>Défi des classes</span></button>
+                </div>
+                <div class="nav-group" data-titre="Mes outils">
+                <button id="navDemandeAP" class="nav-button" onclick="ouvrirDemandeAP()"><svg class="ico" aria-hidden="true"><use href="#i-lifebuoy"/></svg><span>Demander une AP</span><span class="pastille hidden" data-rub="ap">1</span></button>
                 <button id="navRapportsEleve" class="nav-button" onclick="ouvrirMesComptesRendus()"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>Mes comptes-rendus</span><span class="pastille hidden" data-rub="comptes_rendus">1</span></button>
+                <button id="navPenseBete" class="nav-button" onclick="ouvrirPenseBete()"><svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Pense-bête</span></button>
                 </div>
                 <div id="menuProfesseur" class="hidden">
                     <button id="navPenseBeteProf" class="nav-button" onclick="ouvrirPenseBete()"><svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Pense-bête</span></button>
-                    <button class="nav-button" onclick="ouvrirGestionAP()"><svg class="ico" aria-hidden="true"><use href="#i-lifebuoy"/></svg><span>Gestion des AP</span><span class="pastille hidden" data-rub="ap">1</span></button>
+                    <button id="navGestionAP" class="nav-button" onclick="ouvrirGestionAP()"><svg class="ico" aria-hidden="true"><use href="#i-lifebuoy"/></svg><span>Gestion des AP</span><span class="pastille hidden" data-rub="ap">1</span></button>
                 </div>
                 <div id="menuAdmin" class="hidden">
                     <button class="nav-button" onclick="ouvrirConseilClasse()" id="navConseil"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>Conseil de classe</span></button>
-                    <button class="nav-button" onclick="ouvrirComptesRendusAdmin()"><svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Comptes-rendus</span></button>
-                    <button class="nav-button" onclick="ouvrirGestionEleves()"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Élèves</span></button>
-                    <button class="nav-button" onclick="ouvrirGestionProfesseurs()"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Professeurs</span></button>
+                    <button id="navCRAdmin" class="nav-button" onclick="ouvrirComptesRendusAdmin()"><svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Comptes-rendus</span></button>
+                    <button id="navElevesAdmin" class="nav-button" onclick="ouvrirGestionEleves()"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Élèves</span></button>
+                    <button id="navProfsAdmin" class="nav-button" onclick="ouvrirGestionProfesseurs()"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Professeurs</span></button>
                     <button class="nav-button" id="navAmbiance" onclick="ouvrirAmbiances()"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span>Ambiance</span></button>
                 </div>
                 <div class="nav-group" data-titre="Plus">
@@ -1937,6 +1960,8 @@ html { scroll-behavior: auto; }
                     </div>
 
                     <div id="aujourdhui" class="auj hidden" aria-label="Aujourd’hui"></div>
+
+                    <section id="raccourcis" class="racc" aria-label="Que veux-tu faire ?"></section>
 
                     <div class="home-cols">
                         <div class="home-main">
@@ -8123,6 +8148,73 @@ async function proposerNotifications() {
 
 
 
+
+/* =====================================================
+   MENU EXPLICITE + TUILES D'ACCUEIL
+===================================================== */
+const NAV_INFOS = {
+    navAnnonces:      ["Annonces", "Les infos importantes de la classe"],
+    navAgenda:        ["Agenda", "Contrôles, devoirs, sorties, AP"],
+    navForumGeneral:  ["Discussions", "Le forum : poser une question, discuter"],
+    navIdeesEleve:    ["Idées", "Proposer une idée, voter, réagir"],
+    navSondagesAdmin: ["Sondages", "Donner ton avis (vote anonyme)"],
+    navQuestion:      ["Question du jour", "Trouve la réponse, gagne des points"],
+    navDefi:          ["Défi des classes", "1STL contre 1STI2D, classement du mois"],
+    navDemandeAP:     ["Demander une AP", "Demander un accompagnement personnalisé"],
+    navRapportsEleve: ["Mes comptes-rendus", "Les comptes-rendus qui te concernent"],
+    navPenseBete:     ["Pense-bête", "Tes notes à toi, personne d’autre ne les voit"],
+    navPenseBeteProf: ["Pense-bête", "Tes notes à toi, personne d’autre ne les voit"],
+    navGestionAP:     ["Gestion des AP", "Répondre aux demandes d’AP des élèves"],
+    navCRAdmin:       ["Comptes-rendus", "Écrire et publier les comptes-rendus"],
+    navElevesAdmin:   ["Élèves", "Voir et gérer les comptes élèves"],
+    navProfsAdmin:    ["Professeurs", "Voir et gérer les comptes professeurs"],
+    navConseil:       ["Conseil de classe", "Préparer et exporter le conseil de classe"],
+    navAmbiance:      ["Ambiance", "Changer les couleurs du site pour tout le monde"]
+};
+function decrireMenu() {
+    Object.entries(NAV_INFOS).forEach(([id, [, desc]]) => {
+        const b = document.getElementById(id);
+        if (!b || b.querySelector(".nav-desc")) return;
+        const d = document.createElement("small");
+        d.className = "nav-desc"; d.textContent = desc;
+        b.appendChild(d); b.classList.add("has-desc");
+    });
+    // entrées sans identifiant : on les décrit par leur texte
+    const parTexte = { "Gestion des AP": "Répondre aux demandes d’AP des élèves", "Comptes-rendus": "Écrire et publier les comptes-rendus", "Élèves": "Voir et gérer les comptes élèves", "Professeurs": "Voir et gérer les comptes professeurs" };
+    document.querySelectorAll("#menuProfesseur .nav-button, #menuAdmin .nav-button").forEach(b => {
+        if (b.querySelector(".nav-desc")) return;
+        const t = b.querySelector("span")?.textContent.trim();
+        if (parTexte[t]) { const d = document.createElement("small"); d.className = "nav-desc"; d.textContent = parTexte[t]; b.appendChild(d); b.classList.add("has-desc"); }
+    });
+}
+function dessinerRaccourcis() {
+    const zone = document.getElementById("raccourcis");
+    if (!zone || !profilUtilisateur) return;
+    const visible = id => { const b = document.getElementById(id); return !!b && !b.closest(".hidden"); };
+    const groupes = [
+        ["Infos de la classe", ["navAnnonces", "navAgenda"]],
+        ["Parler et participer", ["navForumGeneral", "navIdeesEleve", "navSondagesAdmin"]],
+        ["Jeux et défis", ["navQuestion", "navDefi"]],
+        ["Mes outils", ["navDemandeAP", "navPenseBete", "navPenseBeteProf", "navRapportsEleve"]],
+        ["Espace professeur", ["navGestionAP"]],
+        ["Espace délégués", ["navConseil", "navCRAdmin", "navElevesAdmin", "navProfsAdmin", "navAmbiance"]]
+    ];
+    const afaire = qjEtat && qjEtat.peut_repondre && qjEtat.aujourdhui && qjEtat.aujourdhui.ouverte && !qjEtat.aujourdhui.a_repondu;
+    let h = '<h2>Que veux-tu faire ?</h2><p class="racc-sous">Touche une rubrique pour l’ouvrir.</p>';
+    groupes.forEach(([titre, ids]) => {
+        const tuiles = ids.filter(visible).map(id => {
+            const b = document.getElementById(id), [nom, desc] = NAV_INFOS[id];
+            const rub = b.querySelector(".pastille[data-rub]")?.dataset.rub;
+            const clic = b.getAttribute("onclick");
+            const ico = b.querySelector("svg use")?.getAttribute("href") || "#i-file";
+            return `<button type="button" class="racc-tuile${id === "navQuestion" && afaire ? " a-faire" : ""}" data-nav="${id}" onclick="${clic}"><svg class="ico" aria-hidden="true"><use href="${ico}"/></svg><strong>${escapeHtml(nom)}</strong><span class="racc-desc">${escapeHtml(desc)}</span>${rub ? `<span class="pastille hidden" data-rub="${rub}">1</span>` : ""}</button>`;
+        });
+        if (tuiles.length) h += `<div class="racc-groupe"><h3>${escapeHtml(titre)}</h3><div class="racc-grille">${tuiles.join("")}</div></div>`;
+    });
+    zone.innerHTML = h;
+    if (typeof afficherPastilles === "function") { try { afficherPastilles(); } catch (_) {} }
+}
+
 /* =====================================================
    ACCUEIL « AUJOURD'HUI » (résumé en une ligne, sans nouvelle rubrique)
 ===================================================== */
@@ -8130,6 +8222,7 @@ async function chargerAujourdhui() {
     const zone = document.getElementById("aujourdhui");
     if (!zone || !profilUtilisateur) return;
     proposerNotifications();
+    decrireMenu(); dessinerRaccourcis();
     const paris = d => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
     const auj = new Date(), dem = new Date(Date.now() + 86400000), apres = new Date(Date.now() + 2 * 86400000);
     const puces = [];
@@ -8148,7 +8241,7 @@ async function chargerAujourdhui() {
         if (!estProfesseur()) {
             const { data: qj } = await supabaseClient.rpc("question_du_jour");
             if (qj) {
-                qjEtat = qj; majPastilleQuestion();
+                qjEtat = qj; majPastilleQuestion(); dessinerRaccourcis();
                 const aq = qj.aujourdhui;
                 if (qj.peut_repondre && aq && aq.ouverte && !aq.a_repondu) puces.push({ t: "❓ Question du jour : à toi de jouer", f: "ouvrirQuestionJour()", ton: "alerte" });
                 else if (qj.delegue && !aq) puces.push({ t: "❓ Question du jour : pas encore publiée", f: "ouvrirQuestionJour()" });
