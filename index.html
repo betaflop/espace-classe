@@ -1934,6 +1934,15 @@ body { background-color: var(--paper); background-image: none; }
     .sidebar-brand { display: none; }
 }
 
+
+/* ---------- Accueil épuré : question du jour + défi, puis rubriques récentes (si elles existent) ---------- */
+.home-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; margin-bottom: 20px; }
+.home-top .panel { margin-bottom: 0; min-width: 0; }
+.home-recent { display: grid; gap: 20px; }
+.home-recent:empty { display: none; }
+.qj-accueil .qj-q { font-size: 18px; font-weight: 700; margin: 8px 0; }
+.qj-accueil .qj-ligne { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 6px; }
+.qj-accueil .qj-ligne input { flex: 1 1 180px; min-width: 0; }
 </style>
 </head>
 
@@ -2171,55 +2180,37 @@ body { background-color: var(--paper); background-image: none; }
 
                     <div id="aujourdhui" class="auj hidden" aria-label="Aujourd’hui"></div>
 
-                    <nav id="raccourcisRapides" class="racc-rapides" aria-label="Accès rapide">
-                        <button type="button" class="rr-carte" data-cible="annonces" onclick="rrOuvrir('annonces')"><span class="rr-ico rr-bleu"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg></span><span class="rr-txt">Voir les annonces</span><svg class="ico rr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                        <button type="button" class="rr-carte" data-cible="comptes" onclick="rrOuvrir('comptes')"><span class="rr-ico rr-bleu"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span><span class="rr-txt">Consulter les comptes-rendus</span><svg class="ico rr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                        <button type="button" class="rr-carte" data-cible="idees" onclick="rrOuvrir('idees')"><span class="rr-ico rr-orange"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg></span><span class="rr-txt">Découvrir les idées</span><svg class="ico rr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                        <button type="button" class="rr-carte" data-cible="sondages" onclick="rrOuvrir('sondages')"><span class="rr-ico rr-bleu"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="rr-txt">Participer aux sondages</span><svg class="ico rr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-                    </nav>
+                    <div class="home-top">
+                        <section id="accueilQuestion" class="panel qj-accueil hidden" aria-labelledby="accueilQuestionTitre">
+                            <div class="panel-heading"><h2 id="accueilQuestionTitre">Question du jour</h2><button class="link-button" onclick="ouvrirQuestionJour()">Ouvrir</button></div>
+                            <div id="accueilQuestionContenu"></div>
+                        </section>
 
-                    <div class="home-cols">
-                        <div class="home-main">
-                            <section class="panel panel-annonces">
-                                <div class="panel-heading"><h2>Dernières annonces</h2><button class="link-button" onclick="ouvrirAnnonces()">Voir toutes <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-                                <div id="accueilAnnonces" class="neon-news-list"><p class="dashboard-empty">Chargement…</p></div>
-                            </section>
-
-                            <section id="accueilAPPanel" class="panel">
-                                <div class="panel-heading"><h2>AP à venir</h2></div>
-                                <div id="accueilAPStatus" class="neon-news-list"><p class="dashboard-empty">Vérification des AP…</p></div>
-                            </section>
-
-                            <section class="panel ideas-panel">
-                                <div class="panel-heading"><h2>Dernières idées</h2><button class="link-button" onclick="ouvrirIdees()">Voir tout</button></div>
-                                <div id="accueilIdees" class="neon-news-list"><p class="dashboard-empty">Chargement…</p></div>
-                            </section>
-                        </div>
-
-                        <div class="home-side">
-                            <section id="accueilAVenir" class="panel panel-events">
-                                <div class="panel-heading"><h2>Événements à venir</h2><button class="cal-btn" type="button" onclick="ouvrirAgenda()" aria-label="Ouvrir l’agenda"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></button></div>
-                                <div id="accueilAVenirListe"><p class="dashboard-empty">Chargement…</p></div>
-                            </section>
-
-                            <section id="defiAccueil" class="panel defi-panel hidden" aria-labelledby="defiAccueilTitre">
-                                <div class="panel-heading"><h2 id="defiAccueilTitre">Défi des classes</h2><button class="link-button" onclick="ouvrirDefi()">Voir le défi</button></div>
-                                <div id="defiAccueilContenu"></div>
-                                <div id="defiMesPointsAccueil"></div>
-                                <p class="defi-aide"><button type="button" class="link-button" onclick="ouvrirBaremeDefi()">Comment gagner des points ?</button></p>
-                            </section>
-
-                            <aside class="retenir" aria-label="À retenir">
-                                <span class="retenir-ico" aria-hidden="true">📌</span>
-                                <div><b>À retenir</b><p>Pense à consulter régulièrement tes messages !</p></div>
-                            </aside>
-                        </div>
+                        <section id="defiAccueil" class="panel defi-panel hidden" aria-labelledby="defiAccueilTitre">
+                            <div class="panel-heading"><h2 id="defiAccueilTitre">Défi des classes</h2><button class="link-button" onclick="ouvrirDefi()">Voir le défi</button></div>
+                            <div id="defiAccueilContenu"></div>
+                            <div id="defiMesPointsAccueil"></div>
+                            <p class="defi-aide"><button type="button" class="link-button" onclick="ouvrirBaremeDefi()">Comment gagner des points ?</button></p>
+                        </section>
                     </div>
 
-                    <details class="toutes-rubriques">
-                        <summary>Toutes les rubriques</summary>
-                        <section id="raccourcis" class="racc" aria-label="Que veux-tu faire ?"></section>
-                    </details>
+                    <!-- Rubriques récentes : masquées tant qu'il n'y a rien de récent (moins de 2 semaines) -->
+                    <div class="home-recent">
+                        <section id="accueilAnnoncesPanel" class="panel panel-annonces hidden">
+                            <div class="panel-heading"><h2>Dernières annonces</h2><button class="link-button" onclick="ouvrirAnnonces()">Voir toutes <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                            <div id="accueilAnnonces" class="neon-news-list"></div>
+                        </section>
+
+                        <section id="accueilAPPanel" class="panel hidden">
+                            <div class="panel-heading"><h2>AP à venir</h2></div>
+                            <div id="accueilAPStatus" class="neon-news-list"></div>
+                        </section>
+
+                        <section id="accueilIdeesPanel" class="panel ideas-panel hidden">
+                            <div class="panel-heading"><h2>Dernières idées</h2><button class="link-button" onclick="ouvrirIdees()">Voir tout</button></div>
+                            <div id="accueilIdees" class="neon-news-list"></div>
+                        </section>
+                    </div>
 
                 </section>
 
@@ -3923,12 +3914,11 @@ function toggleTheme() {}
 
 async function chargerInfosAccueil() {
     const bloc = document.getElementById("accueilAPStatus");
+    const panneau = document.getElementById("accueilAPPanel");
     if (!bloc || !utilisateur || !profilUtilisateur) return;
-    if (estProfesseur()) {
-        bloc.innerHTML = '<div class="dashboard-empty">Les AP se consultent dans « Gestion des AP ».</div>';
-        return;
-    }
-    bloc.innerHTML = '<p class="dashboard-empty">Vérification des AP…</p>';
+    // La rubrique n'apparaît que s'il y a vraiment une AP à venir.
+    panneau?.classList.add("hidden");
+    if (estProfesseur()) { bloc.innerHTML = ""; return; }
     try {
         const { data, error } = await supabaseClient.functions.invoke("manage-ap", { body: { action: "list_my" } });
         if (error) throw error;
@@ -3943,10 +3933,8 @@ async function chargerInfosAccueil() {
             const d = new Date(String(date).slice(0,10) + "T00:00:00");
             return !Number.isNaN(d.getTime()) && d >= aujourdHui;
         });
-        if (!ouverts.length) {
-            bloc.innerHTML = '<div class="dashboard-empty"><b>Aucune AP à venir</b>Les AP ouvertes par les professeurs apparaîtront ici.</div>';
-            return;
-        }
+        if (!ouverts.length) { bloc.innerHTML = ""; return; }
+        panneau?.classList.remove("hidden");
         bloc.innerHTML = ouverts.map(ap => {
             const date = ap.date_ap || ap.date_souhaitee;
             const heure = ap.heure_ap ? String(ap.heure_ap).slice(0,5) : "";
@@ -3954,23 +3942,26 @@ async function chargerInfosAccueil() {
         }).join("");
     } catch (error) {
         console.error("État des AP sur l’accueil :", error);
-        bloc.innerHTML = '<div class="dashboard-empty">Impossible de vérifier les AP pour le moment. Réessaie plus tard.</div>';
+        bloc.innerHTML = "";
+        panneau?.classList.add("hidden");
     }
 }
 
 async function chargerAccueilIdees() {
     const bloc = document.getElementById("accueilIdees");
+    const panneau = document.getElementById("accueilIdeesPanel");
     if (!bloc || !utilisateur || estProfesseur()) return;
-    bloc.innerHTML = '<p class="dashboard-empty">Chargement des idées…</p>';
     try {
         const { data, error } = await supabaseClient.functions.invoke("manage-idee", { body: { action: "list" } });
         if (error) throw error;
         if (data?.error) throw new Error(data.error);
-        const idees = Array.isArray(data?.idees) ? data.idees : [];
-        if (!idees.length) {
-            bloc.innerHTML = '<p class="dashboard-empty">Aucune idée publiée pour le moment.</p>';
-            return;
-        }
+        const limite = Date.now() - 14 * 86400000;   // seulement les 2 dernières semaines
+        const idees = (Array.isArray(data?.idees) ? data.idees : []).filter(i => {
+            const t = new Date(i.created_at).getTime();
+            return Number.isFinite(t) && t >= limite;
+        });
+        if (!idees.length) { bloc.innerHTML = ""; panneau?.classList.add("hidden"); return; }
+        panneau?.classList.remove("hidden");
         bloc.innerHTML = idees.slice(0,3).map(idee => {
             const profil = idee.auteurProfil || {};
             const auteur = `${profil.prenom || ""} ${profil.nom || ""}`.trim() || (idee.anonyme ? "Anonyme" : "Membre de la classe");
@@ -3979,7 +3970,8 @@ async function chargerAccueilIdees() {
         }).join("");
     } catch (error) {
         console.error("Aperçu des idées :", error);
-        bloc.innerHTML = '<p class="dashboard-empty">Impossible de charger les idées pour le moment.</p>';
+        bloc.innerHTML = "";
+        panneau?.classList.add("hidden");
     }
 }
 
@@ -4276,21 +4268,25 @@ function peutGererAnnonces() {
 
 async function chargerAnnoncesAccueil() {
     const bloc = document.getElementById("accueilAnnonces");
+    const panneau = document.getElementById("accueilAnnoncesPanel");
     if (!bloc) return;
     try {
-        let result = await supabaseClient.from("annonces").select("id,titre,contenu,created_at").order("created_at", { ascending: false }).limit(4);
-        if (result.error) result = await supabaseClient.from("annonce").select("id,titre,contenu,created_at").order("created_at", { ascending: false }).limit(4);
+        const depuis = new Date(Date.now() - 14 * 86400000).toISOString();   // seulement les 2 dernières semaines
+        let result = await supabaseClient.from("annonces").select("id,titre,contenu,created_at").gte("created_at", depuis).order("created_at", { ascending: false }).limit(4);
+        if (result.error) result = await supabaseClient.from("annonce").select("id,titre,contenu,created_at").gte("created_at", depuis).order("created_at", { ascending: false }).limit(4);
         if (result.error) throw result.error;
         const rows = result.data || [];
+        panneau?.classList.toggle("hidden", !rows.length);
         bloc.innerHTML = rows.length ? rows.map((a, i) => {
             const d = a.created_at ? new Date(a.created_at) : null;
             const date = d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) : "";
             const ico = i % 2 === 0 ? "#i-megaphone" : "#i-file";
             return `<article class="news-item"><span class="news-ico ni-${i % 4}"><svg class="ico" aria-hidden="true"><use href="${ico}"/></svg></span><div class="news-body"><b>${escapeHtml(a.titre || "Annonce")}</b><p>${escapeHtml(a.contenu || "").slice(0,140)}${(a.contenu || "").length > 140 ? "…" : ""}</p></div>${date ? `<time class="news-date"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>${date}</time>` : ""}</article>`;
-        }).join("") : '<p class="dashboard-empty">Aucune annonce pour le moment.</p>';
+        }).join("") : "";
     } catch (e) {
         console.warn("Aperçu annonces :", e);
-        bloc.innerHTML = '<p class="dashboard-empty">Impossible de charger les annonces pour le moment.</p>';
+        bloc.innerHTML = "";
+        panneau?.classList.add("hidden");
     }
 }
 
@@ -8445,43 +8441,20 @@ function dessinerRaccourcis() {
    ACCUEIL « AUJOURD'HUI » (résumé en une ligne, sans nouvelle rubrique)
 ===================================================== */
 async function chargerAujourdhui() {
+    // L'accueil est volontairement épuré : plus de bandeau « En ce moment ».
+    // On garde seulement le chargement de la question du jour (carte d'accueil + pastille du menu).
     const zone = document.getElementById("aujourdhui");
     if (!zone || !profilUtilisateur) return;
     proposerNotifications();
     decrireMenu(); dessinerRaccourcis();
-    const paris = d => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
-    const auj = new Date(), dem = new Date(Date.now() + 86400000), apres = new Date(Date.now() + 2 * 86400000);
-    const puces = [];
-    try {
-        const { data } = await supabaseClient.from("evenements").select("titre, type, date_evt, heure_evt")
-            .gte("date_evt", paris(auj)).lte("date_evt", paris(dem)).order("date_evt").order("heure_evt").limit(4);
-        (data || []).forEach(e => {
-            const quand = e.date_evt === paris(auj) ? "Aujourd’hui" : "Demain";
-            const h = e.heure_evt ? " " + String(e.heure_evt).slice(0, 5).replace(":", "h") : "";
-            puces.push({ t: `${quand}${h} · ${e.titre}`, f: "ouvrirAgenda()", ton: /contr|ds|devoir|examen|bac/i.test(e.type + " " + e.titre) ? "alerte" : "" });
-        });
-    } catch (_) {}
-    const n = nouveautesRubriques || {};
-    const compte = (cle, un, plusieurs, f) => { if (n[cle] > 0) puces.push({ t: `${n[cle]} ${n[cle] > 1 ? plusieurs : un}`, f }); };
+    zone.classList.add("hidden"); zone.innerHTML = "";
     try {
         if (!estProfesseur()) {
             const { data: qj } = await supabaseClient.rpc("question_du_jour");
-            if (qj) {
-                qjEtat = qj; majPastilleQuestion(); dessinerRaccourcis();
-                const aq = qj.aujourdhui;
-                if (qj.peut_repondre && aq && aq.ouverte && !aq.a_repondu) puces.push({ t: "❓ Question du jour : à toi de jouer", f: "ouvrirQuestionJour()", ton: "alerte" });
-                else if (qj.delegue && !aq) puces.push({ t: "❓ Question du jour : pas encore publiée", f: "ouvrirQuestionJour()" });
-            }
+            if (qj) { qjEtat = qj; majPastilleQuestion(); dessinerRaccourcis(); }
         }
     } catch (_) {}
-    compte("sondages", "sondage à voir", "sondages à voir", "ouvrirSondages()");
-    compte("annonces", "nouvelle annonce", "nouvelles annonces", "ouvrirAnnonces()");
-    if (!estProfesseur()) {
-        compte("idees", "nouvelle idée", "nouvelles idées", "ouvrirIdees()");
-        compte("discussions", "nouveau message", "nouveaux messages", "ouvrirDiscussions()");
-    }
-    zone.classList.toggle("hidden", !puces.length);
-    zone.innerHTML = puces.length ? '<span class="auj-titre">En ce moment</span>' + puces.map(p => `<button type="button" class="auj-puce ${p.ton}" onclick="${p.f}">${escapeHtml(p.t)}</button>`).join("") : "";
+    dessinerQuestionAccueil();
 }
 
 
@@ -8541,7 +8514,51 @@ function ouvrirQuestionJour() {
     mettreNavigationActive("question");
     chargerQuestionJour();
 }
+function dessinerQuestionAccueil() {
+    const carte = document.getElementById("accueilQuestion");
+    const zone = document.getElementById("accueilQuestionContenu");
+    if (!carte || !zone) return;
+    if (!profilUtilisateur || estProfesseur() || !qjEtat) { carte.classList.add("hidden"); return; }
+    const a = qjEtat.aujourdhui;
+    let h = "";
+    if (!a) {
+        h = '<p class="qj-q">Pas encore de question aujourd’hui.</p><p class="muted">Reviens plus tard, tu seras prévenu dès qu’elle est publiée.</p>';
+    } else {
+        h = `<p><span class="qj-badge">+${a.points} points pour ta classe</span></p><p class="qj-q">${escapeHtml(a.question)}</p>`;
+        if (a.gagnante) {
+            h += `<div class="qj-ok"><strong>Réponse :</strong> ${escapeHtml(a.reponse)}<br>${qjTexteResultat(a.gagnante, a.points)}</div>`;
+        } else if (!qjEtat.peut_repondre) {
+            h += `<p class="muted">Tu es délégué : tu connais la réponse, tu ne joues pas.</p>`;
+        } else if (a.a_repondu) {
+            h += `<div class="qj-ok"><strong>Réponse enregistrée :</strong> « ${escapeHtml(a.ma_reponse)} »<br><span class="muted">Résultat après 20h.</span></div>`;
+        } else if (a.ouverte) {
+            h += `<div class="qj-ligne"><input id="accQjReponse" type="text" maxlength="200" autocomplete="off" placeholder="Ta réponse" onkeydown="if(event.key==='Enter')envoyerReponseQuestionAccueil('${a.id}')"><button type="button" class="btn-primary" id="accQjEnvoi" onclick="envoyerReponseQuestionAccueil('${a.id}')">Valider</button></div><p class="muted">Une seule réponse, non modifiable. Tu as jusqu’à 20h.</p>`;
+        } else {
+            h += `<p class="muted">La question est terminée. Le résultat sera annoncé bientôt.</p>`;
+        }
+        h += '<div id="accQjMessage" role="status" aria-live="polite"></div>';
+    }
+    zone.innerHTML = h;
+    carte.classList.remove("hidden");
+}
+async function envoyerReponseQuestionAccueil(id) {
+    const champ = document.getElementById("accQjReponse");
+    const texte = (champ?.value || "").trim();
+    if (!texte) { afficherMessage("accQjMessage", "Écris ta réponse d’abord.", "error"); return; }
+    if (!confirm("Valider cette réponse ? Elle sera définitive et non modifiable.")) return;
+    const bouton = document.getElementById("accQjEnvoi");
+    if (bouton) bouton.disabled = true;
+    try {
+        const { error } = await supabaseClient.rpc("question_repondre", { p_question: id, p_reponse: texte });
+        if (error) throw error;
+        await chargerQuestionJour();
+    } catch (e) {
+        afficherMessage("accQjMessage", e.message || "Impossible d’enregistrer ta réponse.", "error");
+        if (bouton) bouton.disabled = false;
+    }
+}
 function dessinerQuestionJour() {
+    dessinerQuestionAccueil();
     const zone = document.getElementById("qjEleve");
     if (!zone) return;
     if (!qjEtat) { zone.innerHTML = '<p class="muted">La question du jour n’est pas disponible pour le moment.</p>'; return; }
