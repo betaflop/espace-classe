@@ -1943,6 +1943,7 @@ body { background-color: var(--paper); background-image: none; }
 .qj-accueil .qj-q { font-size: 18px; font-weight: 700; margin: 8px 0; }
 .qj-accueil .qj-ligne { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 6px; }
 .qj-accueil .qj-ligne input { flex: 1 1 180px; min-width: 0; }
+.qj-histo-barre { margin: 14px 0 10px; }
 </style>
 </head>
 
@@ -2281,7 +2282,7 @@ body { background-color: var(--paper); background-image: none; }
                     <div class="section-header">
                         <div>
                             <h2>Question du jour</h2>
-                            <p>Une question chaque jour. Une seule réponse par personne, non modifiable. Le gagnant du jour rapporte des points à sa classe.</p>
+                            <p>Une question chaque jour de la semaine (pas le week-end). Une seule réponse par personne, non modifiable. Le gagnant du jour rapporte des points à sa classe.</p>
                         </div>
                     </div>
                     <div id="qjEleve"><p class="muted">Chargement…</p></div>
@@ -2298,8 +2299,8 @@ body { background-color: var(--paper); background-image: none; }
 
                     <div class="panel">
                         <div class="panel-heading"><h2>Le principe</h2></div>
-                        <p>Chaque mois, la <strong>1STL</strong> et la <strong>1STI2D</strong> s’affrontent. Chaque fois que tu participes sur le site, ta classe gagne des points. À la fin du défi, la classe qui a le plus de points gagne <strong>la récompense choisie par les délégués</strong>.</p>
-                        <p>Chaque défi repart de zéro. Le défi de novembre se termine exceptionnellement le dimanche 22 novembre à minuit, avant le conseil de classe.</p>
+                        <p>Pendant deux mois, la <strong>1STL</strong> et la <strong>1STI2D</strong> s’affrontent. Chaque fois que tu participes sur le site, ta classe gagne des points. À la fin du défi, la classe qui a le plus de points gagne <strong>la récompense choisie par les délégués</strong>.</p>
+                        <p>Chaque défi dure deux mois et repart de zéro. Le défi de novembre se termine exceptionnellement le dimanche 22 novembre à minuit, avant le conseil de classe.</p>
                     </div>
 
                     <div class="panel">
@@ -2312,12 +2313,12 @@ body { background-color: var(--paper); background-image: none; }
                             <li><span class="bareme-pts">+16</span><div><strong>Question du jour</strong><p>Si tu trouves la bonne réponse, c’est ta classe qui gagne les points (sans compter dans ton plafond). Une réponse par personne, non modifiable.</p></div></li>
                             <li><span class="bareme-pts">+1</span><div><strong>Écrire dans le forum</strong><p>Chaque message envoyé dans le forum de la classe.</p></div></li>
                         </ul>
-                        <p class="muted">Tu peux gagner au maximum <strong>40 points par mois</strong>. Comme ça, personne ne peut gagner à la place de toute la classe : ce qui compte, c’est que le plus de monde possible participe.</p>
+                        <p class="muted">Tu peux gagner au maximum <strong>40 points par défi</strong>. Comme ça, personne ne peut gagner à la place de toute la classe : ce qui compte, c’est que le plus de monde possible participe.</p>
                     </div>
 
                     <div class="panel">
                         <div class="panel-heading"><h2>Exemple</h2></div>
-                        <p>Léa publie une idée (+5), vote à un sondage (+2) et réagit à 3 idées (+3). Elle rapporte <strong>10 points</strong> à sa classe ce mois-ci.</p>
+                        <p>Léa publie une idée (+5), vote à un sondage (+2) et réagit à 3 idées (+3). Elle rapporte <strong>10 points</strong> à sa classe pendant le défi.</p>
                     </div>
 
                     <div class="panel">
@@ -2329,13 +2330,13 @@ body { background-color: var(--paper); background-image: none; }
 
                     <div class="panel">
                         <div class="panel-heading"><h2>Les AP et les sondages</h2></div>
-                        <p>Les AP et les sondages ne rapportent des points que si <strong>les deux classes</strong> y ont eu accès ce mois-là. Les sondages ouverts aux deux classes comptent toujours.</p>
+                        <p>Les AP et les sondages ne rapportent des points que si <strong>les deux classes</strong> y ont eu accès pendant le défi. Les sondages ouverts aux deux classes comptent toujours.</p>
                     </div>
 
                     <div class="panel">
                         <div class="panel-heading"><h2>La récompense</h2></div>
-                        <p>Les délégués choisissent la récompense du mois. Elle s’affiche sur la page du défi. À la fin du mois, un mail annonce la classe gagnante à tout le monde.</p>
-                        <p><button type="button" class="btn-primary" onclick="ouvrirDefi()">Voir le défi du mois</button></p>
+                        <p>Les délégués choisissent la récompense du défi. Elle s’affiche sur la page du défi. À la fin du défi, un mail annonce la classe gagnante à tout le monde.</p>
+                        <p><button type="button" class="btn-primary" onclick="ouvrirDefi()">Voir le défi</button></p>
                     </div>
                 </section>
 
@@ -2442,7 +2443,7 @@ body { background-color: var(--paper); background-image: none; }
                     <div class="section-header">
                         <div>
                             <h2>Défi des classes</h2>
-                            <p id="defiPeriode">Chaque mois, 1STL et 1STI2D se battent sur la même barre.</p>
+                            <p id="defiPeriode">Tous les deux mois, 1STL et 1STI2D se battent sur la même barre.</p>
                         </div>
                     </div>
 
@@ -2454,7 +2455,7 @@ body { background-color: var(--paper); background-image: none; }
                     </div>
 
                     <div id="defiFormulaire" class="form-card hidden">
-                        <h3>Récompense du mois</h3>
+                        <h3>Récompense du défi</h3>
                         <label for="defiRecompenseInput">Ce que gagne la classe en tête (réservé aux délégués)</label>
                         <input id="defiRecompenseInput" type="text" maxlength="160" placeholder="Ex. : la classe gagnante choisit la musique en pause">
                         <div class="form-actions"><button type="button" class="btn-primary" onclick="enregistrerRecompenseDefi()">Enregistrer la récompense</button></div>
@@ -4004,9 +4005,22 @@ function equipesDefi(classes) {
 }
 
 function nomMoisDefi(iso) {
+    // Novembre 2026 était un défi exceptionnel d'un mois ; les suivants durent deux mois.
     const d = new Date(String(iso).slice(0, 10) + "T12:00:00");
     if (Number.isNaN(d.getTime())) return String(iso || "");
-    return d.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+    if (String(iso).slice(0, 7) === "2026-11") return d.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+    const f = new Date(d.getFullYear(), d.getMonth() + 1, 15, 12);
+    const m1 = d.toLocaleDateString("fr-FR", { month: "long" });
+    const m2 = f.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+    return f.getFullYear() === d.getFullYear() ? `${m1} – ${m2}` : `${m1} ${d.getFullYear()} – ${m2}`;
+}
+
+function texteFinDefi(etat) {
+    if (!etat || !etat.demarre || etat.terminee) return "";
+    const dernier = new Date(String(etat.fin).slice(0, 10) + "T12:00:00");
+    dernier.setDate(dernier.getDate() - 1);
+    const reste = Math.max(1, Math.ceil((new Date(String(etat.fin).slice(0, 10) + "T00:00:00") - new Date()) / 86400000));
+    return `<p class="muted">Le défi se termine le <strong>${dernier.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</strong> à minuit (encore ${reste} jour${reste > 1 ? "s" : ""}).</p>`;
 }
 
 function dateCourteDefi(iso, avecAnnee) {
@@ -4058,7 +4072,7 @@ function texteRecompenseDefi(etat) {
     const attente = etat.demarre ? "" : `<p class="muted">Le défi démarre le ${new Date(String(etat.mois).slice(0, 10) + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} : les points gagnés avant cette date ne comptent pas.</p>`;
     return attente + bandeauFinDefi(etat) + (etat.recompense
         ? `<p class="defi-recompense"><strong>${etat.terminee ? "Récompense" : "Récompense en jeu"} :</strong> ${escapeHtml(etat.recompense)}</p>`
-        : `<p class="defi-recompense muted">Pas encore de récompense ce mois-ci${etat.delegue ? " : tu peux en choisir une" : " : les délégués peuvent en choisir une"}.</p>`);
+        : `<p class="defi-recompense muted">Pas encore de récompense pour ce défi${etat.delegue ? " : tu peux en choisir une" : " : les délégués peuvent en choisir une"}.</p>`);
 }
 
 function dessinerDefi() {
@@ -4067,21 +4081,22 @@ function dessinerDefi() {
     if (!etat) { accueil?.classList.add("hidden"); return; }
 
     const contenuAccueil = document.getElementById("defiAccueilContenu");
-    if (contenuAccueil) contenuAccueil.innerHTML = barreDefiHtml(etat.classes, etat.ma_classe) + texteRecompenseDefi(etat);
+    if (contenuAccueil) contenuAccueil.innerHTML = barreDefiHtml(etat.classes, etat.ma_classe) + texteRecompenseDefi(etat) + texteFinDefi(etat);
     accueil?.classList.remove("hidden");
 
     const barre = document.getElementById("defiPageBarre");
     if (barre) barre.innerHTML = barreDefiHtml(etat.classes, etat.ma_classe);
     const recompense = document.getElementById("defiRecompense");
-    if (recompense) recompense.innerHTML = texteRecompenseDefi(etat);
+    if (recompense) recompense.innerHTML = texteRecompenseDefi(etat) + texteFinDefi(etat);
     const periode = document.getElementById("defiPeriode");
     if (periode) {
         const dernierJour = new Date(String(etat.fin).slice(0, 10) + "T12:00:00");
         dernierJour.setDate(dernierJour.getDate() - 1);
         const finTexte = dernierJour.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
         const debutTexte = new Date(String(etat.mois).slice(0, 10) + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+        const suivant = new Date(String(etat.fin).slice(0, 10) + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
         periode.textContent = etat.demarre
-            ? `Défi de ${nomMoisDefi(etat.mois)} : du ${debutTexte} au ${finTexte}${etat.terminee ? " (terminé). Le prochain défi démarre au début du mois suivant." : ". Les points sont remis à zéro au défi suivant."}`
+            ? `Défi de ${nomMoisDefi(etat.mois)} : du ${debutTexte} au ${finTexte}${etat.terminee ? ` (terminé). Le prochain défi démarre le ${suivant}.` : ". Les points sont remis à zéro au défi suivant."}`
             : `Le premier défi commence le ${debutTexte} et se termine le ${finTexte}.`;
     }
     document.getElementById("defiFormulaire")?.classList.toggle("hidden", !etat.delegue);
@@ -4158,7 +4173,7 @@ async function enregistrerRecompenseDefi() {
 async function modifierRecompenseDefi(mois) {
     if (!defiEtat?.delegue) return;
     const actuelle = (defiEtat.historique || []).find(w => String(w.mois).slice(0, 10) === mois)?.recompense || "";
-    const texte = prompt("Récompense pour ce mois (160 caractères maximum) :", actuelle);
+    const texte = prompt("Récompense pour ce défi (160 caractères maximum) :", actuelle);
     if (texte === null) return;
     const { error } = await supabaseClient.rpc("defi_definir_recompense", { p_mois: mois, p_texte: texte.trim() });
     if (error) { alert("Modification impossible : " + error.message); return; }
@@ -8381,7 +8396,7 @@ const NAV_INFOS = {
     navIdeesEleve:    ["Idées", "Proposer une idée, voter, réagir"],
     navSondagesAdmin: ["Sondages", "Donner ton avis (vote anonyme)"],
     navQuestion:      ["Question du jour", "Trouve la réponse, gagne des points"],
-    navDefi:          ["Défi des classes", "1STL contre 1STI2D, classement du mois"],
+    navDefi:          ["Défi des classes", "1STL contre 1STI2D, classement du défi"],
     navDemandeAP:     ["Demander une AP", "Demander un accompagnement personnalisé"],
     navRapportsEleve: ["Mes comptes-rendus", "Les comptes-rendus qui te concernent"],
     navPenseBete:     ["Pense-bête", "Tes notes à toi, personne d’autre ne les voit"],
@@ -8461,7 +8476,7 @@ async function chargerAujourdhui() {
 /* =====================================================
    QUESTION DU JOUR
 ===================================================== */
-let qjEtat = null, qjAdmin = null;
+let qjEtat = null, qjAdmin = null, qjHistoOuvert = false;
 const qjNorm = t => String(t ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
 function qjLev(a, b) {
     if (!a.length) return b.length; if (!b.length) return a.length;
@@ -8510,6 +8525,7 @@ function ouvrirQuestionJour() {
     if (!profilUtilisateur || estProfesseur()) return;
     cacherToutesLesSections();
     document.getElementById("questionJour").classList.remove("hidden");
+    qjHistoOuvert = false;
     changerTitre("Question du jour");
     mettreNavigationActive("question");
     chargerQuestionJour();
@@ -8518,7 +8534,7 @@ function dessinerQuestionAccueil() {
     const carte = document.getElementById("accueilQuestion");
     const zone = document.getElementById("accueilQuestionContenu");
     if (!carte || !zone) return;
-    if (!profilUtilisateur || estProfesseur() || !qjEtat) { carte.classList.add("hidden"); return; }
+    if (!profilUtilisateur || estProfesseur() || !qjEtat || qjEtat.weekend) { carte.classList.add("hidden"); return; }
     const a = qjEtat.aujourdhui;
     let h = "";
     if (!a) {
@@ -8562,9 +8578,11 @@ function dessinerQuestionJour() {
     const zone = document.getElementById("qjEleve");
     if (!zone) return;
     if (!qjEtat) { zone.innerHTML = '<p class="muted">La question du jour n’est pas disponible pour le moment.</p>'; return; }
-    const a = qjEtat.aujourdhui, prec = qjEtat.precedente;
+    const a = qjEtat.aujourdhui;
     let h = "";
-    if (!a) {
+    if (qjEtat.weekend) {
+        h += '<div class="qj-carte"><span class="qj-badge gris">Aujourd’hui</span><p class="qj-q">Pas de question le week-end.</p><p class="muted">Rendez-vous lundi pour la prochaine !</p></div>';
+    } else if (!a) {
         h += `<div class="qj-carte"><span class="qj-badge gris">Aujourd’hui</span><p class="qj-q">Pas encore de question aujourd’hui.</p><p class="muted">Reviens plus tard : tu seras prévenu${qjEtat.delegue ? "" : "(e)"} dès qu’elle est publiée.</p></div>`;
     } else {
         const pts = `<span class="qj-badge">+${a.points} points pour ta classe</span>`;
@@ -8583,11 +8601,10 @@ function dessinerQuestionJour() {
         }
         h += `<div id="qjMessage" role="status" aria-live="polite"></div></div>`;
     }
-    if (prec && (!a || a.id === undefined || prec.jour !== qjEtat.jour)) {
-        h += `<div class="qj-carte"><span class="qj-badge gris">Dernière question</span><p class="qj-q">${escapeHtml(prec.question)}</p><div class="qj-ok"><strong>Réponse :</strong> ${escapeHtml(prec.reponse)}<br>${qjTexteResultat(prec.gagnante, prec.points)}</div>${prec.ma_reponse ? `<p class="muted">Ta réponse : « ${escapeHtml(prec.ma_reponse)} »</p>` : ""}</div>`;
-    }
+    h += '<div class="qj-histo-barre"><button type="button" id="qjBoutonHisto" class="btn-secondary" onclick="basculerHistoriqueQuestion()">' + (qjHistoOuvert ? "Masquer l’historique" : "Historique") + '</button></div><div id="qjHistorique" class="' + (qjHistoOuvert ? "" : "hidden") + '"></div>';
     zone.innerHTML = h;
     majPastilleQuestion();
+    if (qjHistoOuvert) dessinerHistoriqueQuestion();
 }
 function majPastilleQuestion() {
     const p = document.getElementById("pastilleQuestion");
@@ -8612,15 +8629,36 @@ async function envoyerReponseQuestion(id) {
         if (bouton) bouton.disabled = false;
     }
 }
-function qjStatsClasses(liste) {
-    // liste : [{classe, s}] -> par classe : réponses, exactes, proximité moyenne
-    const m = {};
-    liste.forEach(x => { const c = x.classe || "?"; (m[c] = m[c] || []).push(x.s); });
-    return Object.keys(m).sort().map(c => ({ c, n: m[c].length, ex: m[c].filter(v => v === 1).length, moy: Math.round(m[c].reduce((t, v) => t + v, 0) / m[c].length * 100) }));
+function qjQuestionsAdmin() {
+    return ((qjAdmin && qjAdmin.questions) || []).map(q => ({ ...q, lignes: (q.reponses || []).map(r => ({ nom: `${r.prenom || ""} ${r.nom || ""}`.trim() || "?", classe: r.classe, rep: r.reponse, s: qjProximite(r.reponse, q.reponse) })).sort((x, y) => y.s - x.s) }));
 }
-function qjTableStats(stats) {
-    if (!stats.length) return "";
-    return `<table class="qj-table"><thead><tr><th>Classe</th><th>Réponses</th><th>Exactes</th><th>Proximité moy.</th></tr></thead><tbody>${stats.map(s => `<tr><td><strong>${escapeHtml(s.c)}</strong></td><td>${s.n}</td><td>${s.ex}</td><td>${s.moy}%</td></tr>`).join("")}</tbody></table>`;
+function qjJourOuvre(iso) {
+    const d = new Date(iso + "T12:00:00");
+    if (Number.isNaN(d.getTime())) return iso;
+    while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+    return d.toLocaleDateString("sv-SE");
+}
+function qjDateLongue(iso) {
+    const d = new Date(String(iso).slice(0, 10) + "T12:00:00");
+    return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+}
+function qjCarteDelegue(q, d, lecture) {
+    const gag = q.gagnante;
+    let h = `<div class="qj-carte"><span class="qj-badge gris">${escapeHtml(qjDateLongue(q.jour))}</span> <span class="qj-badge">${q.points} pts</span>${gag ? ` <span class="qj-badge">${gag === "egalite" ? "Égalité" : gag === "aucune" ? "Aucun gagnant" : escapeHtml(gag) + " gagne"}</span>` : (q.close ? ' <span class="qj-badge gris">Gagnant à désigner</span>' : "")}
+        <p class="qj-q">${escapeHtml(q.question)}</p><p><strong>Réponse attendue :</strong> ${escapeHtml(q.reponse)}</p>`;
+    if (q.lignes.length) {
+        h += `<ul class="qj-rep">${q.lignes.map(l => `<li class="${l.s === 1 ? "exacte" : ""}"><span><strong>${escapeHtml(l.nom)}</strong> (${escapeHtml(l.classe || "?")}) : « ${escapeHtml(l.rep)} »</span><span>${l.s === 1 ? "✅ exacte" : Math.round(l.s * 100) + "%"}</span></li>`).join("")}</ul>`;
+    } else h += '<p class="muted">Aucune réponse pour le moment.</p>';
+    if (!lecture) {
+        if (q.close && d.principal) {
+            h += `<div class="qj-gagnants"><span class="muted" style="align-self:center">Classe gagnante :</span>${(d.classes || []).map(c => `<button type="button" class="${gag === c ? "btn-primary" : "btn-secondary"}" onclick="designerGagnanteQuestion('${q.id}','${escapeHtml(c)}')">${escapeHtml(c)}</button>`).join("")}<button type="button" class="${gag === "egalite" ? "btn-primary" : "btn-secondary"}" onclick="designerGagnanteQuestion('${q.id}','egalite')">Égalité</button><button type="button" class="${gag === "aucune" ? "btn-primary" : "btn-secondary"}" onclick="designerGagnanteQuestion('${q.id}','aucune')">Aucune</button></div>`;
+        } else if (q.close && !d.principal) {
+            h += '<p class="muted">Seul le délégué principal désigne la classe gagnante.</p>';
+        } else if (!q.lignes.length && !q.close) {
+            h += `<div class="form-actions"><button type="button" class="btn-secondary" onclick="supprimerQuestionJour('${q.id}')">Supprimer</button></div>`;
+        }
+    }
+    return h + "</div>";
 }
 function dessinerQuestionDelegue() {
     const zone = document.getElementById("qjDelegue");
@@ -8629,35 +8667,51 @@ function dessinerQuestionDelegue() {
     const d = qjAdmin;
     if (!d) { zone.innerHTML = '<p class="muted">Espace délégué indisponible.</p>'; return; }
     const auj = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
-    const qs = (d.questions || []).map(q => ({ ...q, lignes: (q.reponses || []).map(r => ({ nom: `${r.prenom || ""} ${r.nom || ""}`.trim() || "?", classe: r.classe, rep: r.reponse, s: qjProximite(r.reponse, q.reponse) })).sort((x, y) => y.s - x.s) }));
-    const tout = qs.flatMap(q => q.lignes);
+    const qs = qjQuestionsAdmin();
     let h = `<hr class="section-separator"><h2>Espace délégués</h2>
     <div class="form-card"><h3>Publier une question</h3>
       <label for="qjNouvelleQ">Question</label><input id="qjNouvelleQ" type="text" maxlength="300" placeholder="Ex. : Quel est le symbole chimique de l’or ?">
       <label for="qjNouvelleR">Réponse attendue (visible des délégués seulement)</label><input id="qjNouvelleR" type="text" maxlength="200" placeholder="Ex. : Au">
-      <div class="qj-ligne"><div><label for="qjNouveauxPts">Points</label><input id="qjNouveauxPts" type="number" min="0" max="100" value="16" style="min-width:90px"></div><div><label for="qjNouvelleJour">Pour le jour</label><input id="qjNouvelleJour" type="date" min="${auj}" value="${auj}" style="min-width:160px"></div></div>
-      <p class="muted">Tu peux préparer des questions à l’avance. Une question ne peut plus être changée dès qu’un élève a répondu. Avec une égalité, les points sont partagés (16 donne 8 et 8).</p>
+      <div class="qj-ligne"><div><label for="qjNouveauxPts">Points</label><input id="qjNouveauxPts" type="number" min="0" max="100" value="16" style="min-width:90px"></div><div><label for="qjNouvelleJour">Pour le jour</label><input id="qjNouvelleJour" type="date" min="${auj}" value="${qjJourOuvre(auj)}" style="min-width:160px" onchange="if(this.value){const v=qjJourOuvre(this.value);if(v!==this.value){this.value=v;afficherMessage('qjCreationMessage','Pas de question le week-end : j’ai choisi le lundi.');}}"></div></div>
+      <p class="muted">Pas de question le samedi ni le dimanche. Tu peux préparer des questions à l’avance. Une question ne peut plus être changée dès qu’un élève a répondu. Avec une égalité, les points sont partagés (16 donne 8 et 8).</p>
       <div class="form-actions"><button type="button" class="btn-primary" onclick="creerQuestionJour()">Publier</button></div>
       <div id="qjCreationMessage" role="status" aria-live="polite"></div></div>`;
-    if (tout.length) h += `<div class="qj-carte"><h3>Qui se rapproche le plus souvent de la réponse ?</h3><p class="muted">Sur toutes les questions des 60 derniers jours.</p>${qjTableStats(qjStatsClasses(tout))}</div>`;
-    qs.forEach(q => {
-        const gag = q.gagnante;
-        h += `<div class="qj-carte"><span class="qj-badge gris">${escapeHtml(q.jour)}</span> <span class="qj-badge">${q.points} pts</span>${gag ? ` <span class="qj-badge">${gag === "egalite" ? "Égalité" : gag === "aucune" ? "Aucun gagnant" : escapeHtml(gag) + " gagne"}</span>` : (q.close ? ' <span class="qj-badge gris">Gagnant à désigner</span>' : "")}
-        <p class="qj-q">${escapeHtml(q.question)}</p><p><strong>Réponse attendue :</strong> ${escapeHtml(q.reponse)}</p>`;
-        if (q.lignes.length) {
-            h += qjTableStats(qjStatsClasses(q.lignes)) + `<ul class="qj-rep">${q.lignes.map(l => `<li class="${l.s === 1 ? "exacte" : ""}"><span><strong>${escapeHtml(l.nom)}</strong> (${escapeHtml(l.classe || "?")}) : « ${escapeHtml(l.rep)} »</span><span>${l.s === 1 ? "✅ exacte" : Math.round(l.s * 100) + "%"}</span></li>`).join("")}</ul>`;
-        } else h += '<p class="muted">Aucune réponse pour le moment.</p>';
-        if (q.close && d.principal) {
-            h += `<div class="qj-gagnants"><span class="muted" style="align-self:center">Classe gagnante :</span>${(d.classes || []).map(c => `<button type="button" class="${gag === c ? "btn-primary" : "btn-secondary"}" onclick="designerGagnanteQuestion('${q.id}','${escapeHtml(c)}')">${escapeHtml(c)}</button>`).join("")}<button type="button" class="${gag === "egalite" ? "btn-primary" : "btn-secondary"}" onclick="designerGagnanteQuestion('${q.id}','egalite')">Égalité</button><button type="button" class="${gag === "aucune" ? "btn-primary" : "btn-secondary"}" onclick="designerGagnanteQuestion('${q.id}','aucune')">Aucune</button></div>`;
-        } else if (q.close && !d.principal) {
-            h += '<p class="muted">Seul le délégué principal désigne la classe gagnante.</p>';
-        } else if (!q.lignes.length && !q.close) {
-            h += `<div class="form-actions"><button type="button" class="btn-secondary" onclick="supprimerQuestionJour('${q.id}')">Supprimer</button></div>`;
-        }
-        h += "</div>";
-    });
+    // Ici : seulement aujourd'hui, à venir, et les passées dont le gagnant reste à désigner. Le reste est dans « Historique ».
+    qs.filter(q => !(q.gagnante && String(q.jour) < auj)).forEach(q => { h += qjCarteDelegue(q, d, false); });
     h += '<div id="qjAdminMessage" role="status" aria-live="polite"></div>';
     zone.innerHTML = h;
+}
+async function basculerHistoriqueQuestion() {
+    qjHistoOuvert = !qjHistoOuvert;
+    await dessinerHistoriqueQuestion();
+}
+async function dessinerHistoriqueQuestion() {
+    const zone = document.getElementById("qjHistorique");
+    if (!zone) return;
+    const bouton = document.getElementById("qjBoutonHisto");
+    if (bouton) bouton.textContent = qjHistoOuvert ? "Masquer l’historique" : "Historique";
+    zone.classList.toggle("hidden", !qjHistoOuvert);
+    if (!qjHistoOuvert) return;
+    zone.innerHTML = '<p class="muted">Chargement…</p>';
+    try {
+        const auj = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+        let h = "";
+        if (qjEtat && qjEtat.delegue && qjAdmin) {
+            h = qjQuestionsAdmin().filter(q => q.gagnante && String(q.jour) < auj).map(q => qjCarteDelegue(q, qjAdmin, true)).join("");
+        } else {
+            const { data, error } = await supabaseClient.rpc("question_historique");
+            if (error) throw error;
+            h = (data || []).map(q => {
+                const g = q.gagnante;
+                const verdict = g === "aucune" ? "Personne n’a trouvé." : g === "egalite" ? "Égalité : points partagés." : `🏆 ${escapeHtml(g)} remporte ${q.points} points.`;
+                return `<div class="qj-carte"><span class="qj-badge gris">${escapeHtml(qjDateLongue(q.jour))}</span> <span class="qj-badge">${q.points} pts</span><p class="qj-q">${escapeHtml(q.question)}</p><div class="qj-ok"><strong>Réponse :</strong> ${escapeHtml(q.reponse)}<br>${verdict}</div>${q.ma_reponse ? `<p class="muted">Ta réponse : « ${escapeHtml(q.ma_reponse)} »</p>` : ""}</div>`;
+            }).join("");
+        }
+        zone.innerHTML = h || '<p class="muted">Pas encore d’ancienne question.</p>';
+    } catch (e) {
+        console.warn("Historique des questions :", e);
+        zone.innerHTML = '<p class="muted">Impossible de charger l’historique pour le moment.</p>';
+    }
 }
 async function creerQuestionJour() {
     const q = document.getElementById("qjNouvelleQ")?.value.trim();
@@ -9446,11 +9500,11 @@ async function chargerMesPointsDefi() {
         const pct = Math.min(100, Math.round((data.points / data.plafond) * 100));
         const reste = data.restant;
         const phrase = reste > 0
-            ? `Il te reste <b>${reste} point${reste > 1 ? "s" : ""}</b> à gagner ce mois-ci.`
-            : "Tu as atteint le maximum du mois, bravo !";
+            ? `Il te reste <b>${reste} point${reste > 1 ? "s" : ""}</b> à gagner sur ce défi.`
+            : "Tu as atteint le maximum du défi, bravo !";
         const html = (court) => `<div class="defi-moi"><b>Mes points : ${data.points} / ${data.plafond}</b>
             <div class="defi-moi-barre" role="img" aria-label="${data.points} points sur ${data.plafond}"><i style="width:${pct}%"></i></div>
-            <small>${phrase}${court ? "" : " Chaque élève peut gagner au maximum " + data.plafond + " points par mois."}</small></div>`;
+            <small>${phrase}${court ? "" : " Chaque élève peut gagner au maximum " + data.plafond + " points par défi."}</small></div>`;
         const page = $el("defiMesPoints"); if (page) page.innerHTML = html(false);
         const acc = $el("defiMesPointsAccueil"); if (acc) acc.innerHTML = html(true);
     } catch (e) { /* silencieux */ }
